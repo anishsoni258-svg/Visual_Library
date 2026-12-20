@@ -7,7 +7,7 @@ import { AbsoluteFill, Easing, interpolate, useCurrentFrame, useVideoConfig } fr
  * 2. "Ink spread" letter reveal: each stroke grows outward from its own core with soft
  *    rounded tips (an erode filter shrinking to zero + a goo threshold). Thick strokes
  *    surface first, thin hairlines last.
- * 3. Dramatic zoom-out that lands on the Login framing, revealing the blueprint icon grid.
+ * 3. Dramatic zoom-out that lands on the Login framing.
  */
 
 const BG = "#06080A";
@@ -44,9 +44,6 @@ const camScale = (t: number) => {
   return lerp(t, 1.05, 1.65, 1.47, 1, QUINT_IN_OUT);
 };
 
-// Blueprint icon grid from the Login screen (360x800 space)
-const G = { x: 48, y: 172, s: 264 };
-const GCX = G.x + G.s / 2, GCY = G.y + G.s / 2;
 
 export const NineReveal: React.FC = () => {
   const frame = useCurrentFrame();
@@ -63,14 +60,10 @@ export const NineReveal: React.FC = () => {
   const guideSpread = lerp(t, 0, 0.45, 0.15, 1);
   const guideAlpha = interpolate(t, [0, 0.12, 0.5, 0.95, 1.25], [0, 0.6, 0.32, 0.32, 0], C);
 
-  // Blueprint grid arrives with the zoom-out
-  const bp = lerp(t, 1.05, 1.7, 0, 1, QUINT_IN_OUT);
-  const bpAlpha = interpolate(t, [1.0, 1.4], [0, 1], C);
   const glow = interpolate(t, [0.85, 0.98, 1.4], [0, 0.4, 0], C);
 
   const progress = (p: Piece) => lerp(t, p.start, p.start + GROW, 0, 1);
 
-  const line = (p: number) => ({ pathLength: 1, strokeDasharray: 1, strokeDashoffset: 1 - p, fill: "none", stroke: "rgba(255,255,255,0.10)", strokeWidth: 1 });
 
   return (
     <AbsoluteFill style={{ backgroundColor: BG }}>
@@ -99,23 +92,6 @@ export const NineReveal: React.FC = () => {
 
         <g filter="url(#cam)">
           <g transform={`translate(${FOCUS_X} ${FOCUS_Y}) scale(${s}) translate(${-FOCUS_X} ${-FOCUS_Y})`}>
-            {/* Blueprint icon grid (revealed by the pull-back) */}
-            <g opacity={bpAlpha}>
-              <line x1={G.x} y1={G.y} x2={G.x + G.s} y2={G.y + G.s} {...line(bp)} />
-              <line x1={G.x + G.s} y1={G.y} x2={G.x} y2={G.y + G.s} {...line(bp)} />
-              {[66, 132, 186.38, 264].map((d, i) => (
-                <circle key={i} cx={GCX} cy={GCY} r={d / 2} transform={`rotate(-90 ${GCX} ${GCY})`} {...line(bp)} />
-              ))}
-              {[66, 132, 198].map((o) => (
-                <g key={o}>
-                  <line x1={G.x + o} y1={G.y} x2={G.x + o} y2={G.y + G.s} {...line(bp)} />
-                  <line x1={G.x} y1={G.y + o} x2={G.x + G.s} y2={G.y + o} {...line(bp)} />
-                </g>
-              ))}
-              <rect x={GCX - 93.19} y={GCY - 93.19} width={186.38} height={186.38} {...line(bp)} />
-              <rect x={G.x} y={G.y} width={G.s} height={G.s} rx={56} {...line(bp)} />
-            </g>
-
             <g transform={`translate(${LOGO_X} ${LOGO_Y})`}>
               {/* Construction guides: cap, x-height, baseline + two verticals, spreading from the centre */}
               <g opacity={guideAlpha}>
