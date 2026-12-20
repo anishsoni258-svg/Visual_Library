@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nine splash animations</title>
+<meta name="claude:search" content="A gallery of splash screen animation options for the Nine app logo, shown as looping phone-sized videos on a dark background. Viewers can compare nine versions across three directions (blueprint build, candlestick formation, reference-style ink reveal), replay them all in sync and switch to slow motion. Also known as a motion review board or animation comparison sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#06080A;--panel:#0E1114;--line:#1C2126;--ink:#F2F5F7;--mute:#8A939B;--green:#22C55E;--red:#EF4444}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.55 Geist,system-ui,-apple-system,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;font-weight:500;margin:0 0 12px;letter-spacing:-.01em}
+h2{font-size:24px;line-height:1.15;font-weight:500;margin:0 0 4px}
+p{margin:0}
+.lede{color:var(--mute);max-width:62ch}
+.hero{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.phone{position:relative;aspect-ratio:9/20;border-radius:28px;overflow:hidden;background:#000;border:1px solid var(--line);box-shadow:0 30px 80px -30px rgba(0,0,0,.9)}
+.phone video{display:block;width:100%;height:100%;object-fit:cover}
+.hero .phone{max-width:340px;width:100%;margin:0 auto}
+.tag{display:inline-block;font-size:13px;font-weight:500;padding:3px 10px;border-radius:99px;background:var(--ink);color:var(--bg)}
+.tag.ghost{background:transparent;color:var(--mute);border:1px solid var(--line)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.steps{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.steps li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.steps b{font-weight:500;color:var(--mute);font-variant-numeric:tabular-nums}
+.bar{position:sticky;top:0;z-index:5;background:rgba(6,8,10,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-block:10px}
+.bar .grow{flex:1}
+button{font:inherit;font-size:15px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:0 16px;cursor:pointer}
+button:hover{border-color:#2c333a}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.track{margin-top:40px}
+.track header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:18px}
+.track header p{color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:20px}
+.card .phone{border-radius:22px}
+.card h3{font-size:16px;font-weight:500;margin:12px 0 2px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.card p{font-size:14px;color:var(--mute)}
+.card.dim .phone{opacity:.8}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+footer code{color:var(--ink)}
+@media(max-width:720px){.hero{grid-template-columns:minmax(0,1fr)}.hero .phone{max-width:260px}}
+</style>
+</head>
+<body>
+
+<section class="band">
+  <div class="wrap hero">
+    <div class="phone"><video id="hero" src="9-reveal-v5.mp4" poster="9-reveal-v5.jpg" muted loop playsinline autoplay preload="auto"></video></div>
+    <div>
+      <h1>Nine splash animations</h1>
+      <p class="lede">Every version made so far, in one place. The latest plays here: the N forms alone in the centre, then glides left while “ine” unrolls from behind it.</p>
+      <div class="meta"><span class="tag">Latest · v5</span><span class="tag ghost">2.0s</span><span class="tag ghost">60fps</span><span class="tag ghost">Remotion</span></div>
+      <ol class="steps">
+        <li><b>0–0.35s</b><span>Camera pushes in from a soft focus; construction guides spread out.</span></li>
+        <li><b>0.15–0.8s</b><span>The N ink-spreads in the centre: stems first, wicks last.</span></li>
+        <li><b>0.85–1.55s</b><span>The N glides left; “i”, “n”, “e” ink-spread out from behind it as the camera pulls back.</span></li>
+        <li><b>1.4–2.0s</b><span>Soft glow, then it holds on the Login position.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<div class="bar">
+  <div class="wrap band" style="padding-block:0">
+    <button id="replay" type="button">Replay all in sync</button>
+    <button id="slow" type="button" aria-pressed="false">Slow motion (0.25×)</button>
+    <button id="pause" type="button" aria-pressed="false">Pause</button>
+    <span class="grow"></span>
+  </div>
+</div>
+
+<main class="band" style="padding-top:8px">
+  <div class="wrap" id="tracks"></div>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <p>Source: the <code>splash-remotion</code> folder on branch <code>claude/brave-ptolemy-pl6oyo</code>. Option A was made with Figma Motion; its preview was rendered at 10fps, so it looks choppier than it plays in Figma.</p>
+  </div>
+</footer>
+
+<script>
+{
+  const tracks = [
+    { name: "A · Blueprint build", note: "Figma Motion. The icon grid assembles, then the wordmark slides in.", items: [
+      { f: "1-blueprint.mp4", t: "Blueprint", d: "Diagonals burst, circles ripple, grid cells spring in, letters slide and unblur." }
+    ]},
+    { name: "B · Candles become the N", note: "Remotion. A red and a green candlestick form the N, then “ine” follows.", items: [
+      { f: "2-candles-v1.mp4", t: "v1", d: "Upright candles grow, lean into the italic and snap together. Bouncy.", dim: true },
+      { f: "3-candles-v2.mp4", t: "v2", d: "Candles stay italic, smooth easing, blueprint grid draws in behind." },
+      { f: "4-candles-v3.mp4", t: "v3", d: "Candles tick up and down like live prices; the diagonal drops in." }
+    ]},
+    { name: "C · Reference-style ink reveal", note: "Remotion, modelled on the reference video: camera moves and letters that spread like ink.", items: [
+      { f: "5-reveal-v1.mp4", t: "v1", d: "Guides flash, strokes extend and thicken. Did not match the reference.", dim: true },
+      { f: "6-reveal-v2.mp4", t: "v2", d: "Push-in, ink-spread letters, zoom-out onto the blueprint grid." },
+      { f: "7-reveal-v3.mp4", t: "v3", d: "Same as v2, grid removed from the ending." },
+      { f: "8-reveal-v4.mp4", t: "v4", d: "N forms alone in the centre, glides left; “ine” unrolls with a blur." },
+      { f: "9-reveal-v5.mp4", t: "v5", d: "Same as v4, with ink spread on “ine” too.", latest: true }
+    ]}
+  ];
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  document.getElementById("tracks").innerHTML = tracks.map(tr => `
+    <section class="track">
+      <header><h2>${esc(tr.name)}</h2><p>${esc(tr.note)}</p></header>
+      <div class="grid">
+        ${tr.items.map(it => `
+          <article class="card${it.dim ? " dim" : ""}">
+            <div class="phone"><video src="${esc(it.f)}" poster="${esc(it.f.replace(".mp4", ".jpg"))}" muted loop playsinline ${reduce ? "controls" : "autoplay"} preload="auto"></video></div>
+            <h3>${esc(it.t)}${it.latest ? ' <span class="tag">Latest</span>' : ""}${it.dim ? ' <span class="tag ghost">Superseded</span>' : ""}</h3>
+            <p>${esc(it.d)}</p>
+          </article>`).join("")}
+      </div>
+    </section>`).join("");
+
+  const vids = () => [...document.querySelectorAll("video")];
+  if (reduce) { const h = document.getElementById("hero"); h.removeAttribute("autoplay"); h.controls = true; }
+
+  const slow = document.getElementById("slow");
+  const pause = document.getElementById("pause");
+  const play = v => { const p = v.play(); if (p) p.catch(() => { v.controls = true; }); };
+
+  document.getElementById("replay").addEventListener("click", () => {
+    pause.setAttribute("aria-pressed", "false"); pause.textContent = "Pause";
+    vids().forEach(v => { v.currentTime = 0; play(v); });
+  });
+  slow.addEventListener("click", () => {
+    const on = slow.getAttribute("aria-pressed") !== "true";
+    slow.setAttribute("aria-pressed", String(on));
+    vids().forEach(v => { v.playbackRate = on ? 0.25 : 1; });
+  });
+  pause.addEventListener("click", () => {
+    const on = pause.getAttribute("aria-pressed") !== "true";
+    pause.setAttribute("aria-pressed", String(on));
+    pause.textContent = on ? "Play" : "Pause";
+    vids().forEach(v => on ? v.pause() : play(v));
+  });
+}
+</script>
+</body>
+</html>
