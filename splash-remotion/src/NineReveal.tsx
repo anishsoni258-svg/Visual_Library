@@ -52,6 +52,12 @@ const letterIn = (t: number, leftEdge: number) => {
   for (let tt = 0.9; tt <= 1.55; tt += 0.01) { if (unroll(tt) >= leftEdge - N_RIGHT + 4) { tHit = tt; break; } }
   return lerp(t, tHit - 0.05, tHit + 0.3, 0, 1);
 };
+// Ink-spread progress for an "ine" letter: starts as the unroll edge reaches it
+const letterInk = (t: number, leftEdge: number) => {
+  let tHit = 1.55;
+  for (let tt = 0.9; tt <= 1.55; tt += 0.01) { if (unroll(tt) >= leftEdge - N_RIGHT + 4) { tHit = tt; break; } }
+  return lerp(t, tHit - 0.06, tHit + 0.4, 0, 1);
+};
 const MAX_ERODE = 6.6; // just over half the thickest stroke: everything starts hidden
 const GROW = 0.45;      // seconds for a stroke to spread to full weight
 
@@ -81,7 +87,7 @@ export const NineReveal: React.FC = () => {
 
   const glow = interpolate(t, [1.4, 1.52, 1.9], [0, 0.4, 0], C);
 
-  const progress = (p: Piece) => lerp(t, p.start, p.start + GROW, 0, 1);
+  const progress = (p: Piece) => (p.ine ? letterInk(t, p.x ?? 0) : lerp(t, p.start, p.start + GROW, 0, 1));
 
 
   return (
@@ -100,11 +106,6 @@ export const NineReveal: React.FC = () => {
           <clipPath id="behindN">
             <polygon points={`${dx + N_RIGHT + 40 * TAN},-40 ${dx + N_RIGHT + 40 * TAN + u},-40 ${dx + N_RIGHT - 110 * TAN + u},110 ${dx + N_RIGHT - 110 * TAN},110`} />
           </clipPath>
-          {PIECES.map((p, i) => p.ine ? (
-            <filter id={`soft${i}`} key={`s${i}`} x="-30%" y="-30%" width="160%" height="160%">
-              <feGaussianBlur stdDeviation={2.2 * (1 - letterIn(t, (p.x ?? 0)))} />
-            </filter>
-          ) : null)}
           {PIECES.map((p, i) => (
             <filter id={`ink${i}`} key={i} x="-30%" y="-30%" width="160%" height="160%">
               <feMorphology operator="erode" radius={MAX_ERODE * (1 - progress(p))} result="core" />
@@ -147,13 +148,9 @@ export const NineReveal: React.FC = () => {
                 const crisp = interpolate(k, [0.9, 0.995], [0, 1], C);
                 // N travels with dx; each "ine" letter glides in from the right
                 const li = p.ine ? letterIn(t, p.x ?? 0) : 1;
-                const ox = p.ine ? dx - 10 * (1 - li) : dx;
+                const ox = p.ine ? dx - 6 * (1 - li) : dx;
                 const tr = `translate(${(p.x ?? 0) + ox} ${p.y ?? 0})`;
-                const body = p.ine ? (
-                  <g filter={`url(#soft${i})`} opacity={0.15 + 0.85 * li}>
-                    <path d={p.d} transform={tr} fill={WHITE} />
-                  </g>
-                ) : (
+                const body = (
                   <g>
                     <g filter={`url(#ink${i})`} opacity={crisp >= 1 ? 0 : 1}>
                       <path d={p.d} transform={tr} fill={WHITE} />
