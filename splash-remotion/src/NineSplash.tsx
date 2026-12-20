@@ -52,13 +52,22 @@ export const NineSplash: React.FC = () => {
   const SPREAD = 26;
 
   // ---- Beat 2: candles glide together, the diagonal (price move) connects them (0.9 - 1.35s) ----
-  const join = tween(f, 25, 38, 1, 0, INOUT);
-  const sweep = tween(f, 30, 41, 0, 1, INOUT);
-  const toWhite = tween(f, 34, 42, 0, 1, INOUT);
-  const glow = interpolate(f, [38, 41, 50], [0, 0.55, 0], C);
+  // Live "price ticks": candles bob up/down in opposite phase, damping to rest before they join
+  const TAN = Math.tan((9.9 * Math.PI) / 180); // move along the italic axis so the slant never breaks
+  const tick = (phase: number) => {
+    const t = interpolate(f, [14, 32], [0, 1], C);
+    return Math.sin(t * Math.PI * 2.5 + phase) * 7 * (1 - INOUT(t)) * Math.min(1, (f - 14) / 4 > 0 ? (f - 14) / 4 : 0);
+  };
+  const bobL = tick(0), bobR = tick(Math.PI);
+  const join = tween(f, 28, 40, 1, 0, INOUT);
+  // The central diagonal drops in from above along the slant, landing as the candles meet
+  const drop = tween(f, 31, 42, 1, 0, OUT);
+  const sweep = tween(f, 31, 40, 0, 1, INOUT);
+  const toWhite = tween(f, 36, 44, 0, 1, INOUT);
+  const glow = interpolate(f, [40, 43, 52], [0, 0.55, 0], C);
 
   // ---- Beat 3: "ine" slides out from behind the N (1.35 - 1.85s) ----
-  const ine = (i: number) => tween(f, 40 + i * 2.5, 54 + i * 2.5, 0, 1);
+  const ine = (i: number) => tween(f, 42 + i * 2, 53 + i * 2, 0, 1);
 
   const H = 65.33; // baseline of the wordmark
   // Clip that rises from the baseline upward: keeps the italic shape intact while it grows
@@ -100,13 +109,15 @@ export const NineSplash: React.FC = () => {
         <g transform={`translate(${LOGO_X} ${LOGO_Y})`}>
           <g opacity={glow} filter="url(#glow)"><path d={LEFT + RIGHT + DIAG} fill={WHITE} /></g>
 
-          <g transform={`translate(${-SPREAD * join} 0)`} clipPath="url(#riseL)">
+          <g transform={`translate(${-SPREAD * join - bobL * TAN} ${bobL})`} clipPath="url(#riseL)">
             <path d={LEFT} fill={interpolateColors(toWhite, [0, 1], [RED, WHITE])} />
           </g>
-          <g transform={`translate(${SPREAD * join} 0)`} clipPath="url(#riseR)">
+          <g transform={`translate(${SPREAD * join - bobR * TAN} ${bobR})`} clipPath="url(#riseR)">
             <path d={RIGHT} fill={interpolateColors(toWhite, [0, 1], [GREEN, WHITE])} />
           </g>
-          <path d={DIAG} fill={WHITE} clipPath="url(#sweep)" />
+          <g transform={`translate(${30 * drop * TAN} ${-30 * drop})`} opacity={sweep}>
+            <path d={DIAG} fill={WHITE} clipPath="url(#sweep)" />
+          </g>
 
           <g clipPath="url(#behindN)">
             {INE.map((l, i) => {
