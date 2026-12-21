@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nine motion: loader and splash</title>
-<meta name="claude:search" content="Motion review board for the Nine trading app, built from its italic candlestick logo. The Loading view shows four loading animation concepts (live chart tape, a printing candle, the N written in one stroke, a chart that morphs into the N) large and at 16 to 48px on dark and light, with speed, pause and a scrub slider. The Splash view shows nine splash screen versions as looping phone videos, replayable in sync and in slow motion. Also known as spinner explorations, logo reveal options or an animation comparison sheet.">
+<meta name="claude:search" content="Motion review board for the Nine trading app, built from its italic candlestick logo. The Loading view leads with the production loader, a live chart tape that prints candles out of a price line, with its beat timeline, a before and after comparison, and its Lottie file playing beside the web version; the other concepts follow, all with speed, pause and a scrub slider. The Splash view shows nine splash screen versions as looping phone videos, replayable in sync and in slow motion. Also known as spinner explorations, logo reveal options or an animation comparison sheet.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
 <style>
@@ -65,6 +65,26 @@ footer code{color:var(--ink)}
 .sz figcaption{font-size:13px;opacity:.55}
 .concept,.round{scroll-margin-top:80px}
 .round{margin-top:clamp(40px,6vw,72px);padding-top:28px;border-top:1px solid var(--line)}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.vs figure{margin:0;display:grid;gap:8px}
+.vs figcaption{font-size:14px;color:var(--mute)}
+.vs .stage{border-radius:20px}
+.vs .stage svg,.lhost{width:56%;height:56%}
+.beat{position:relative;display:grid;gap:7px;margin:20px 0 4px}
+.beat .row{display:grid;grid-template-columns:118px minmax(0,1fr);gap:12px;align-items:center;font-size:14px}
+.beat .row>span{color:var(--mute)}
+.trk{position:relative;height:14px;border-radius:4px;background:#151a1f}
+.trk i{position:absolute;top:0;bottom:0;border-radius:4px;background:var(--ink)}
+.trk i.hold{background:transparent;border:1px dashed #3a434c}
+.ticks{position:relative;height:18px;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.ticks span{position:absolute;transform:translateX(-50%)}
+.ticks span:first-child{transform:none}.ticks span:last-child{transform:translateX(-100%)}
+.lane{position:absolute;top:-4px;bottom:22px;left:130px;right:0;pointer-events:none}
+.head{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:#ff4f00}
+.changes{margin:16px 0 0;padding-left:1.2em;display:grid;gap:10px}
+.changes b{font-weight:500}
+.copy{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 4px}
+code{font-size:.92em}
 
 /* splash view */
 .hero{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
@@ -106,12 +126,7 @@ footer code{color:var(--ink)}
   <header class="band">
     <div class="wrap">
       <h1>Nine loading animation</h1>
-      <p class="mute" style="max-width:66ch">Round two. Every concept uses the logo’s own geometry: sharp italic candles at 9.9°, solid wicks, and one colour that follows the theme. The motion works in beats, one decisive move then stillness, instead of everything moving at once.</p>
-      <div class="why">
-        <div><b>Beats, not waves</b><span class="mute">A fast snap, then a hold. One thing moves at a time, so the eye always knows where to look.</span></div>
-        <div><b>Masks, not squash</b><span class="mute">Shapes are revealed by hard-edged masks, as if printed. Nothing stretches or wobbles.</span></div>
-        <div><b>Two curves only</b><span class="mute">Expo-out for arrivals, a steep in-out for transitions. The same curves across all four concepts.</span></div>
-      </div>
+      <p class="mute" style="max-width:66ch">Live tape, refined for production. A tiny live chart: every 0.6s it shifts one candle left, prints the next one straight out of the price line, then holds still. It ships as a Lottie file and a web component, both generated from one source file.</p>
     </div>
   </header>
 
@@ -121,12 +136,90 @@ footer code{color:var(--ink)}
       <button type="button" data-speed="0.5" aria-pressed="false">0.5×</button>
       <button type="button" data-speed="0.25" aria-pressed="false">0.25×</button>
       <button type="button" id="lpause" aria-pressed="false">Pause</button>
+      <button type="button" id="intro">Replay intro</button>
       <label class="scrub"><span class="mute">Scrub</span><input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Scrub through each loop"><output id="pct">0%</output></label>
     </div>
   </div>
 
   <main class="band" style="padding-top:0">
-    <div class="wrap" id="concepts"></div>
+    <div class="wrap">
+      <section class="concept" id="tape">
+        <div class="stage" data-k="tape2" data-big></div>
+        <div>
+          <h2>A · Live tape</h2>
+          <div class="tags"><span class="tag on">Production · v2</span><span class="tag">3.0s loop</span><span class="tag">60fps</span><span class="tag">Lottie and web</span></div>
+          <p>Each candle opens at the last close, so the price line is the live price: the new candle grows out of it and the line rides its close. Then the chart holds for a quarter of a second before the next tick.</p>
+          <div class="beat" role="img" aria-label="One beat of 600ms: shift 0 to 217ms, old candle out 0 to 150ms, wick 183 to 417ms, body and price line 217 to 483ms, hold to 600ms">
+            <div class="row"><span>Shift</span><div class="trk"><i style="left:0;width:36.1%"></i></div></div>
+            <div class="row"><span>Old candle out</span><div class="trk"><i style="left:0;width:25%"></i></div></div>
+            <div class="row"><span>Wick</span><div class="trk"><i style="left:30.6%;width:38.9%"></i></div></div>
+            <div class="row"><span>Body + price</span><div class="trk"><i style="left:36.1%;width:44.4%"></i></div></div>
+            <div class="row"><span>Hold</span><div class="trk"><i class="hold" style="left:80.6%;width:19.4%"></i></div></div>
+            <div class="row"><span></span><div class="ticks"><span style="left:0">0</span><span style="left:33.33%">200ms</span><span style="left:66.67%">400ms</span><span style="left:100%">600ms</span></div></div>
+            <div class="lane"><div class="head" id="head"></div></div>
+          </div>
+          <ul class="spec">
+            <li><b>Beat</b><span>0.6s: shift 0–0.22s, print 0.18–0.48s, hold to 0.6s</span></li>
+            <li><b>Loop</b><span>3.0s, five candles, seamless. Intro 0.5s, plays once</span></li>
+            <li><b>Curves</b><span>Shift <code>cubic-bezier(0.76, 0, 0.24, 1)</code>. Print <code>cubic-bezier(0.16, 1, 0.3, 1)</code></span></li>
+            <li><b>Geometry</b><span>48 box. Body 7.5, wick 2, spacing 13, slant 9.9°. Price line 0.75 at 35%</span></li>
+            <li><b>Sizes</b><span>20px and up. Under 20px use B · Print</span></li>
+            <li><b>Reduced motion</b><span>Still chart, slow opacity pulse</span></li>
+          </ul>
+          <div class="sizes">
+            <div class="sz"><figure><span data-k="tape2" style="width:16px;height:16px;display:block"></span><figcaption>16</figcaption></figure><figure><span data-k="tape2" style="width:24px;height:24px;display:block"></span><figcaption>24</figcaption></figure><figure><span data-k="tape2" style="width:32px;height:32px;display:block"></span><figcaption>32</figcaption></figure><figure><span data-k="tape2" style="width:48px;height:48px;display:block"></span><figcaption>48</figcaption></figure></div>
+            <div class="sz light"><figure><span data-k="tape2" style="width:16px;height:16px;display:block"></span><figcaption>16</figcaption></figure><figure><span data-k="tape2" style="width:24px;height:24px;display:block"></span><figcaption>24</figcaption></figure><figure><span data-k="tape2" style="width:32px;height:32px;display:block"></span><figcaption>32</figcaption></figure><figure><span data-k="tape2" style="width:48px;height:48px;display:block"></span><figcaption>48</figcaption></figure></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="concept" id="changes">
+        <div class="vs">
+          <figure><div class="stage" data-k="tape1" data-big></div><figcaption>v1</figcaption></figure>
+          <figure><div class="stage" data-k="tape2" data-big></div><figcaption>v2</figcaption></figure>
+        </div>
+        <div>
+          <h2>What changed from v1</h2>
+          <ol class="changes">
+            <li><b>The price line drives the chart.</b> <span class="mute">Each candle opens at the last close, so the new candle grows out of the line and the line rides its close. In v1 the candles sat at unrelated prices and the line was decoration.</span></li>
+            <li><b>The shift has a start and a stop.</b> <span class="mute">v1 used expo-out, which starts at full speed and reads as a jump at 24px. v2 uses a steep in-out, like a tape advancing one notch. Printing stays expo-out.</span></li>
+            <li><b>A real hold.</b> <span class="mute">The beat goes from 0.55s to 0.6s and the print now finishes at 0.48s, so every beat ends in stillness.</span></li>
+            <li><b>A clean exit.</b> <span class="mute">The oldest candle is gone before it reaches the window edge, so no sliver hangs there.</span></li>
+            <li><b>Built for small sizes.</b> <span class="mute">Wick 1.6 to 2, body 7 to 7.5, so the wick stays 1px wide at 24px.</span></li>
+            <li><b>Optically centred.</b> <span class="mute">Averaged over the loop, the chart’s centre sits on the box centre.</span></li>
+            <li><b>An intro.</b> <span class="mute">0.5s: the candles print in from the left and the price line draws across, so the loader never pops in.</span></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="concept" id="handoff">
+        <div class="vs">
+          <figure><div class="stage" data-k="tape2" data-big></div><figcaption>Web component</figcaption></figure>
+          <figure><div class="stage"><div class="lhost" id="lottie-host"></div></div><figcaption id="lottie-cap">Lottie file</figcaption></figure>
+        </div>
+        <div>
+          <h2>Hand-off</h2>
+          <p class="mute">Both players run the shipped files on the same clock. In a frame-by-frame test they differed by at most 24 of 57,600 pixels, all on anti-aliased edges.</p>
+          <div class="copy">
+            <button type="button" data-copy="dark">Copy Lottie, dark UI</button>
+            <button type="button" data-copy="light">Copy Lottie, light UI</button>
+            <button type="button" data-copy="js">Copy web component</button>
+          </div>
+          <ul class="spec">
+            <li><b>Lottie</b><span>iOS, Android, React Native, web. Play frames 0–30 once (marker <code>intro</code>), then loop 30–210 (marker <code>loop</code>). 13.5 KB, no skew, effects or expressions</span></li>
+            <li><b>Web</b><span>One file, no dependencies: load <code>nine-loader.js</code>, then use <code>&lt;nine-loader&gt;</code>. Colour comes from CSS <code>color</code></span></li>
+            <li><b>When to show</b><span>Only when a wait passes 300ms. Fade it out in 150ms when the content is ready</span></li>
+            <li><b>Files</b><span><code>loader/live-tape/</code> on branch <code>claude/brave-ptolemy-pl6oyo</code>, with a step-by-step README</span></li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <div class="wrap round">
+      <h2>Other concepts</h2>
+      <p class="mute" style="max-width:66ch">Round two, unchanged. B is the companion for spots under 20px; C and D are parked.</p>
+      <div id="concepts"></div>
+    </div>
     <div class="wrap round">
       <h2>Round one, for reference</h2>
       <p class="mute" style="max-width:66ch">The first attempt, kept so the change in direction is visible. It was rejected: stretched shapes, a continuous wave, no moment of stillness.</p>
@@ -201,7 +294,7 @@ footer code{color:var(--ink)}
   const PAT = [[-4, 4, 6.5, -6], [-3, 5, 7.5, -4.5], [3, -3, 5, -5.5], [-5, 3, 5, -7], [-2, 5, 8, -3.5]]; // open, close, high, low
   const NOISE = [0, 3, -2, 2, -1], STEP = 4, BEAT = 0.55;
   const tape = {
-    key: "tape", name: "A · Live tape", dur: BEAT * 5, vb: "0 0 48 48", pick: true,
+    key: "tape1", name: "A · Live tape v1", dur: BEAT * 5, vb: "0 0 48 48",
     tags: ["Recommended default", "Any screen, 20–64px"],
     idea: "A tiny live chart. Every beat the chart snaps one candle to the left and the newest candle prints at the right edge, wick first, then the body from open to close. A hairline marks the last price. It never repeats a visible pattern and the trend only ever rises.",
     brand: "It is literally the product: a market ticking forward. The candles are the logo’s candles.",
@@ -346,7 +439,7 @@ footer code{color:var(--ink)}
     }
   };
 
-  const concepts = [tape, print, write, chartN, ticker];
+  const concepts = [print, write, chartN, ticker];
   const card = c => `
     <section class="concept${c.dim ? " dim" : ""}" id="${c.key}">
       <div class="stage" data-k="${c.key}" data-big></div>
@@ -364,28 +457,39 @@ footer code{color:var(--ink)}
   document.getElementById("concepts").innerHTML = concepts.filter(c => !c.dim).map(card).join("");
   document.getElementById("round-one").innerHTML = concepts.filter(c => c.dim).map(card).join("");
 
+  // Players. The production loader (tape2) and its Lottie are added by the module script below.
   const players = [];
-  document.querySelectorAll("#view-loader [data-k]").forEach(host => {
-    const c = concepts.find(x => x.key === host.dataset.k);
+  const attach = c => document.querySelectorAll(`#view-loader [data-k="${c.key}"]`).forEach(host => {
     const svg = el("svg", { viewBox: c.vb, fill: "currentColor", role: "img", "aria-label": c.name + " loader" }, host);
     if (!host.hasAttribute("data-big")) { svg.setAttribute("width", "100%"); svg.setAttribute("height", "100%"); }
     players.push({ c, draw: c.make(svg) });
   });
+  [tape, ...concepts].forEach(attach);
+  window.nineRegister = c => (c.make ? attach(c) : players.push(c));
 
-  let speed = 1, lpaused = false, clock = 0, last = performance.now(), loaderOn = true;
-  const scrub = document.getElementById("scrub"), pct = document.getElementById("pct"), lpause = document.getElementById("lpause");
+  // Clock in seconds. Below zero is the production loader's intro; the page opens with it.
+  const REF = 3.0, INTRO = 0.5, BEAT2 = 0.6;
+  const mod = (a, n) => ((a % n) + n) % n;
+  let speed = 1, lpaused = false, clock = -INTRO, last = performance.now(), loaderOn = true;
+  const scrub = document.getElementById("scrub"), pct = document.getElementById("pct"), lpause = document.getElementById("lpause"), head = document.getElementById("head");
   const setLPause = on => { lpaused = on; lpause.setAttribute("aria-pressed", String(on)); lpause.textContent = on ? "Play" : "Pause"; };
-  const render = () => players.forEach(p => p.draw(lpaused ? (scrub.value / 1000) * p.c.dur : clock % p.c.dur));
+  const timeFor = p => lpaused ? (scrub.value / 1000) * p.c.dur : (p.c.intro && clock < 0 ? clock : mod(clock, p.c.dur));
+  const render = () => {
+    players.forEach(p => p.draw(timeFor(p)));
+    const tt = lpaused ? (scrub.value / 1000) * REF : clock;
+    head.style.left = (tt < 0 ? 0 : (mod(tt, BEAT2) / BEAT2) * 100) + "%";
+  };
   const frame = now => {
     const dt = Math.min(0.1, (now - last) / 1000); last = now;
     if (loaderOn) {
-      if (!lpaused) { clock += dt * speed; const ref = (clock % tape.dur) / tape.dur; scrub.value = Math.round(ref * 1000); pct.textContent = Math.round(ref * 100) + "%"; }
+      if (!lpaused) { clock += dt * speed; const ref = clock < 0 ? 0 : mod(clock, REF) / REF; scrub.value = Math.round(ref * 1000); pct.textContent = Math.round(ref * 100) + "%"; }
       render();
     }
     requestAnimationFrame(frame);
   };
   if (reduce) { scrub.value = 700; pct.textContent = "70%"; setLPause(true); }
   requestAnimationFrame(frame);
+  document.getElementById("intro").addEventListener("click", () => { clock = -INTRO; setLPause(false); });
 
   document.querySelectorAll("[data-speed]").forEach(b => b.addEventListener("click", () => {
     speed = +b.dataset.speed;
@@ -459,6 +563,34 @@ footer code{color:var(--ink)}
   addEventListener("hashchange", route);
   route();
 }
+</script>
+<script src="https://cdn.jsdelivr.net/npm/lottie-web@5.12.2/build/player/lottie_light.min.js" defer></script>
+<script type="module">
+  // The production loader, loaded from the same file that ships.
+  import { mount, SPEC, FPS } from "./live-tape/nine-loader.js";
+  const toFrame = t => (t < 0 ? (t + SPEC.intro / FPS) * FPS : SPEC.intro + t * FPS);
+  window.nineRegister({ key: "tape2", name: "A · Live tape v2", vb: "0 0 48 48", dur: SPEC.loop / FPS, intro: SPEC.intro / FPS,
+    make: svg => { const draw = mount(svg); return t => draw(toFrame(t)); } });
+
+  // The shipped Lottie file, played by lottie-web on the page clock.
+  const cap = document.getElementById("lottie-cap");
+  if (window.lottie) {
+    const anim = lottie.loadAnimation({ container: document.getElementById("lottie-host"), renderer: "svg", loop: false, autoplay: false, path: "live-tape/nine-loader.on-dark.json" });
+    anim.addEventListener("DOMLoaded", () => window.nineRegister({ c: { dur: SPEC.loop / FPS, intro: SPEC.intro / FPS }, draw: t => anim.goToAndStop(toFrame(t), true) }));
+    anim.addEventListener("data_failed", () => { cap.textContent = "Lottie file could not load"; });
+  } else cap.textContent = "Lottie player could not load";
+
+  // Copy buttons: fetch the shipped files up front, copy on click.
+  const files = { dark: "live-tape/nine-loader.on-dark.json", light: "live-tape/nine-loader.on-light.json", js: "live-tape/nine-loader.js" };
+  const texts = {};
+  for (const [k, u] of Object.entries(files)) fetch(u).then(r => (r.ok ? r.text() : Promise.reject())).then(t => { texts[k] = t; }).catch(() => {});
+  document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", () => {
+    const label = (b.dataset.label ||= b.textContent);
+    const say = m => { b.textContent = m; setTimeout(() => { b.textContent = label; }, 1600); };
+    const t = texts[b.dataset.copy];
+    if (!t) return say("Not loaded yet");
+    navigator.clipboard.writeText(t).then(() => say("Copied"), () => say("Copy blocked"));
+  }));
 </script>
 </body>
 </html>
