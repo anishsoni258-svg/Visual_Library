@@ -11,15 +11,25 @@ Preview: the Loading tab of the Nine motion artifact.
 | `nine-loader.js` | The source of truth (timing, geometry, price series) and a ready-made web component, `<nine-loader>`. No dependencies. |
 | `nine-loader.on-dark.json` | Lottie, white ink, for dark screens. |
 | `nine-loader.on-light.json` | Lottie, near-black ink (`#0B0E11`), for light screens. |
-| `build-lottie.mjs` | Rebuilds both Lottie files from `nine-loader.js`. |
+| `nine-loader-camera.on-dark.json` | Zoom-out variant, white ink. |
+| `nine-loader-camera.on-light.json` | Zoom-out variant, near-black ink. |
+| `build-lottie.mjs` | Rebuilds all four Lottie files from `nine-loader.js`. |
 
-Both Lottie files are about 14 KB each, 48 x 48, 60fps, 210 frames. They use only paths, fills, group position and opacity, and one mask: no skew, effects or expressions. So lottie-web, lottie-ios, lottie-android and lottie-react-native all draw them the same way.
+The standard Lottie files are about 14 KB each, 48 x 48, 60fps, 210 frames. The zoom-out files are about 15 KB and 276 frames. They use only paths, fills, group position, scale and opacity, and one mask: no skew, effects or expressions. So lottie-web, lottie-ios, lottie-android and lottie-react-native all draw them the same way.
 
 ## How it should play
 
 1. Play frames **0 to 30 once**. This is the intro (marker `intro`).
 2. Then loop frames **30 to 210** forever (marker `loop`).
 3. If you skip the intro, just loop 30 to 210.
+
+## Zoom-out variant
+
+The same tape with a camera, for big moments such as app launch and full-screen waits. The intro starts pulled back and pushes in as the chart forms. After the dip prints, the camera pulls back to show the run-up, holds, then punches back in for the next rally. One camera move per loop, 4.1s in total.
+
+- **Size:** 48px and up. Below that the pulled-back candles are too small to read, so use the standard loader.
+- **Lottie:** use `nine-loader-camera.on-dark.json` or `nine-loader-camera.on-light.json`. Play frames 0 to 30 once, then loop **30 to 276** (same markers, `intro` and `loop`). In the code samples below, swap the file name and use 276 wherever you see 210.
+- **Web:** add the `camera` attribute: `<nine-loader camera style="width:64px;height:64px"></nine-loader>`.
 
 ## Rules for using it
 

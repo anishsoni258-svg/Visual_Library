@@ -14,6 +14,7 @@
  *
  * Attributes: label  accessible name, default "Loading"
  *             no-intro  start straight in the loop
+ *             camera  the "zoom out" variant, for 48px and up (see SPEC.camera)
  * Colour follows CSS `color`. Size follows CSS width and height (keep it square, 20px or more).
  * With reduced motion on, it shows a still chart that slowly pulses.
  * It pauses while offscreen.
@@ -54,6 +55,22 @@ export const SPEC = {
 };
 SPEC.loop = SPEC.beat * SPEC.delta.length; // 180 frames = 3.0s
 
+// Camera variant ("zoom out"). After the red candle prints, the camera pulls back to show the
+// uptrend, holds, then punches back in for the next rally. One phrase per loop, nothing per beat.
+SPEC.camera = {
+  introZoom: 0.6,        // the intro starts pulled back, the chart forms small in the centre...
+  introPush: [6, 30],    // ...and the camera pushes in, sharp in-out
+  zoom: 0.5,             // how far the camera pulls back after the red candle
+  history: 3,            // older candles that come into view
+  phrase: 66,            // frames added after the last beat, so the loop is 4.1s
+  pull: [0, 24],         // pull back, sharp in-out
+  punch: [46, 64],       // hold wide, then punch back in, expo-out
+  lineSpan: [-150, 200], // the price line runs past both edges, so it fills the window at any zoom
+  fadeLen: 5,            // older candles fade in once fully inside, and out before the edge
+};
+SPEC.cameraLoop = SPEC.loop + SPEC.camera.phrase; // 246 frames = 4.1s
+export const loopFrames = camera => (camera ? SPEC.cameraLoop : SPEC.loop);
+
 // cubic-bezier easing, solved by bisection (stable for steep curves)
 export const bezier = (x1, y1, x2, y2) => {
   const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx;
@@ -85,13 +102,56 @@ export function candle(j) {
 /** Screen y (before the italic skew) of a price, with the camera at `cam` candles along. */
 export const priceY = (pr, cam) => 24 - (pr - SPEC.step * cam - SPEC.mid) * SPEC.px;
 
+/** Camera target when pulled back (before the skew): centred on the recent run. */
+export const WIDE = (() => {
+  const H = SPEC.camera.history, k = SPEC.delta.length;
+  let top = Infinity, bot = -Infinity;
+  for (let s = -H; s < 3; s++) {
+    const d = candle(k + s);
+    top = Math.min(top, priceY(d.h, k));
+    bot = Math.max(bot, priceY(d.l, k));
+  }
+  const left = SPEC.first - H * SPEC.slot - SPEC.bodyW / 2, right = SPEC.first + 2 * SPEC.slot + SPEC.bodyW / 2;
+  return { x: (left + right) / 2, y: (top + bot) / 2 };
+})();
+
+/** How far the camera is pulled back (0 = normal, 1 = wide) at frame q of the camera phrase. */
+const pullback = q => seg(q, SPEC.camera.pull, SHARP) - seg(q, SPEC.camera.punch, EXPO);
+
 /**
- * Geometry at frame f (intro is 0 to 30, the loop runs from 30 on and repeats every 180).
- * Coordinates are before the italic skew. Returns candles with centre x, body and wick spans,
- * opacity, and the price line.
+ * Fade timings for the older candles, worked out from where they are, so none of them is ever
+ * cut by the window edge: each fades in once it is fully inside and fades out before it leaves.
+ * One entry per older candle (nearest first): { in: [a, b], out: [c, d] } in phrase frames, or null.
  */
-export function state(f) {
-  const S = SPEC, out = { candles: [], line: null };
+export const HISTORY_FADES = (() => {
+  const S = SPEC, K = S.camera, k = S.delta.length, edge = S.win[0] + 0.5;
+  const leftmost = (s, q) => {
+    const w = pullback(q), z = lerp(1, K.zoom, w), cx = lerp(24, WIDE.x, w), cy = lerp(24, WIDE.y, w);
+    const d = candle(k + s), x = S.first + s * S.slot;
+    const yBot = 24 + (priceY(d.l, k) - cy) * z, yBody = 24 + (priceY(Math.min(d.o, d.c), k) - cy) * z;
+    const sx = (xx, y) => 24 + (xx - cx) * z - (y - 24) * TAN; // zoom, then the italic skew
+    return Math.min(sx(x - S.bodyW / 2, yBody), sx(x - S.wickW / 2, yBot));
+  };
+  const out = [];
+  for (let s = -1; s >= -K.history; s--) {
+    let qin = null, qout = null;
+    for (let q = K.pull[0]; q <= K.punch[0]; q += 0.25) if (leftmost(s, q) >= edge) { qin = q; break; }
+    for (let q = K.punch[0]; q <= K.punch[1]; q += 0.25) if (leftmost(s, q) < edge) { qout = q; break; }
+    if (qin === null || qout === null) { out.push(null); continue; }
+    const a = Math.ceil(qin), d = Math.floor(qout);
+    out.push(d - K.fadeLen - (a + K.fadeLen) < 4 ? null : { in: [a, a + K.fadeLen], out: [d - K.fadeLen, d] });
+  }
+  return out;
+})();
+
+/**
+ * Geometry at frame f. The intro is frames 0 to 30; the loop runs from 30 and repeats every
+ * 180 frames (240 with the camera). Coordinates are before the italic skew. Returns candles with
+ * centre x, body and wick spans, widths and opacity, and the price line.
+ */
+export function state(f, camera = false) {
+  const S = SPEC, K = S.camera, out = { candles: [], line: null };
+  let z = 1, cx = 24, cy = 24; // camera zoom and the point it zooms about
   const put = (x, d, cam, body, wick, op) => {
     const yo = priceY(d.o, cam), yc = lerp(yo, priceY(d.c, cam), body);
     out.candles.push({
@@ -108,23 +168,47 @@ export function state(f) {
         seg(f, [S.introWick[0] + o, S.introWick[1] + o], EXPO), 1);
     }
     out.line = { y: priceY(candle(2).c, 0), x0: S.win[0], x1: lerp(S.win[0], S.win[1], seg(f, S.introLine, SHARP)) };
-    return out;
+    if (camera) z = lerp(K.introZoom, 1, seg(f, K.introPush, SHARP)); // push in as the chart forms
+  } else {
+    const lf = (f - S.intro) % loopFrames(camera);
+    let k, e = 0, g = 0, gw = 0, fo = 0, q = -1;
+    if (lf < S.loop) { // a tick: shift, then print
+      k = Math.floor(lf / S.beat);
+      const p = lf - k * S.beat;
+      e = seg(p, S.snap, SHARP); g = seg(p, S.body, EXPO); gw = seg(p, S.wick, EXPO); fo = seg(p, S.fade, SHARP);
+    } else { // the camera phrase: the ticks rest while the camera pulls back and punches in
+      k = S.delta.length;
+      q = lf - S.loop;
+      const w = pullback(q);
+      z = lerp(1, K.zoom, w); cx = lerp(24, WIDE.x, w); cy = lerp(24, WIDE.y, w);
+    }
+    const hist = s => { const h = HISTORY_FADES[-s - 1]; return h && q >= 0 ? seg(q, h.in, SHARP) - seg(q, h.out, SHARP) : 0; };
+    for (let s = camera ? -K.history : 0; s < 4; s++) {
+      put(S.first + (s - e) * S.slot, candle(k + s), k + e,
+        s < 3 ? 1 : g, s < 3 ? 1 : gw, s < 0 ? hist(s) : s === 0 ? 1 - fo : 1); // the oldest fades as it leaves
+    }
+    const span = camera ? K.lineSpan : S.win;
+    out.line = { y: priceY(lerp(candle(k + 2).c, candle(k + 3).c, g), k + e), x0: span[0], x1: span[1] };
   }
-  const lf = (f - S.intro) % S.loop, k = Math.floor(lf / S.beat), p = lf - k * S.beat;
-  const e = seg(p, S.snap, SHARP), g = seg(p, S.body, EXPO), gw = seg(p, S.wick, EXPO), fo = seg(p, S.fade, SHARP);
-  for (let s = 0; s < 4; s++) {
-    put(S.first + (s - e) * S.slot, candle(k + s), k + e,
-      s < 3 ? 1 : g, s < 3 ? 1 : gw, s === 0 ? 1 - fo : 1); // the oldest fades as it leaves
+  const X = x => 24 + (x - cx) * z, Y = y => 24 + (y - cy) * z;
+  for (const c of out.candles) {
+    c.x = X(c.x); c.body = c.body.map(Y); c.wick = c.wick.map(Y);
+    c.bw = S.bodyW * z; c.ww = S.wickW * z;
   }
-  out.line = { y: priceY(lerp(candle(k + 2).c, candle(k + 3).c, g), k + e), x0: S.win[0], x1: S.win[1] };
+  const L = out.line;
+  L.y = Y(L.y); L.x0 = X(L.x0); L.x1 = X(L.x1); L.h = S.line.h * z;
+  out.z = z;
   return out;
 }
 
 const NS = "http://www.w3.org/2000/svg";
 let uid = 0;
 
-/** Build the loader inside an <svg viewBox="0 0 48 48" fill="currentColor">. Returns draw(frame). */
-export function mount(svg) {
+/**
+ * Build the loader inside an <svg viewBox="0 0 48 48" fill="currentColor">. Returns draw(frame).
+ * Pass { camera: true } for the zoom-out variant.
+ */
+export function mount(svg, { camera = false } = {}) {
   const mk = (tag, attrs, parent) => {
     const e = document.createElementNS(NS, tag);
     for (const k in attrs) e.setAttribute(k, attrs[k]);
@@ -135,30 +219,32 @@ export function mount(svg) {
   mk("rect", { x: SPEC.win[0], y: -20, width: SPEC.win[1] - SPEC.win[0], height: 88 }, clip);
   const skew = mk("g", { transform: "translate(0 24) skewX(-9.9) translate(0 -24)" }, svg);
   const inner = mk("g", { "clip-path": `url(#${id})` }, skew);
-  const line = mk("rect", { height: SPEC.line.h, opacity: SPEC.line.opacity }, inner);
-  const slots = [0, 1, 2, 3].map(() => {
+  const line = mk("rect", { opacity: SPEC.line.opacity }, inner);
+  const slots = Array.from({ length: camera ? SPEC.camera.history + 4 : 4 }, () => {
     const g = mk("g", {}, inner);
-    return { g, w: mk("rect", { width: SPEC.wickW }, g), b: mk("rect", { width: SPEC.bodyW }, g) };
+    return { g, w: mk("rect", {}, g), b: mk("rect", {}, g) };
   });
   const span = (r, x, w, [a, b]) => {
     r.setAttribute("x", (x - w / 2).toFixed(3));
+    r.setAttribute("width", w.toFixed(3));
     r.setAttribute("y", a.toFixed(3));
     r.setAttribute("height", Math.max(0, b - a).toFixed(3));
   };
   return f => {
-    const st = state(f);
+    const st = state(f, camera);
     slots.forEach((s, i) => {
-      const c = st.candles[i];
-      s.g.setAttribute("display", c ? "inline" : "none");
-      if (!c) return;
+      const c = st.candles[i], on = !!c && c.op > 0.001;
+      s.g.setAttribute("display", on ? "inline" : "none");
+      if (!on) return;
       s.g.setAttribute("opacity", c.op.toFixed(3));
-      span(s.w, c.x, SPEC.wickW, c.wick);
-      span(s.b, c.x, SPEC.bodyW, c.body);
+      span(s.w, c.x, c.ww, c.wick);
+      span(s.b, c.x, c.bw, c.body);
     });
     const L = st.line;
     line.setAttribute("x", L.x0.toFixed(3));
     line.setAttribute("width", Math.max(0, L.x1 - L.x0).toFixed(3));
-    line.setAttribute("y", (L.y - SPEC.line.h / 2).toFixed(3));
+    line.setAttribute("y", (L.y - L.h / 2).toFixed(3));
+    line.setAttribute("height", L.h.toFixed(3));
   };
 }
 
@@ -177,7 +263,6 @@ if (typeof customElements !== "undefined" && !customElements.get("nine-loader"))
         @keyframes nine-pulse{to{opacity:.45}}
       </style><svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"></svg>`;
       this._svg = root.querySelector("svg");
-      this._draw = mount(this._svg);
       this._elapsed = 0;   // frames played so far
       this._raf = 0;
       this._visible = true;
@@ -187,6 +272,11 @@ if (typeof customElements !== "undefined" && !customElements.get("nine-loader"))
     connectedCallback() {
       this.setAttribute("role", "progressbar");
       this.setAttribute("aria-label", this.getAttribute("label") || "Loading");
+      if (!this._draw) {
+        const camera = this.hasAttribute("camera");
+        this._draw = mount(this._svg, { camera });
+        this._loop = loopFrames(camera);
+      }
       this._elapsed = this.hasAttribute("no-intro") ? SPEC.intro : 0;
       this._draw(this._elapsed);
       this._io = new IntersectionObserver(([en]) => { this._visible = en.isIntersecting; this._sync(); });
@@ -214,7 +304,7 @@ if (typeof customElements !== "undefined" && !customElements.get("nine-loader"))
     _tick(now) {
       this._elapsed += Math.min(100, now - this._last) * (FPS / 1000);
       this._last = now;
-      if (this._elapsed >= SPEC.intro + SPEC.loop) this._elapsed -= SPEC.loop; // keep the number small
+      if (this._elapsed >= SPEC.intro + this._loop) this._elapsed -= this._loop; // keep the number small
       this._draw(this._elapsed);
       this._raf = requestAnimationFrame(this._tick);
     }

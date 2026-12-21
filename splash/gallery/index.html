@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nine motion: loader and splash</title>
-<meta name="claude:search" content="Motion review board for the Nine trading app, built from its italic candlestick logo. The Loading view leads with the production loader, a live chart tape that prints candles out of a price line, with its beat timeline, a before and after comparison, and its Lottie file playing beside the web version; the other concepts follow, all with speed, pause and a scrub slider. The Splash view shows nine splash screen versions as looping phone videos, replayable in sync and in slow motion. Also known as spinner explorations, logo reveal options or an animation comparison sheet.">
+<meta name="claude:search" content="Motion review board for the Nine trading app, built from its italic candlestick logo. The Loading view leads with the production loader, a live chart tape that prints candles out of a price line, and its zoom-out variant with a camera that pulls back and punches in, each with a timeline, plus a before and after comparison and the Lottie files playing beside the web versions; the other concepts follow, all with speed, pause and a scrub slider. The Splash view shows nine splash screen versions as looping phone videos, replayable in sync and in slow motion. Also known as spinner explorations, logo reveal options or an animation comparison sheet.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
 <style>
@@ -126,7 +126,7 @@ code{font-size:.92em}
   <header class="band">
     <div class="wrap">
       <h1>Nine loading animation</h1>
-      <p class="mute" style="max-width:66ch">Live tape, refined for production. A tiny live chart: every 0.6s it shifts one candle left, prints the next one straight out of the price line, then holds still. It ships as a Lottie file and a web component, both generated from one source file.</p>
+      <p class="mute" style="max-width:66ch">Live tape, refined for production. A tiny live chart: every 0.6s it shifts one candle left, prints the next one straight out of the price line, then holds still. A zoom-out variant adds one camera move per loop for big moments. Both ship as Lottie files and a web component, generated from one source file.</p>
     </div>
   </header>
 
@@ -173,6 +173,34 @@ code{font-size:.92em}
         </div>
       </section>
 
+      <section class="concept" id="zoom">
+        <div class="stage" data-k="tape3" data-big></div>
+        <div>
+          <h2>A · Live tape, zoom out</h2>
+          <div class="tags"><span class="tag on">Big moments</span><span class="tag">48px and up</span><span class="tag">4.1s loop</span><span class="tag">Lottie and web</span></div>
+          <p>The same tape with a camera. The intro pushes in as the chart forms. Then, after the dip prints, the camera pulls back to show the run-up, holds, and punches back in for the next rally. One camera move per loop, never per beat, so it keeps the rhythm instead of turning into a wave.</p>
+          <p class="mute" style="margin-top:10px">It’s the trader’s “zoom out”: on the bigger chart the dip is a blip. Use it for app launch and full-screen waits. Below 48px the pulled-back candles get too small to read, so keep v2 there.</p>
+          <div class="beat" role="img" aria-label="One 4.1 second loop: five ticks from 0 to 3 seconds, the fifth is the dip; then the camera pulls back from 3.0 to 3.4 seconds, holds to 3.77, and punches in by 4.07">
+            <div class="row"><span>Ticks</span><div class="trk"><i style="left:0;width:11.8%"></i><i style="left:14.63%;width:11.8%"></i><i style="left:29.27%;width:11.8%"></i><i style="left:43.9%;width:11.8%"></i><i class="hold" style="left:58.54%;width:11.8%" title="The dip"></i></div></div>
+            <div class="row"><span>Camera</span><div class="trk"><i style="left:73.17%;width:9.76%"></i><i class="hold" style="left:82.93%;width:8.94%"></i><i style="left:91.87%;width:7.32%"></i></div></div>
+            <div class="row"><span>Older candles</span><div class="trk"><i style="left:78.05%;width:14.63%;opacity:.5"></i></div></div>
+            <div class="row"><span></span><div class="ticks"><span style="left:0">0</span><span style="left:24.39%">1s</span><span style="left:48.78%">2s</span><span style="left:73.17%">3s</span><span style="left:100%">4.1s</span></div></div>
+            <div class="lane"><div class="head" id="head3"></div></div>
+          </div>
+          <p class="mute" style="font-size:14px">The outlined tick is the dip. The camera answers it: pull back, hold, punch in.</p>
+          <ul class="spec">
+            <li><b>Camera</b><span>Pull back to 50% in 0.4s (in-out), hold 0.37s, punch in 0.3s (expo-out)</span></li>
+            <li><b>Intro</b><span>Starts at 60% with the chart forming in the centre, pushes in over 0.4s</span></li>
+            <li><b>Older candles</b><span>Fade in once fully inside the window and fade out before the edge, so nothing is ever cut</span></li>
+            <li><b>Loop</b><span>4.1s: five ticks (3.0s) plus the camera phrase (1.1s), seamless</span></li>
+          </ul>
+          <div class="sizes">
+            <div class="sz"><figure><span data-k="tape3" style="width:32px;height:32px;display:block"></span><figcaption>32</figcaption></figure><figure><span data-k="tape3" style="width:48px;height:48px;display:block"></span><figcaption>48</figcaption></figure><figure><span data-k="tape3" style="width:64px;height:64px;display:block"></span><figcaption>64</figcaption></figure><figure><span data-k="tape3" style="width:96px;height:96px;display:block"></span><figcaption>96</figcaption></figure></div>
+            <div class="sz light"><figure><span data-k="tape3" style="width:32px;height:32px;display:block"></span><figcaption>32</figcaption></figure><figure><span data-k="tape3" style="width:48px;height:48px;display:block"></span><figcaption>48</figcaption></figure><figure><span data-k="tape3" style="width:64px;height:64px;display:block"></span><figcaption>64</figcaption></figure><figure><span data-k="tape3" style="width:96px;height:96px;display:block"></span><figcaption>96</figcaption></figure></div>
+          </div>
+        </div>
+      </section>
+
       <section class="concept" id="changes">
         <div class="vs">
           <figure><div class="stage" data-k="tape1" data-big></div><figcaption>v1</figcaption></figure>
@@ -196,18 +224,23 @@ code{font-size:.92em}
         <div class="vs">
           <figure><div class="stage" data-k="tape2" data-big></div><figcaption>Web component</figcaption></figure>
           <figure><div class="stage"><div class="lhost" id="lottie-host"></div></div><figcaption id="lottie-cap">Lottie file</figcaption></figure>
+          <figure><div class="stage" data-k="tape3" data-big></div><figcaption>Web component, zoom out</figcaption></figure>
+          <figure><div class="stage"><div class="lhost" id="lottie-host3"></div></div><figcaption id="lottie-cap3">Lottie file, zoom out</figcaption></figure>
         </div>
         <div>
           <h2>Hand-off</h2>
-          <p class="mute">Both players run the shipped files on the same clock. In a frame-by-frame test they differed by at most 24 of 57,600 pixels, all on anti-aliased edges.</p>
+          <p class="mute">The players run the shipped files on the same clock. In a frame-by-frame test, each Lottie differed from its web version by at most 24 of 57,600 pixels, all on anti-aliased edges, zoom included.</p>
           <div class="copy">
             <button type="button" data-copy="dark">Copy Lottie, dark UI</button>
             <button type="button" data-copy="light">Copy Lottie, light UI</button>
+            <button type="button" data-copy="dark3">Copy zoom-out Lottie, dark UI</button>
+            <button type="button" data-copy="light3">Copy zoom-out Lottie, light UI</button>
             <button type="button" data-copy="js">Copy web component</button>
           </div>
           <ul class="spec">
             <li><b>Lottie</b><span>iOS, Android, React Native, web. Play frames 0–30 once (marker <code>intro</code>), then loop 30–210 (marker <code>loop</code>). 13.5 KB, no skew, effects or expressions</span></li>
-            <li><b>Web</b><span>One file, no dependencies: load <code>nine-loader.js</code>, then use <code>&lt;nine-loader&gt;</code>. Colour comes from CSS <code>color</code></span></li>
+            <li><b>Zoom-out Lottie</b><span>Same, but loop 30–276. 15 KB. Use at 48px and up</span></li>
+            <li><b>Web</b><span>One file, no dependencies: load <code>nine-loader.js</code>, then use <code>&lt;nine-loader&gt;</code>, or <code>&lt;nine-loader camera&gt;</code> for zoom out. Colour comes from CSS <code>color</code></span></li>
             <li><b>When to show</b><span>Only when a wait passes 300ms. Fade it out in 150ms when the content is ready</span></li>
             <li><b>Files</b><span><code>loader/live-tape/</code> on branch <code>claude/brave-ptolemy-pl6oyo</code>, with a step-by-step README</span></li>
           </ul>
@@ -468,16 +501,18 @@ code{font-size:.92em}
   window.nineRegister = c => (c.make ? attach(c) : players.push(c));
 
   // Clock in seconds. Below zero is the production loader's intro; the page opens with it.
-  const REF = 3.0, INTRO = 0.5, BEAT2 = 0.6;
+  const REF = 3.0, INTRO = 0.5, BEAT2 = 0.6, LOOP3 = 4.1;
   const mod = (a, n) => ((a % n) + n) % n;
   let speed = 1, lpaused = false, clock = -INTRO, last = performance.now(), loaderOn = true;
-  const scrub = document.getElementById("scrub"), pct = document.getElementById("pct"), lpause = document.getElementById("lpause"), head = document.getElementById("head");
+  const scrub = document.getElementById("scrub"), pct = document.getElementById("pct"), lpause = document.getElementById("lpause"), head = document.getElementById("head"), head3 = document.getElementById("head3");
   const setLPause = on => { lpaused = on; lpause.setAttribute("aria-pressed", String(on)); lpause.textContent = on ? "Play" : "Pause"; };
   const timeFor = p => lpaused ? (scrub.value / 1000) * p.c.dur : (p.c.intro && clock < 0 ? clock : mod(clock, p.c.dur));
   const render = () => {
     players.forEach(p => p.draw(timeFor(p)));
     const tt = lpaused ? (scrub.value / 1000) * REF : clock;
     head.style.left = (tt < 0 ? 0 : (mod(tt, BEAT2) / BEAT2) * 100) + "%";
+    const t3 = lpaused ? (scrub.value / 1000) * LOOP3 : clock;
+    head3.style.left = (t3 < 0 ? 0 : (mod(t3, LOOP3) / LOOP3) * 100) + "%";
   };
   const frame = now => {
     const dt = Math.min(0.1, (now - last) / 1000); last = now;
@@ -567,21 +602,26 @@ code{font-size:.92em}
 <script src="https://cdn.jsdelivr.net/npm/lottie-web@5.12.2/build/player/lottie_light.min.js" defer></script>
 <script type="module">
   // The production loader, loaded from the same file that ships.
-  import { mount, SPEC, FPS } from "./live-tape/nine-loader.js";
+  import { mount, SPEC, FPS, loopFrames } from "./live-tape/nine-loader.js";
   const toFrame = t => (t < 0 ? (t + SPEC.intro / FPS) * FPS : SPEC.intro + t * FPS);
-  window.nineRegister({ key: "tape2", name: "A · Live tape v2", vb: "0 0 48 48", dur: SPEC.loop / FPS, intro: SPEC.intro / FPS,
-    make: svg => { const draw = mount(svg); return t => draw(toFrame(t)); } });
+  const intro = SPEC.intro / FPS;
+  for (const [key, camera] of [["tape2", false], ["tape3", true]]) {
+    window.nineRegister({ key, name: camera ? "A · Live tape, zoom out" : "A · Live tape v2", vb: "0 0 48 48", dur: loopFrames(camera) / FPS, intro,
+      make: svg => { const draw = mount(svg, { camera }); return t => draw(toFrame(t)); } });
+  }
 
-  // The shipped Lottie file, played by lottie-web on the page clock.
-  const cap = document.getElementById("lottie-cap");
-  if (window.lottie) {
-    const anim = lottie.loadAnimation({ container: document.getElementById("lottie-host"), renderer: "svg", loop: false, autoplay: false, path: "live-tape/nine-loader.on-dark.json" });
-    anim.addEventListener("DOMLoaded", () => window.nineRegister({ c: { dur: SPEC.loop / FPS, intro: SPEC.intro / FPS }, draw: t => anim.goToAndStop(toFrame(t), true) }));
+  // The shipped Lottie files, played by lottie-web on the page clock.
+  for (const [suffix, file, camera] of [["", "nine-loader.on-dark.json", false], ["3", "nine-loader-camera.on-dark.json", true]]) {
+    const cap = document.getElementById("lottie-cap" + suffix);
+    if (!window.lottie) { cap.textContent = "Lottie player could not load"; continue; }
+    const anim = lottie.loadAnimation({ container: document.getElementById("lottie-host" + suffix), renderer: "svg", loop: false, autoplay: false, path: "live-tape/" + file });
+    anim.addEventListener("DOMLoaded", () => window.nineRegister({ c: { dur: loopFrames(camera) / FPS, intro }, draw: t => anim.goToAndStop(toFrame(t), true) }));
     anim.addEventListener("data_failed", () => { cap.textContent = "Lottie file could not load"; });
-  } else cap.textContent = "Lottie player could not load";
+  }
 
   // Copy buttons: fetch the shipped files up front, copy on click.
-  const files = { dark: "live-tape/nine-loader.on-dark.json", light: "live-tape/nine-loader.on-light.json", js: "live-tape/nine-loader.js" };
+  const files = { dark: "live-tape/nine-loader.on-dark.json", light: "live-tape/nine-loader.on-light.json",
+    dark3: "live-tape/nine-loader-camera.on-dark.json", light3: "live-tape/nine-loader-camera.on-light.json", js: "live-tape/nine-loader.js" };
   const texts = {};
   for (const [k, u] of Object.entries(files)) fetch(u).then(r => (r.ok ? r.text() : Promise.reject())).then(t => { texts[k] = t; }).catch(() => {});
   document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", () => {
