@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" role="img" aria-label="Loading" class="nine-ticker" fill="currentColor">
+  <style>
+    /* Nine ticker loader: three italic candlesticks ticking in a wave.
+       Colour follows the surrounding text colour (currentColor) when the SVG is inlined.
+       Speed: set --nine-ticker-dur on any parent (default 1.2s). */
+    .nine-ticker .c > *{transform-box:fill-box;transform-origin:50% 50%;animation:nine-tick var(--nine-ticker-dur,1.2s) cubic-bezier(.45,0,.55,1) infinite}
+    .nine-ticker .w{animation-name:nine-wick;opacity:.55}
+    .nine-ticker .c1 > *{animation-delay:calc(var(--nine-ticker-dur,1.2s) * -.5)}
+    .nine-ticker .c2 > *{animation-delay:calc(var(--nine-ticker-dur,1.2s) * -.3333)}
+    .nine-ticker .c3 > *{animation-delay:calc(var(--nine-ticker-dur,1.2s) * -.1667)}
+    @keyframes nine-tick{0%,100%{transform:translateY(1.6px) scaleY(.42)}50%{transform:translateY(-1px) scaleY(1)}}
+    @keyframes nine-wick{0%,100%{transform:scaleY(.7)}50%{transform:scaleY(1)}}
+    @media (prefers-reduced-motion:reduce){
+      .nine-ticker .c > *{animation:nine-fade 2.4s ease-in-out infinite;transform:none}
+      .nine-ticker .w{animation-name:nine-fade-w}
+      @keyframes nine-fade{0%,100%{opacity:1}50%{opacity:.45}}
+      @keyframes nine-fade-w{0%,100%{opacity:.55}50%{opacity:.25}}
+    }
+  </style>
+  <!-- Candles are drawn upright, then the whole row is slanted to the wordmark's 9.9° italic,
+       so stretching a candle never distorts its slant. Rising left to right: a gentle uptrend. -->
+  <g transform="translate(0 12) skewX(-9.9) translate(0 -12)">
+    <g class="c c1"><rect class="w" x="4.3" y="8" width="1.2" height="13" rx=".6"/><rect class="b" x="2.9" y="10.5" width="4" height="8" rx=".5"/></g>
+    <g class="c c2"><rect class="w" x="11.4" y="5" width="1.2" height="13.5" rx=".6"/><rect class="b" x="10" y="7.5" width="4" height="8.5" rx=".5"/></g>
+    <g class="c c3"><rect class="w" x="18.5" y="2.5" width="1.2" height="13" rx=".6"/><rect class="b" x="17.1" y="4.5" width="4" height="8.5" rx=".5"/></g>
+  </g>
+</svg>

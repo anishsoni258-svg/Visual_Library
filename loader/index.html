@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nine ticker loader</title>
+<meta name="claude:search" content="Preview of a loading animation for the Nine app: three italic candlesticks that tick up and down in a wave. Shows the loader at real sizes on dark and light backgrounds, inside a button and a card, with a slow-motion toggle and copyable SVG code. Also known as a spinner, activity indicator or loading state.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#06080A;--panel:#0E1114;--line:#1C2126;--ink:#F2F5F7;--mute:#8A939B;--paper:#FFFFFF;--paperInk:#0B0E11;--paperMute:#5B636B;--paperLine:#E6E8EB}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.55 Geist,system-ui,-apple-system,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;font-weight:500;margin:0 0 12px}
+h2{font-size:22px;line-height:1.2;font-weight:500;margin:0 0 16px}
+p{margin:0}
+.mute{color:var(--mute)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.stage{aspect-ratio:1;display:grid;place-items:center;background:var(--panel);border:1px solid var(--line);border-radius:28px;color:var(--ink)}
+.stage .ld{width:42%;height:42%}
+.ld{display:inline-grid}
+.ld svg{width:100%;height:100%;display:block}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+button{font:inherit;font-size:15px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:0 16px;cursor:pointer}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.spec{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:0}
+.spec li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.spec b{font-weight:500;color:var(--mute)}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.panel{border-radius:20px;padding:24px;border:1px solid var(--line);background:var(--panel)}
+.panel.light{background:var(--paper);color:var(--paperInk);border-color:var(--paperLine)}
+.panel h3{font-size:15px;font-weight:500;margin:0 0 18px}
+.panel.light h3,.panel.light .mute{color:var(--paperMute)}
+.sizes{display:flex;flex-wrap:wrap;align-items:flex-end;gap:28px}
+.sizes figure{margin:0;display:grid;justify-items:center;gap:10px}
+.sizes figcaption{font-size:13px;color:inherit;opacity:.6}
+.ctx{display:grid;gap:18px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;border-radius:14px;font-weight:500;width:100%}
+.panel .btn{background:var(--ink);color:var(--bg)}
+.panel.light .btn{background:var(--paperInk);color:var(--paper)}
+.btn .ld{width:20px;height:20px}
+.card{border-radius:16px;padding:18px;border:1px solid var(--line);display:grid;gap:6px}
+.panel.light .card{border-color:var(--paperLine)}
+.card .row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.card .slot{height:96px;display:grid;place-items:center;color:var(--mute)}
+.panel.light .card .slot{color:var(--paperMute)}
+.card .slot .ld{width:36px;height:36px}
+.code{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:16px}
+.code pre{margin:0;padding:60px 20px 20px;overflow-x:auto;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;color:#C9D1D9}
+.code button{position:absolute;top:10px;right:10px}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:16px}
+.notes div{border-top:1px solid var(--line);padding-top:12px}
+.notes b{font-weight:500;display:block;margin-bottom:4px}
+@media(max-width:760px){.hero,.pair{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<section class="band">
+  <div class="wrap hero">
+    <div class="stage"><span class="ld" data-loader></span></div>
+    <div>
+      <h1>Nine ticker loader</h1>
+      <p class="mute">Three italic candlesticks tick up and down in a wave, like a live chart catching its next price. They sit on the wordmark’s slant and rise left to right, so the loader always reads as an uptrend.</p>
+      <div class="controls">
+        <button id="slow" type="button" aria-pressed="false">Slow motion (4×)</button>
+        <button id="pause" type="button" aria-pressed="false">Pause</button>
+      </div>
+      <ul class="spec">
+        <li><b>Loop</b><span>1.2s, seamless, ease-in-out</span></li>
+        <li><b>Stagger</b><span>0.2s between candles, left leads</span></li>
+        <li><b>Colour</b><span>Follows the text colour around it</span></li>
+        <li><b>Size</b><span>Any; tuned for 16 to 64px</span></li>
+        <li><b>Weight</b><span>About 2 KB, SVG and CSS only</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>Real sizes</h2>
+    <div class="pair">
+      <div class="panel"><h3>Dark</h3><div class="sizes" data-sizes></div></div>
+      <div class="panel light"><h3>Light</h3><div class="sizes" data-sizes></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>In context</h2>
+    <div class="pair">
+      <div class="panel ctx" data-ctx></div>
+      <div class="panel light ctx" data-ctx></div>
+    </div>
+    <p class="mute" style="font-size:14px;margin-top:10px">Sample screens; the portfolio card and button text are placeholders.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>Code</h2>
+    <div class="code"><button id="copy" type="button">Copy SVG</button><pre id="src">Loading…</pre></div>
+    <div class="notes">
+      <div><b>Inline it</b><span class="mute">Paste the SVG into the page (not as an image) so it picks up the text colour.</span></div>
+      <div><b>Change the speed</b><span class="mute">Set <code>--nine-ticker-dur</code> on any parent, for example <code>2s</code>.</span></div>
+      <div><b>Reduce motion</b><span class="mute">With reduce motion on, the candles stop moving and only fade gently.</span></div>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+  const sizes = [16, 24, 32, 48, 64];
+  const ctx = `
+    <div class="btn"><span class="ld" data-loader></span>Placing order</div>
+    <div class="card">
+      <div class="row"><span>Portfolio</span><span class="mute">Today</span></div>
+      <div class="slot"><span class="ld" data-loader></span></div>
+    </div>`;
+
+  document.querySelectorAll("[data-sizes]").forEach(el => {
+    el.innerHTML = sizes.map(s => `<figure><span class="ld" data-loader style="width:${s}px;height:${s}px"></span><figcaption>${s}px</figcaption></figure>`).join("");
+  });
+  document.querySelectorAll("[data-ctx]").forEach(el => { el.innerHTML = ctx; });
+
+  const pre = document.getElementById("src");
+  fetch("nine-ticker-loader.svg").then(r => r.text()).then(svg => {
+    document.querySelectorAll("[data-loader]").forEach(el => { el.innerHTML = svg; });
+    pre.textContent = svg.trim();
+  }).catch(() => { pre.textContent = "Could not load nine-ticker-loader.svg"; });
+
+  const root = document.documentElement;
+  const slow = document.getElementById("slow");
+  slow.addEventListener("click", () => {
+    const on = slow.getAttribute("aria-pressed") !== "true";
+    slow.setAttribute("aria-pressed", String(on));
+    root.style.setProperty("--nine-ticker-dur", on ? "4.8s" : "1.2s");
+  });
+
+  const pause = document.getElementById("pause");
+  const st = document.createElement("style");
+  document.head.appendChild(st);
+  pause.addEventListener("click", () => {
+    const on = pause.getAttribute("aria-pressed") !== "true";
+    pause.setAttribute("aria-pressed", String(on));
+    pause.textContent = on ? "Play" : "Pause";
+    st.textContent = on ? ".nine-ticker *{animation-play-state:paused!important}" : "";
+  });
+
+  document.getElementById("copy").addEventListener("click", async e => {
+    try { await navigator.clipboard.writeText(pre.textContent); e.target.textContent = "Copied"; }
+    catch { e.target.textContent = "Select and copy"; }
+    setTimeout(() => { e.target.textContent = "Copy SVG"; }, 1600);
+  });
+}
+</script>
+</body>
+</html>
