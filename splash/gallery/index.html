@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#131415;--panel:#1D1F21;--line:#2C2F32;--ink:#F4F5F5;--mute:#A0A5A8;--screen:#060809;--mark:#F2F5F7}
-:root[data-mode=light]{color-scheme:light;--bg:#ECECEC;--panel:#FFFFFF;--line:#D3D3D3;--ink:#121212;--mute:#5C6164;--screen:#FFFFFF;--mark:#0B0E11}
+:root{color-scheme:dark;--bg:#131415;--panel:#1D1F21;--line:#2C2F32;--ink:#F4F5F5;--mute:#A0A5A8;--screen:#060809;--mark:#F2F5F7;--up:#12D66B;--up2:#0B5F32;--down:#FF3B30;--down2:#6F1D19}
+:root[data-mode=light]{color-scheme:light;--bg:#ECECEC;--panel:#FFFFFF;--line:#D3D3D3;--ink:#121212;--mute:#5C6164;--screen:#FFFFFF;--mark:#0B0E11;--up:#6BC742;--up2:#3E9F24;--down:#FF3E3E;--down2:#BF2424}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%;margin:0}
@@ -28,7 +28,7 @@ button{font:inherit;color:var(--ink);background:var(--panel);border:1px solid va
 main{container-type:size;display:grid;place-items:center}
 #phone{width:min(100cqw,100cqh * 9 / 20,400px);aspect-ratio:9/20;overflow:hidden;border-radius:clamp(20px,8cqw,34px);background:var(--screen);color:var(--mark);box-shadow:0 0 0 1px var(--line);display:grid;place-items:center;cursor:pointer}
 #phone>*{display:block;width:100%;height:100%;object-fit:cover}
-#phone>.loader{width:44%;height:auto;aspect-ratio:1}
+#phone>.loader{width:44%;height:auto;aspect-ratio:1;overflow:visible}
 nav{--h:clamp(60px,10vh,100px);display:flex;align-items:center;justify-content:center;gap:4px;width:100%;max-width:1160px;margin:0 auto}
 nav>button{flex:none;width:44px;padding:0;display:grid;place-items:center;border-color:transparent;background:none;color:var(--mute)}
 nav>button:hover{color:var(--ink)}
@@ -36,7 +36,7 @@ nav>button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width
 #strip{display:flex;align-items:center;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:4px 20px;-webkit-mask:linear-gradient(90deg,transparent,#000 20px,#000 calc(100% - 20px),transparent);mask:linear-gradient(90deg,transparent,#000 20px,#000 calc(100% - 20px),transparent)}
 #strip::-webkit-scrollbar{display:none}
 #strip div{display:flex;flex:none}
-#strip div+div:not([data-kind=loading]){margin-left:9px;padding-left:9px;background:linear-gradient(var(--line),var(--line)) left/1px 60% no-repeat}
+#strip div:not([data-first]){margin-left:9px;padding-left:9px;background:linear-gradient(var(--line),var(--line)) left/1px 60% no-repeat}
 #strip button{flex:none;height:auto;padding:0 5px;border:0;background:none;border-radius:8px;scroll-snap-align:center;outline-offset:-1px}
 #strip img{display:block;height:var(--h);width:auto;aspect-ratio:9/20;border-radius:7px;box-shadow:0 0 0 1px var(--line);opacity:.6;transition:opacity .15s}
 :root[data-mode=light] #strip img{opacity:.85}
@@ -78,15 +78,17 @@ output{flex:none;width:5ch;text-align:right;font-size:15px;color:var(--mute);fon
 import { mount as mountRun, LIGHT } from "./chart-run.js";
 import { mount as mountMark } from "./mark-splash.js";
 import { mount as mountLoader, SPEC, FPS, loopFrames } from "./live-tape/nine-loader.js";
+import { IDEAS } from "./loader-ideas.js";
 
 const $ = id => document.getElementById(id), root = document.documentElement, phone = $("phone");
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const svgIn = (box, cls) => { const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"); s.setAttribute("viewBox", box); s.setAttribute("aria-hidden", "true"); if (cls) s.setAttribute("class", cls); phone.append(s); return s; };
 
-/* Every animation becomes { dur, draw(t) } in seconds. wait: hold on the first frame. hold: rest on the last one. from: where a loop restarts. */
+/* Every animation becomes { dur, draw(t) } in seconds. wait: hold on the first frame. hold: rest on the last one. loop: runs without a rest, restarting at from. still: the frame shown when motion is off. */
 const run = () => { const s = mountRun(phone, { login: false, colors: mode === "light" ? LIGHT : undefined }); return { dur: s.landed, hold: 1.2, draw: s.draw, recolour: () => s.setColors(mode === "light" ? LIGHT : null) }; };
 const mark = key => () => { const s = mountMark(svgIn("0 0 360 800"), key); return { dur: s.ready, wait: 0.4, hold: 1.2, draw: s.draw }; };
-const loader = camera => () => { const svg = svgIn("0 0 48 48", "loader"); svg.setAttribute("fill", "currentColor"); const draw = mountLoader(svg, { camera }), from = SPEC.intro / FPS; return { dur: from + loopFrames(camera) / FPS, from, draw: t => draw(t * FPS) }; };
+const loader = camera => () => { const svg = svgIn("0 0 48 48", "loader"); svg.setAttribute("fill", "currentColor"); const draw = mountLoader(svg, { camera }), from = SPEC.intro / FPS; return { dur: from + loopFrames(camera) / FPS, loop: true, from, still: from, draw: t => draw(t * FPS) }; };
+const idea = key => () => { const c = IDEAS[key]; return { dur: c.dur, loop: true, from: 0, still: c.still, draw: c.make(svgIn(c.box, c.full ? "" : "loader")) }; };
 const video = file => () => {
   const v = document.createElement("video"); Object.assign(v, { src: file + ".mp4", poster: file + ".jpg", muted: true, playsInline: true, preload: "auto" }); phone.append(v);
   const it = { dur: 2, hold: 1.2, video: v, draw: t => { v.currentTime = Math.min(t, it.dur - 0.02); } };
@@ -94,13 +96,14 @@ const video = file => () => {
 };
 const LIST = [
   ["Splash", [["chart-run", "Chart run", run, true], ["market-open", "Market open", mark("open")], ["breakout", "Breakout", mark("break")], ["window", "Window", mark("window")], ["alignment", "Alignment", mark("align")], ["after-eight", "After eight", mark("count")], ["deal", "Deal", mark("deal")]]],
-  ["Loading", [["live-tape", "Live tape", loader(false), true], ["live-tape-zoom", "Live tape, zoom out", loader(true), true]]],
-  ["Earlier splash versions", [["blueprint", "Blueprint", video("1-blueprint")], ["candles-1", "Candles 1", video("2-candles-v1")], ["candles-2", "Candles 2", video("3-candles-v2")], ["candles-3", "Candles 3", video("4-candles-v3")], ["ink-1", "Ink reveal 1", video("5-reveal-v1")], ["ink-2", "Ink reveal 2", video("6-reveal-v2")], ["ink-3", "Ink reveal 3", video("7-reveal-v3")], ["ink-4", "Ink reveal 4", video("8-reveal-v4")], ["ink-5", "Ink reveal 5", video("9-reveal-v5")]]]
+  ["Earlier splash versions", [["blueprint", "Blueprint", video("1-blueprint")], ["candles-1", "Candles 1", video("2-candles-v1")], ["candles-2", "Candles 2", video("3-candles-v2")], ["candles-3", "Candles 3", video("4-candles-v3")], ["ink-1", "Ink reveal 1", video("5-reveal-v1")], ["ink-2", "Ink reveal 2", video("6-reveal-v2")], ["ink-3", "Ink reveal 3", video("7-reveal-v3")], ["ink-4", "Ink reveal 4", video("8-reveal-v4")], ["ink-5", "Ink reveal 5", video("9-reveal-v5")]]],
+  ["New loading ideas", [["zoom-in", "Zoom in", idea("zoom"), true], ["half-turn", "Half turn", idea("turn"), true], ["count-to-nine", "Count to nine", idea("nine"), true], ["endless-run", "Endless run", idea("run"), true], ["order-fill", "Order fill", idea("fill"), true]]],
+  ["Loading", [["live-tape", "Live tape", loader(false), true], ["live-tape-zoom", "Live tape, zoom out", loader(true), true]]]
 ];
 const ALL = LIST.flatMap(g => g[1]), OLD = { loader: "live-tape", tape: "live-tape", zoom: "live-tape-zoom" }; // links saved from the previous page still work
-const kindOf = g => (g === "Loading" ? "loading" : "splash"), kinds = Object.fromEntries(LIST.flatMap(([g, items]) => items.map(a => [a[0], kindOf(g)]))), recent = { splash: "chart-run", loading: "live-tape" }; // recent: where each tab was left
+const kindOf = g => (/loading/i.test(g) ? "loading" : "splash"), kinds = Object.fromEntries(LIST.flatMap(([g, items]) => items.map(a => [a[0], kindOf(g)]))), recent = { splash: "chart-run", loading: "zoom-in" }; // recent: where each tab was left
 const strip = $("strip"), thumb = (k, light) => `thumbs/${k}${light ? "-light" : ""}.webp`;
-strip.innerHTML = LIST.map(([g, items]) => `<div role="group" aria-label="${g}" data-kind="${kindOf(g)}">${items.map(([k, n]) => `<button type="button" data-k="${k}" title="${n}" aria-label="${n}"><img src="${thumb(k)}" width="144" height="320" alt="" draggable="false"></button>`).join("")}</div>`).join("");
+strip.innerHTML = LIST.map(([g, items], i) => `<div role="group" aria-label="${g}" data-kind="${kindOf(g)}"${i && kindOf(LIST[i - 1][0]) === kindOf(g) ? "" : " data-first"}>${items.map(([k, n]) => `<button type="button" data-k="${k}" title="${n}" aria-label="${n}"><img src="${thumb(k)}" width="144" height="320" alt="" draggable="false"></button>`).join("")}</div>`).join("");
 const cells = [...strip.querySelectorAll("button")];
 
 const lightPref = matchMedia("(prefers-color-scheme: light)"), viewer = () => root.dataset.theme || (lightPref.matches ? "light" : "dark");
@@ -111,7 +114,7 @@ const label = () => { const at = Math.max(0, Math.min(now.dur, t)); $("scrub").v
 const paint = () => { if (!now.video || paused) now.draw(Math.max(0, Math.min(now.dur, t))); label(); };
 const sync = () => { const v = now.video; if (!v) return; v.playbackRate = speed; if (paused || t >= now.dur) v.pause(); else { if (Math.abs(v.currentTime - t) > 0.1) v.currentTime = Math.max(0, t); v.play()?.catch(() => {}); } };
 const start = () => -(now.wait || 0);
-const setPaused = on => { if (!on && t >= now.dur && !now.from) t = start(); paused = on; $("play").setAttribute("aria-label", on ? "Play" : "Pause"); $("play").querySelector("path").setAttribute("d", on ? ICON.play : ICON.pause); sync(); };
+const setPaused = on => { if (!on && t >= now.dur && !now.loop) t = start(); paused = on; $("play").setAttribute("aria-label", on ? "Play" : "Pause"); $("play").querySelector("path").setAttribute("d", on ? ICON.play : ICON.pause); sync(); };
 const setMode = () => { mode = both ? chosen : "dark"; root.dataset.mode = mode; $("mode").classList.toggle("off", !both); $("mode").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.set === mode)));
   ALL.forEach((a, i) => { if (a[3]) { const src = thumb(a[0], mode === "light"), im = cells[i].firstChild; if (im.getAttribute("src") !== src) im.src = src; } }); };
 const reveal = () => { const c = cells.find(b => b.dataset.k === name), a = c.getBoundingClientRect(), b = strip.getBoundingClientRect(); strip.scrollBy({ left: a.left + a.width / 2 - b.left - b.width / 2, behavior: reduce ? "auto" : "smooth" }); };
@@ -123,14 +126,14 @@ const setKind = () => { const k = kinds[name]; recent[k] = name; strip.querySele
 const show = key => {
   const item = ALL.find(a => a[0] === (OLD[key] || key)) || ALL[0]; if (item[0] === name) return;
   now?.video?.pause(); name = item[0]; both = !!item[3]; $("name").textContent = item[1]; cells.forEach(b => b.setAttribute("aria-current", String(b.dataset.k === name))); setMode(); setKind(); reveal(); phone.replaceChildren(); phone.setAttribute("aria-label", item[1]);
-  now = item[2](); t = paused ? now.from || now.dur : start(); setPaused(paused); paint();
+  now = item[2](); t = paused ? now.still ?? now.dur : start(); setPaused(paused); paint();
 };
 const tick = ms => {
   const dt = Math.min(0.1, (ms - last) / 1000) * speed; last = ms;
   if (!paused) {
     const v = now.video;
     if (v && t < now.dur) { t = v.ended ? now.dur : v.currentTime; } else t += dt;
-    if (now.from ? t >= now.dur : t >= now.dur + now.hold) { t = now.from ? now.from + (t - now.dur) : start(); if (v) { v.currentTime = 0; sync(); } }
+    if (now.loop ? t >= now.dur : t >= now.dur + now.hold) { t = now.loop ? now.from + (t - now.dur) : start(); if (v) { v.currentTime = 0; sync(); } }
     paint();
   }
   requestAnimationFrame(tick);
