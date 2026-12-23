@@ -60,13 +60,14 @@ const zoom = svg => {
   };
 };
 
-/* Half turn: the N is the same upside down. Buy and sell change sides, the N stays the N. */
+/* Half turn: the N is the same upside down, so half a turn lands on the same N. One colour, drawn as one path so no joins show.
+   The logo is a hair off perfect symmetry, so a loop is two half turns: it always restarts on the exact shape. */
 const turn = svg => {
-  const g = el("g", {}, svg), lw = poly(g, UP), rw = poly(g, DOWN); poly(g, INK, N_DIAG); poly(g, UP, L_BODY); poly(g, DOWN, R_BODY);
+  const n = el("path", { fill: INK }, svg);
   return t => {
-    const n = Math.floor(t / 1.3) % 2, p = t % 1.3, k = seg(p, 0.36, 0.94, CAM), wick = 1 - seg(p, 0.24, 0.42, SHARP) + seg(p, 0.86, 1.14, EXPO);
-    g.setAttribute("transform", `translate(${C[0]} ${C[1]}) rotate(${(180 * (n + k)).toFixed(3)}) scale(${(1 - 0.16 * Math.sin(Math.PI * k)).toFixed(4)}) translate(${-C[0]} ${-C[1]})`);
-    put(lw, lWick(wick)); put(rw, rWick(wick));
+    const half = Math.floor(t / 1.3) % 2, p = t % 1.3, k = seg(p, 0.36, 0.94, CAM), wick = 1 - seg(p, 0.24, 0.42, SHARP) + seg(p, 0.86, 1.14, EXPO);
+    n.setAttribute("transform", `translate(${C[0]} ${C[1]}) rotate(${(180 * (half + k)).toFixed(3)}) scale(${(1 - 0.16 * Math.sin(Math.PI * k)).toFixed(4)}) translate(${-C[0]} ${-C[1]})`);
+    n.setAttribute("d", [lWick(wick), L_BODY, N_DIAG, R_BODY, rWick(wick)].filter(Boolean).map(a => "M" + pts(a).replaceAll(" ", "L") + "Z").join(""));
   };
 };
 
