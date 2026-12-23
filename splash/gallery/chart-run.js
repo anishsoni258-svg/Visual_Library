@@ -1,11 +1,19 @@
 // Nine: "Chart run" splash. A blank screen, a price line draws across, the first candle drops from it. The camera
 // rides the chart, then the last three candles become the N.
 // Canvas 2D with a real perspective camera and accumulated motion blur. draw(t) is a pure function of time in seconds.
-// Usage: const s = mount(hostElement); s.draw(0.8);
+// Usage: const s = mount(hostElement); s.draw(0.8);     mount(hostElement, { colors: LIGHT, login: false }) for light mode
 
 const W = 360, H = 800, BG = [6, 8, 9], WHITE = [255, 255, 255];
 export const MONO = { up: [255, 255, 255], down: [134, 137, 141], haze: 0.075 };      // alternative: rising white, falling grey
 export const MARKET = { up: [18, 214, 107], down: [255, 59, 48], haze: 0.17 };        // default: green and red
+// Light mode, the same colours as splash/rive/editable-light: white screen, Nine green and red, grey lines, black N.
+const GREEN = [107, 199, 66], RED = [255, 62, 62];
+export const LIGHT = {
+  up: GREEN, down: RED, sides: new Map([[GREEN, [62, 159, 36]], [RED, [191, 36, 36]]]), wicks: new Map([[GREEN, [72, 185, 40]], [RED, [227, 47, 47]]]),
+  bg: [255, 255, 255], ink: [18, 18, 18], line: [110, 117, 120], haze: 0.2, hazeDown: 0.12, fog: 0.55, grid: 0.2, open: 1, close: 0.42, glow: 0.26, grain: 0, near: false // blurred prices close to the camera look like smudges on white
+};
+// Anything a colour set leaves out falls back to dark mode.
+const DARK = { bg: BG, ink: WHITE, line: WHITE, fog: 0.82, grid: 0.075, open: 0.8, close: 0.2, glow: 0.55, grain: 0.032 };
 const TAN = Math.tan((9.9 * Math.PI) / 180);          // the logo's italic angle; every candle keeps it
 
 /* ---------- easing ---------- */
@@ -41,6 +49,7 @@ const MID = [[0, -1], [0, 1], [60, 1], [65.33, 1], [65.33, -1], [6.05, -1]].map(
 // PACE stretches the whole story: 1 is the original cut, higher is slower. The Login buttons keep their own speed.
 const PACE = 1.25, BUTTONS = 1.5 * PACE;
 export const RUN = { line: 0.12, first: 0.24, end: 1.07, lock: 1.63 }; // story time, before PACE. Blank until `line`
+const RUN_END = 1.68 * PACE; // the N is finished, in seconds
 const printed = t => { const d = Math.max(0, t - RUN.first); return 8.8 * d + 3.91 * d * d; };   // candles printed so far; speeds up
 const lead = t => Math.min(CANDLES.length, printed(t));
 const grown = (i, n) => c01((n - i) * 1.2);
@@ -94,39 +103,42 @@ const NOTES = []; {
   });
 }
 const sprites = new Map();
-const sprite = n => { // blurred text through a shadow, which every browser supports
-  if (sprites.has(n)) return sprites.get(n);
+const sprite = (n, ink) => { // blurred text through a shadow, which every browser supports
+  if (!sprites.has(ink)) sprites.set(ink, new Map());
+  const done = sprites.get(ink); if (done.has(n)) return done.get(n);
   const c = document.createElement("canvas"), s = 2, w = n.text.length * n.size * 0.62 + n.blur * 6, h = n.size * 1.4 + n.blur * 6;
   c.width = Math.ceil(w * s); c.height = Math.ceil(h * s);
   const g = c.getContext("2d"); g.font = `500 ${n.size * s}px Geist, system-ui, sans-serif`; g.textAlign = "center"; g.textBaseline = "middle";
-  g.shadowColor = "#fff"; g.shadowBlur = n.blur * s * 2; g.shadowOffsetX = 10000; g.fillStyle = "#fff"; g.fillText(n.text, c.width / 2 - 10000, c.height / 2);
-  const out = { c, w, h }; sprites.set(n, out); return out;
+  g.shadowColor = ink; g.shadowBlur = n.blur * s * 2; g.shadowOffsetX = 10000; g.fillStyle = ink; g.fillText(n.text, c.width / 2 - 10000, c.height / 2);
+  const out = { c, w, h }; done.set(n, out); return out;
 };
 
 /* ---------- drawing ---------- */
 const rgb = (c, a = 1) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`;
 const poly = (g, P, fill) => { if (P.some(p => !p)) return; g.fillStyle = fill; g.beginPath(); P.forEach((p, i) => (i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]))); g.closePath(); g.fill(); };
-const slab = (g, P, shape, color, depth) => { // a flat face with a darker side, so the camera angle reads
+const slab = (g, P, shape, color, depth, th = DARK) => { // a flat face with a darker side, so the camera angle reads
   const F = shape.map(p => P(p[0], p[1], 0)); if (F.some(p => !p)) return;
-  const dist = F.reduce((a, p) => a + p[2], 0) / F.length, fog = c01((dist - D * 1.02) / 560) * 0.82, face = mix(color, BG, fog);
-  if (depth > 0.2) { const B = shape.map(p => P(p[0], p[1], depth)); const side = rgb(mix(face, BG, 0.58)); F.forEach((p, i) => { const j = (i + 1) % F.length; poly(g, [p, F[j], B[j], B[i]], side); }); }
+  const dist = F.reduce((a, p) => a + p[2], 0) / F.length, fog = c01((dist - D * 1.02) / 560) * th.fog, face = mix(color, th.bg, fog), own = th.sides?.get(color);
+  if (depth > 0.2) { const B = shape.map(p => P(p[0], p[1], depth)); const side = rgb(own ? mix(own, th.bg, fog) : mix(face, BG, 0.58)); F.forEach((p, i) => { const j = (i + 1) % F.length; poly(g, [p, F[j], B[j], B[i]], side); }); }
   poly(g, F, rgb(face));
 };
 const bodyAt = (x, y0, y1, w, mid) => [[x + (y1 - mid) * TAN - w / 2, y1], [x + (y1 - mid) * TAN + w / 2, y1], [x + (y0 - mid) * TAN + w / 2, y0], [x + (y0 - mid) * TAN - w / 2, y0]];
 
 const air = t => seg(t, 0.2, 0.56, SOFT) * (1 - seg(t, 1.09, 1.47, SOFT)); // haze, grid and prices: none on the blank screen, none behind the N
-const scene = (g, t, colors, now = t) => { // now: the frame time, for edges that must stay sharp
+const scene = (g, t, set, now = t) => { // now: the frame time, for edges that must stay sharp
+  const colors = { ...DARK, ...set }, LINE = colors.line, INK = colors.ink;
   const cam = camera(t), P = projector(cam), n = lead(t), calm = air(t);
-  g.fillStyle = rgb(BG); g.fillRect(-4, -4, W + 8, H + 8);
+  g.fillStyle = rgb(colors.bg); g.fillRect(-4, -4, W + 8, H + 8);
   // haze follows the mood: red on the way down, green on the way up, gone when the N lands
   if (calm > 0.01) {
-    const mood = seg(t, 0.56, 0.88, SOFT), c = mix(colors.down, colors.up, mood), hx = lerp(330, 300, mood), hy = lerp(180, 620, mood);
-    const r = g.createRadialGradient(hx, hy, 0, hx, hy, 520); r.addColorStop(0, rgb(c, colors.haze * calm)); r.addColorStop(1, rgb(c, 0)); g.fillStyle = r; g.fillRect(0, 0, W, H);
+    const mood = seg(t, 0.56, 0.88, SOFT), glow = (c, x, y, a) => { const r = g.createRadialGradient(x, y, 0, x, y, 520); r.addColorStop(0, rgb(c, a * calm)); r.addColorStop(1, rgb(c, 0)); g.fillStyle = r; g.fillRect(0, 0, W, H); };
+    if (colors.hazeDown) { glow(colors.down, 330, 180, colors.hazeDown * (1 - mood)); glow(colors.up, 300, 620, colors.haze * mood); } // on white a red and green mix turns beige, so cross-fade
+    else glow(mix(colors.down, colors.up, mood), lerp(330, 300, mood), lerp(180, 620, mood), colors.haze);
     // price lines behind the chart give the camera something to move against
     g.lineWidth = 1; const y0 = Math.floor((cam.y - 700) / 90) * 90;
-    for (let i = 0; i < 17; i++) { const y = y0 + i * 90, a = P(cam.x - 620, y, 60), b = P(cam.x + 420, y, 60); if (a && b) { g.strokeStyle = `rgba(255,255,255,${0.075 * calm})`; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); } }
+    for (let i = 0; i < 17; i++) { const y = y0 + i * 90, a = P(cam.x - 620, y, 60), b = P(cam.x + 420, y, 60); if (a && b) { g.strokeStyle = rgb(LINE, colors.grid * calm); g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); } }
   }
-  const notes = near => NOTES.forEach(o => { if (o.near !== near || calm < 0.01) return; const p = P(o.x, o.y, o.z); if (!p || p[0] < -120 || p[0] > W + 120 || p[1] < -60 || p[1] > H + 60) return; const s = sprite(o), k = (D / p[2]) * cam.zoom; g.globalAlpha = o.a * calm; g.drawImage(s.c, p[0] - (s.w * k) / 2, p[1] - (s.h * k) / 2, s.w * k, s.h * k); g.globalAlpha = 1; });
+  const notes = near => NOTES.forEach(o => { if (o.near !== near || calm < 0.01) return; const p = P(o.x, o.y, o.z); if (!p || p[0] < -120 || p[0] > W + 120 || p[1] < -60 || p[1] > H + 60) return; const s = sprite(o, rgb(LINE)), k = (D / p[2]) * cam.zoom; g.globalAlpha = o.a * calm; g.drawImage(s.c, p[0] - (s.w * k) / 2, p[1] - (s.h * k) / 2, s.w * k, s.h * k); g.globalAlpha = 1; });
   notes(false);
 
   // the run. When the N lands every candle is pulled up into its own close and disappears.
@@ -134,41 +146,41 @@ const scene = (g, t, colors, now = t) => { // now: the frame time, for edges tha
     const k = grown(i, n); if (k <= 0) return;
     const gone = seg(t, 1.05 + i * 0.012, 1.2 + i * 0.012, AWAY); if (gone >= 1) return;
     const close = lerp(c.o, c.c, k), open = lerp(c.o, close, gone), lo = Math.min(open, close), hi = Math.max(open, close), mid = (c.o + c.c) / 2, w = k * (1 - gone), col = c.up ? colors.up : colors.down;
-    slab(g, P, bodyAt(c.x, lo - c.wb * w, hi + c.wt * w, WICK, mid), mix(col, BG, 0.35), 0);
-    slab(g, P, bodyAt(c.x, lo, gone > 0 ? hi : Math.max(hi, lo + 3), BODY, mid), col, cam.depth);
+    slab(g, P, bodyAt(c.x, lo - c.wb * w, hi + c.wt * w, WICK, mid), colors.wicks?.get(col) || mix(col, BG, 0.35), 0, colors);
+    slab(g, P, bodyAt(c.x, lo, gone > 0 ? hi : Math.max(hi, lo + 3), BODY, mid), col, cam.depth, colors);
   });
 
   // the opening line. A point of light draws it across the blank screen; the first candle hangs from it.
   if (t > RUN.line && t < 0.62) {
     const sweep = seg(t, RUN.line, 0.36, GLIDE), a = P(cam.x - 420, 0, 0), tip = P(CANDLES[0].x + (sweep < 1 ? lerp(-104, 130, sweep) : 420), 0, 0);
     if (a && tip) {
-      g.strokeStyle = rgb(WHITE, 0.8 * (1 - seg(t, 0.32, 0.6, SOFT))); g.lineWidth = 1.25; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(tip[0], tip[1]); g.stroke();
-      if (sweep < 1) { const r = g.createRadialGradient(tip[0], tip[1], 0, tip[0], tip[1], 30); r.addColorStop(0, rgb(WHITE, 0.55)); r.addColorStop(0.35, rgb(WHITE, 0.14)); r.addColorStop(1, rgb(WHITE, 0)); g.fillStyle = r; g.fillRect(tip[0] - 30, tip[1] - 30, 60, 60); g.fillStyle = "#fff"; g.beginPath(); g.arc(tip[0], tip[1], 2.6, 0, 7); g.fill(); }
+      g.strokeStyle = rgb(LINE, colors.open * (1 - seg(t, 0.32, 0.6, SOFT))); g.lineWidth = 1.25; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(tip[0], tip[1]); g.stroke();
+      if (sweep < 1) { const r = g.createRadialGradient(tip[0], tip[1], 0, tip[0], tip[1], 30); r.addColorStop(0, rgb(LINE, colors.glow)); r.addColorStop(0.35, rgb(LINE, colors.glow * 0.2546)); r.addColorStop(1, rgb(LINE, 0)); g.fillStyle = r; g.fillRect(tip[0] - 30, tip[1] - 30, 60, 60); g.fillStyle = rgb(INK); g.beginPath(); g.arc(tip[0], tip[1], 2.6, 0, 7); g.fill(); }
     }
   }
   // then a fainter line rides the newest close
-  if (t > 0.4 && t < 1.23) { const y = priceAt(n), a = P(cam.x - 500, y, 0), b = P(cam.x + 420, y, 0); if (a && b) { g.strokeStyle = rgb(WHITE, 0.2 * seg(t, 0.4, 0.62, SOFT) * (1 - seg(t, 1.05, 1.23, SOFT))); g.lineWidth = 1; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); } }
+  if (t > 0.4 && t < 1.23) { const y = priceAt(n), a = P(cam.x - 500, y, 0), b = P(cam.x + 420, y, 0); if (a && b) { g.strokeStyle = rgb(LINE, colors.close * seg(t, 0.4, 0.62, SOFT) * (1 - seg(t, 1.05, 1.23, SOFT))); g.lineWidth = 1; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); } }
 
   // the last three candles are the N: up, down, up
-  mark(g, P, t, cam.depth, colors.up, colors.down);
-  // locked: a white line wipes up through it and the colour is gone
+  mark(g, P, t, cam.depth, colors.up, colors.down, colors);
+  // locked: the logo colour wipes up through it and the colour is gone
   const wipe = seg(now, 1.52, 1.68, SHARP);
-  if (wipe > 0) { const y = lerp(306 + 52, 306 - 52, wipe); g.save(); g.beginPath(); g.rect(0, y, W, H); g.clip(); mark(g, P, t, 0, WHITE, WHITE); g.restore(); }
-  notes(true);
+  if (wipe > 0) { const y = lerp(306 + 52, 306 - 52, wipe); g.save(); g.beginPath(); g.rect(0, y, W, H); g.clip(); mark(g, P, t, 0, INK, INK, colors); g.restore(); }
+  if (colors.near !== false) notes(true);
 };
 
-const mark = (g, P, t, depth, up, down) => {
+const mark = (g, P, t, depth, up, down, th) => {
   const l = seg(t, 1.06, 1.22, EXPO), d = seg(t, 1.14, 1.33, EXPO), r = seg(t, 1.22, 1.43, EXPO), lean = seg(t, 1.27, 1.52, SHARP), N = a => a.map(nw);
-  if (d > 0) slab(g, P, N(MID.map((m, i) => { const y = m[1] * d; const q = [NC[0] + (NC[1] - y) * TAN + (m[0] - (NC[0] + (NC[1] - m[1]) * TAN)), y]; return [lerp(q[0], N_DIAG[i][0], lean), lerp(q[1], N_DIAG[i][1], lean)]; })), down, depth);
+  if (d > 0) slab(g, P, N(MID.map((m, i) => { const y = m[1] * d; const q = [NC[0] + (NC[1] - y) * TAN + (m[0] - (NC[0] + (NC[1] - m[1]) * TAN)), y]; return [lerp(q[0], N_DIAG[i][0], lean), lerp(q[1], N_DIAG[i][1], lean)]; })), down, depth, th);
   if (l > 0) {
     const y = lerp(65.33, 28.25, l), e = (65.33 - y) / 37.08, wk = seg(t, 1.12, 1.33, EXPO), yw = lerp(28.6, 0, wk), f = (28.25 - yw) / 28.25;
-    if (wk > 0) slab(g, P, N([[lerp(11.44, 16.46, f), yw], [lerp(13.52, 18.52, f), yw], [13.46, 28.6], [11.38, 28.6]]), up, 0);
-    slab(g, P, N([[6.49 * e, y], [lerp(12.17, 18.62, e), y], [12.17, 65.33], [0, 65.33]]), up, depth);
+    if (wk > 0) slab(g, P, N([[lerp(11.44, 16.46, f), yw], [lerp(13.52, 18.52, f), yw], [13.46, 28.6], [11.38, 28.6]]), up, 0, th);
+    slab(g, P, N([[6.49 * e, y], [lerp(12.17, 18.62, e), y], [12.17, 65.33], [0, 65.33]]), up, depth, th);
   }
   if (r > 0) {
     const y = lerp(37.12, 0, r), e = (37.12 - y) / 37.12, wk = seg(t, 1.26, 1.48, EXPO), yw = lerp(36.8, 65.33, wk), f = (yw - 37.12) / 28.21;
-    if (wk > 0) slab(g, P, N([[61.11, 36.8], [63.18, 36.8], [lerp(63.13, 58.36, f), yw], [lerp(61.06, 56.35, f), yw]]), up, 0);
-    slab(g, P, N([[lerp(56, 62.69, e), y], [lerp(68.12, 74.86, e), y], [68.12, 37.12], [56, 37.12]]), up, depth);
+    if (wk > 0) slab(g, P, N([[61.11, 36.8], [63.18, 36.8], [lerp(63.13, 58.36, f), yw], [lerp(61.06, 56.35, f), yw]]), up, 0, th);
+    slab(g, P, N([[lerp(56, 62.69, e), y], [lerp(68.12, 74.86, e), y], [68.12, 37.12], [56, 37.12]]), up, depth, th);
   }
 };
 
@@ -186,8 +198,9 @@ export function mount(host, opts = {}) {
   const canvas = document.createElement("canvas"); canvas.setAttribute("aria-hidden", "true"); Object.assign(canvas.style, { display: "block", width: "100%", height: "100%" }); host.prepend(canvas);
   const ctx = canvas.getContext("2d", { alpha: false });
   const pool = [], sheet = () => { const c = pool.pop() || document.createElement("canvas"); if (c.width !== canvas.width) { c.width = canvas.width; c.height = canvas.height; } return c; };
+  const login = opts.login !== false; // the Login buttons and status bar exist for dark mode only
   let lastT = 0, colors = opts.colors || MARKET, limit = 16, prev = 0, slow = 0;
-  const again = () => draw(lastT), actions = load("login-actions.webp", again), status = load("login-status.webp", again);
+  const again = () => draw(lastT), actions = login && load("login-actions.webp", again), status = login && load("login-status.webp", again);
   const draw = time => {
     lastT = time; const t = time / PACE;
     const px = opts.pixelWidth || Math.min(1080, Math.round((canvas.clientWidth || W) * Math.min(2, devicePixelRatio || 1)));
@@ -208,14 +221,14 @@ export function mount(host, opts = {}) {
         levels[l] = c; if (i === count - 1) { ctx.drawImage(c, 0, 0); pool.push(c); }
       }
     }
-    const haze = air(t);
-    if (haze > 0.01) { ctx.globalAlpha = 0.032 * haze; ctx.fillStyle = grain(ctx); ctx.fillRect(0, 0, px, ph); ctx.globalAlpha = 1; } // hides banding in the dark gradient
+    const haze = air(t) * (colors.grain ?? DARK.grain);
+    if (haze > 0.0003) { ctx.globalAlpha = haze; ctx.fillStyle = grain(ctx); ctx.fillRect(0, 0, px, ph); ctx.globalAlpha = 1; } // hides banding in the dark gradient
     ctx.setTransform(s, 0, 0, s, 0, 0);
-    if (actions.complete && actions.naturalWidth) ROWS.forEach(([y0, y1], i) => {
+    if (login && actions.complete && actions.naturalWidth) ROWS.forEach(([y0, y1], i) => {
       const k = seg(time, BUTTONS + i * 0.05, BUTTONS + 0.42 + i * 0.05, EXPO), h = y1 - y0; if (k <= 0) return;
       const vis = h * k; ctx.drawImage(actions, 0, (y0 - 570) * 3, 1080, vis * 3, 0, y1 - vis, W, vis);
     });
-    if (status.complete && status.naturalWidth) ctx.drawImage(status, 0, 0, W, 40);
+    if (login && status.complete && status.naturalWidth) ctx.drawImage(status, 0, 0, W, 40);
   };
-  return { el: canvas, draw, ready: BUTTONS + 0.46, setColors(c) { colors = c || MARKET; draw(lastT); } };
+  return { el: canvas, draw, ready: BUTTONS + 0.46, landed: RUN_END, setColors(c) { colors = c || MARKET; draw(lastT); } };
 }

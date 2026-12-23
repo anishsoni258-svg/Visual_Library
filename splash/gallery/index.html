@@ -4,799 +4,118 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nine motion: loader and splash</title>
-<meta name="claude:search" content="Motion review board for the Nine trading app, built from its italic candlestick logo. The Loading view leads with the production loader, a live chart tape that prints candles out of a price line, and its zoom-out variant with a camera that pulls back and punches in, each with a timeline, plus a before and after comparison and the Lottie files playing beside the web versions; the other concepts follow, all with speed, pause and a scrub slider. The Splash view leads with Chart run, a cinematic splash where a 3D camera rides a candlestick chart and the last three candles become the N. Then come six splash screen concepts that use only the N mark (Window, Market open, Alignment, Breakout, After eight, Deal), each ending on the real Login screen, with speed, scrub and full-size preview, a recommendation and notes on what Uber, Twitter, Netflix, PayPal, Apple and Android do. Nine earlier wordmark versions follow as looping phone videos. Also known as spinner explorations, logo reveal options or an animation comparison sheet.">
+<meta name="claude:search" content="Animation preview player for the Nine trading app. One large phone screen plays the chosen splash or loading animation, starting with Chart run, a camera ride along candlesticks that ends in the N logo. Pick an animation from a menu, switch between dark and light mode where both exist, then play, pause, scrub or slow it down. Plain dark or light surround, no other content. Also called a motion viewer or splash screen gallery.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#06080A;--panel:#0E1114;--line:#1C2126;--ink:#F2F5F7;--mute:#8A939B}
+:root{color-scheme:dark;--bg:#131415;--panel:#1D1F21;--line:#2C2F32;--ink:#F4F5F5;--mute:#A0A5A8;--screen:#060809;--mark:#F2F5F7}
+:root[data-mode=light]{color-scheme:light;--bg:#ECECEC;--panel:#FFFFFF;--line:#D3D3D3;--ink:#121212;--mute:#5C6164;--screen:#FFFFFF;--mark:#0B0E11}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;background:var(--bg);color:var(--ink)}
-body{font:16px/1.55 Geist,system-ui,-apple-system,sans-serif;overflow-x:clip}
-.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-h1{font-size:clamp(32px,5vw,48px);line-height:1.05;font-weight:500;margin:0 0 14px}
-h2{font-size:clamp(24px,3vw,32px);line-height:1.1;font-weight:500;margin:0 0 10px}
-p{margin:0}
-.mute{color:var(--mute)}
 [hidden]{display:none!important}
-
-/* top navigation between the two views */
-.top{border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-block:12px}
-.brand{font-weight:500;font-size:15px}
-.brand span{color:var(--mute)}
-.tabs{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
-.tabs a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:10px;color:var(--mute);text-decoration:none;font-size:15px;font-weight:500}
-.tabs a:hover{color:var(--ink)}
-.tabs a[aria-current=page]{background:var(--ink);color:var(--bg)}
-.tabs a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-
-/* shared controls */
-.bar{position:sticky;top:0;z-index:5;background:rgba(6,8,10,.9);backdrop-filter:blur(10px);border-block:1px solid var(--line)}
-.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-block:10px}
-button{font:inherit;font-size:15px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:0 14px;cursor:pointer}
-button:hover{border-color:#2c333a}
-button:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px}
-.tag{display:inline-block;font-size:13px;font-weight:500;padding:3px 10px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}
-.tag.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
-footer code{color:var(--ink)}
-
-/* loading view */
-.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px;margin-top:28px}
-.why div{border-top:1px solid var(--line);padding-top:12px}
-.why b{display:block;font-weight:500;margin-bottom:4px}
-.scrub{display:flex;align-items:center;gap:10px;flex:1 1 220px}
-.scrub input{flex:1;accent-color:var(--ink);min-height:44px}
-.scrub output{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums;width:4ch;text-align:right}
-.concept{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;padding-block:clamp(36px,5vw,64px);border-top:1px solid var(--line)}
-.stage{aspect-ratio:1;background:var(--panel);border:1px solid var(--line);border-radius:28px;display:grid;place-items:center;color:var(--ink)}
-.stage svg{width:46%;height:46%}
-.concept.dim .stage{opacity:.75}
-.spec{list-style:none;padding:0;margin:18px 0}
-.spec li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
-.spec b{font-weight:500;color:var(--mute)}
-.sizes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-.sz{display:flex;align-items:flex-end;justify-content:space-around;gap:10px;padding:18px 14px 12px;border-radius:16px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
-.sz.light{background:#fff;color:#0B0E11;border-color:#E6E8EB}
-.sz figure{margin:0;display:grid;justify-items:center;gap:6px}
-.sz figcaption{font-size:13px;opacity:.55}
-.concept,.round{scroll-margin-top:80px}
-.round{margin-top:clamp(40px,6vw,72px);padding-top:28px;border-top:1px solid var(--line)}
-.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-.vs figure{margin:0;display:grid;gap:8px}
-.vs figcaption{font-size:14px;color:var(--mute)}
-.vs .stage{border-radius:20px}
-.vs .stage svg,.lhost{width:56%;height:56%}
-.beat{position:relative;display:grid;gap:7px;margin:20px 0 4px}
-.beat .row{display:grid;grid-template-columns:118px minmax(0,1fr);gap:12px;align-items:center;font-size:14px}
-.beat .row>span{color:var(--mute)}
-.trk{position:relative;height:14px;border-radius:4px;background:#151a1f}
-.trk i{position:absolute;top:0;bottom:0;border-radius:4px;background:var(--ink)}
-.trk i.hold{background:transparent;border:1px dashed #3a434c}
-.ticks{position:relative;height:18px;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
-.ticks span{position:absolute;transform:translateX(-50%)}
-.ticks span:first-child{transform:none}.ticks span:last-child{transform:translateX(-100%)}
-.lane{position:absolute;top:-4px;bottom:22px;left:130px;right:0;pointer-events:none}
-.head{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:#ff4f00}
-.changes{margin:16px 0 0;padding-left:1.2em;display:grid;gap:10px}
-.changes b{font-weight:500}
-.copy{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 4px}
-code{font-size:.92em}
-
-/* splash view */
-.hero{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
-.phone{position:relative;aspect-ratio:9/20;border-radius:28px;overflow:hidden;background:#000;border:1px solid var(--line);box-shadow:0 30px 80px -30px rgba(0,0,0,.9)}
-.phone video{display:block;width:100%;height:100%;object-fit:cover}
-.hero .phone{max-width:340px;width:100%;margin:0 auto}
-button.phone{display:block;padding:0;min-height:0;cursor:zoom-in}
-.steps strong{font-weight:500}
-.meta{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
-.steps{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
-.steps li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line)}
-.steps b{font-weight:500;color:var(--mute);font-variant-numeric:tabular-nums}
-.track{margin-top:40px}
-.track header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:18px}
-.track h2{font-size:24px;margin:0}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:20px}
-.card .phone{border-radius:22px}
-.card h3{font-size:16px;font-weight:500;margin:12px 0 2px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.card p{font-size:14px;color:var(--mute)}
-.card.dim .phone{opacity:.8}
-
-/* mark-only splash round */
-.six{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(36px,5vw,64px) clamp(20px,4vw,56px);padding-block:36px 8px}
-.six article{scroll-margin-top:90px}
-.six .phone{display:block;width:100%;max-width:280px;padding:0;margin:0 0 18px;min-height:0;cursor:zoom-in}
-.six .phone svg,.full svg,.full canvas{display:block;width:100%;height:100%}
-.six h3{font-size:20px;font-weight:500;margin:0 0 6px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
-.six dl{margin:14px 0 0;font-size:15px}
-.six dl div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;padding:8px 0;border-top:1px solid var(--line)}
-.six dt{color:var(--mute)}.six dd{margin:0}
-.gap{width:1px;align-self:stretch;background:var(--line)}
-.scrub output.sec{width:6ch}
-.verdict{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 40px}
-.verdict div{border-top:1px solid var(--line);padding-top:12px}
-.verdict b{display:block;font-weight:500;margin-bottom:4px}
-.brands{list-style:none;padding:0;margin:20px 0 0}
-.brands li{display:grid;grid-template-columns:110px minmax(0,1.3fr) minmax(0,1fr);gap:6px 24px;padding:14px 0;border-top:1px solid var(--line)}
-.brands b{font-weight:500}.brands a,.verdict a{color:inherit;text-underline-offset:3px}
-.brands li>span:last-child{color:var(--mute)}
-dialog.full{border:0;padding:0;margin:auto;background:transparent;max-width:none;max-height:none;height:min(100dvh,1000px);aspect-ratio:9/20;overflow:hidden;cursor:zoom-out}
-dialog.full::backdrop{background:rgba(0,0,0,.86)}
-dialog.full button{position:absolute;right:12px;bottom:12px;background:rgba(14,17,20,.9)}
-@media(max-width:900px){.six{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){#round-mark .bar .wrap{gap:8px}#round-mark .bar button{padding:0 11px}#round-mark .gap,#round-mark .scrub .mute{display:none}#round-mark .scrub{flex-basis:120px}.six{grid-template-columns:minmax(0,1fr)}.six .phone{margin-inline:auto}.brands li{grid-template-columns:minmax(0,1fr)}}
-
-@media(max-width:820px){.concept{grid-template-columns:minmax(0,1fr)}.stage{max-width:420px;width:100%}}
-@media(max-width:720px){.hero{grid-template-columns:minmax(0,1fr)}.hero .phone{max-width:260px}}
-@media(max-width:420px){.sizes{grid-template-columns:minmax(0,1fr)}}
+html,body{height:100%;margin:0}
+body{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:16px;padding:14px 16px;background:var(--bg);color:var(--ink);font:500 16px/1.3 Geist,system-ui,-apple-system,sans-serif}
+header,footer{display:flex;align-items:center;gap:10px;width:100%;max-width:560px;margin:0 auto}
+header{justify-content:space-between}
+button,select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;height:44px;cursor:pointer}
+select{appearance:none;padding:0 38px 0 14px;text-overflow:ellipsis;background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(-45deg,transparent 50%,var(--mute) 50%);background-size:6px 6px;background-position:right 20px center,right 14px center;background-repeat:no-repeat}
+:is(button,select,input):focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.mode{display:flex;flex:none;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.mode button{border:0;background:none;color:var(--mute);padding:0 14px;height:42px;border-radius:11px}
+.mode button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+main{container-type:size;display:grid;place-items:center}
+#phone{width:min(100cqw,100cqh * 9 / 20,400px);aspect-ratio:9/20;overflow:hidden;border-radius:clamp(20px,8cqw,34px);background:var(--screen);color:var(--mark);box-shadow:0 0 0 1px var(--line);display:grid;place-items:center;cursor:pointer}
+#phone>*{display:block;width:100%;height:100%;object-fit:cover}
+#phone>.loader{width:44%;height:auto;aspect-ratio:1}
+#play{flex:none;width:44px;padding:0;display:grid;place-items:center}
+#play svg{width:16px;height:16px;fill:currentColor}
+#scrub{flex:1;height:44px;margin:0;accent-color:var(--ink);cursor:pointer}
+output{flex:none;width:5ch;text-align:right;font-size:15px;color:var(--mute);font-variant-numeric:tabular-nums}
+#speed{flex:none;width:66px;padding:0}
 </style>
 </head>
 <body>
-
-<nav class="top band" style="padding-block:0" aria-label="Views">
-  <div class="wrap">
-    <span class="brand">Nine <span>motion</span></span>
-    <div class="tabs">
-      <a href="#loader" data-view="loader">Loading</a>
-      <a href="#splash" data-view="splash">Splash</a>
-    </div>
+<header>
+  <select id="pick" aria-label="Animation"></select>
+  <div class="mode" id="mode" role="group" aria-label="Mode">
+    <button type="button" data-set="dark">Dark</button><button type="button" data-set="light">Light</button>
   </div>
-</nav>
-
-<!-- ======================= LOADING ======================= -->
-<div id="view-loader" data-view-panel="loader">
-  <header class="band">
-    <div class="wrap">
-      <h1>Nine loading animation</h1>
-      <p class="mute" style="max-width:66ch">Live tape, refined for production. A tiny live chart: every 0.6s it shifts one candle left, prints the next one straight out of the price line, then holds still. A zoom-out variant adds one camera move per loop for big moments. Both ship as Lottie files and a web component, generated from one source file.</p>
-    </div>
-  </header>
-
-  <div class="bar band" style="padding-block:0">
-    <div class="wrap">
-      <button type="button" data-speed="1" aria-pressed="true">1×</button>
-      <button type="button" data-speed="0.5" aria-pressed="false">0.5×</button>
-      <button type="button" data-speed="0.25" aria-pressed="false">0.25×</button>
-      <button type="button" id="lpause" aria-pressed="false">Pause</button>
-      <button type="button" id="intro">Replay intro</button>
-      <label class="scrub"><span class="mute">Scrub</span><input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Scrub through each loop"><output id="pct">0%</output></label>
-    </div>
-  </div>
-
-  <main class="band" style="padding-top:0">
-    <div class="wrap">
-      <section class="concept" id="tape">
-        <div class="stage" data-k="tape2" data-big></div>
-        <div>
-          <h2>A · Live tape</h2>
-          <div class="tags"><span class="tag on">Production · v2</span><span class="tag">3.0s loop</span><span class="tag">60fps</span><span class="tag">Lottie and web</span></div>
-          <p>Each candle opens at the last close, so the price line is the live price: the new candle grows out of it and the line rides its close. Then the chart holds for a quarter of a second before the next tick.</p>
-          <div class="beat" role="img" aria-label="One beat of 600ms: shift 0 to 217ms, old candle out 0 to 150ms, wick 183 to 417ms, body and price line 217 to 483ms, hold to 600ms">
-            <div class="row"><span>Shift</span><div class="trk"><i style="left:0;width:36.1%"></i></div></div>
-            <div class="row"><span>Old candle out</span><div class="trk"><i style="left:0;width:25%"></i></div></div>
-            <div class="row"><span>Wick</span><div class="trk"><i style="left:30.6%;width:38.9%"></i></div></div>
-            <div class="row"><span>Body + price</span><div class="trk"><i style="left:36.1%;width:44.4%"></i></div></div>
-            <div class="row"><span>Hold</span><div class="trk"><i class="hold" style="left:80.6%;width:19.4%"></i></div></div>
-            <div class="row"><span></span><div class="ticks"><span style="left:0">0</span><span style="left:33.33%">200ms</span><span style="left:66.67%">400ms</span><span style="left:100%">600ms</span></div></div>
-            <div class="lane"><div class="head" id="head"></div></div>
-          </div>
-          <ul class="spec">
-            <li><b>Beat</b><span>0.6s: shift 0–0.22s, print 0.18–0.48s, hold to 0.6s</span></li>
-            <li><b>Loop</b><span>3.0s, five candles, seamless. Intro 0.5s, plays once</span></li>
-            <li><b>Curves</b><span>Shift <code>cubic-bezier(0.76, 0, 0.24, 1)</code>. Print <code>cubic-bezier(0.16, 1, 0.3, 1)</code></span></li>
-            <li><b>Geometry</b><span>48 box. Body 7.5, wick 2, spacing 13, slant 9.9°. Price line 0.75 at 35%</span></li>
-            <li><b>Sizes</b><span>20px and up. Under 20px use B · Print</span></li>
-            <li><b>Reduced motion</b><span>Still chart, slow opacity pulse</span></li>
-          </ul>
-          <div class="sizes">
-            <div class="sz"><figure><span data-k="tape2" style="width:16px;height:16px;display:block"></span><figcaption>16</figcaption></figure><figure><span data-k="tape2" style="width:24px;height:24px;display:block"></span><figcaption>24</figcaption></figure><figure><span data-k="tape2" style="width:32px;height:32px;display:block"></span><figcaption>32</figcaption></figure><figure><span data-k="tape2" style="width:48px;height:48px;display:block"></span><figcaption>48</figcaption></figure></div>
-            <div class="sz light"><figure><span data-k="tape2" style="width:16px;height:16px;display:block"></span><figcaption>16</figcaption></figure><figure><span data-k="tape2" style="width:24px;height:24px;display:block"></span><figcaption>24</figcaption></figure><figure><span data-k="tape2" style="width:32px;height:32px;display:block"></span><figcaption>32</figcaption></figure><figure><span data-k="tape2" style="width:48px;height:48px;display:block"></span><figcaption>48</figcaption></figure></div>
-          </div>
-        </div>
-      </section>
-
-      <section class="concept" id="zoom">
-        <div class="stage" data-k="tape3" data-big></div>
-        <div>
-          <h2>A · Live tape, zoom out</h2>
-          <div class="tags"><span class="tag on">Big moments</span><span class="tag">48px and up</span><span class="tag">4.1s loop</span><span class="tag">Lottie and web</span></div>
-          <p>The same tape with a camera. The intro pushes in as the chart forms. Then, after the dip prints, the camera pulls back to show the run-up, holds, and punches back in for the next rally. One camera move per loop, never per beat, so it keeps the rhythm instead of turning into a wave.</p>
-          <p class="mute" style="margin-top:10px">It’s the trader’s “zoom out”: on the bigger chart the dip is a blip. Use it for app launch and full-screen waits. Below 48px the pulled-back candles get too small to read, so keep v2 there.</p>
-          <div class="beat" role="img" aria-label="One 4.1 second loop: five ticks from 0 to 3 seconds, the fifth is the dip; then the camera pulls back from 3.0 to 3.4 seconds, holds to 3.77, and punches in by 4.07">
-            <div class="row"><span>Ticks</span><div class="trk"><i style="left:0;width:11.8%"></i><i style="left:14.63%;width:11.8%"></i><i style="left:29.27%;width:11.8%"></i><i style="left:43.9%;width:11.8%"></i><i class="hold" style="left:58.54%;width:11.8%" title="The dip"></i></div></div>
-            <div class="row"><span>Camera</span><div class="trk"><i style="left:73.17%;width:9.76%"></i><i class="hold" style="left:82.93%;width:8.94%"></i><i style="left:91.87%;width:7.32%"></i></div></div>
-            <div class="row"><span>Older candles</span><div class="trk"><i style="left:78.05%;width:14.63%;opacity:.5"></i></div></div>
-            <div class="row"><span></span><div class="ticks"><span style="left:0">0</span><span style="left:24.39%">1s</span><span style="left:48.78%">2s</span><span style="left:73.17%">3s</span><span style="left:100%">4.1s</span></div></div>
-            <div class="lane"><div class="head" id="head3"></div></div>
-          </div>
-          <p class="mute" style="font-size:14px">The outlined tick is the dip. The camera answers it: pull back, hold, punch in.</p>
-          <ul class="spec">
-            <li><b>Camera</b><span>Pull back to 50% in 0.4s (in-out), hold 0.37s, punch in 0.3s (expo-out)</span></li>
-            <li><b>Intro</b><span>Starts at 60% with the chart forming in the centre, pushes in over 0.4s</span></li>
-            <li><b>Older candles</b><span>Fade in once fully inside the window and fade out before the edge, so nothing is ever cut</span></li>
-            <li><b>Loop</b><span>4.1s: five ticks (3.0s) plus the camera phrase (1.1s), seamless</span></li>
-          </ul>
-          <div class="sizes">
-            <div class="sz"><figure><span data-k="tape3" style="width:32px;height:32px;display:block"></span><figcaption>32</figcaption></figure><figure><span data-k="tape3" style="width:48px;height:48px;display:block"></span><figcaption>48</figcaption></figure><figure><span data-k="tape3" style="width:64px;height:64px;display:block"></span><figcaption>64</figcaption></figure><figure><span data-k="tape3" style="width:96px;height:96px;display:block"></span><figcaption>96</figcaption></figure></div>
-            <div class="sz light"><figure><span data-k="tape3" style="width:32px;height:32px;display:block"></span><figcaption>32</figcaption></figure><figure><span data-k="tape3" style="width:48px;height:48px;display:block"></span><figcaption>48</figcaption></figure><figure><span data-k="tape3" style="width:64px;height:64px;display:block"></span><figcaption>64</figcaption></figure><figure><span data-k="tape3" style="width:96px;height:96px;display:block"></span><figcaption>96</figcaption></figure></div>
-          </div>
-        </div>
-      </section>
-
-      <section class="concept" id="changes">
-        <div class="vs">
-          <figure><div class="stage" data-k="tape1" data-big></div><figcaption>v1</figcaption></figure>
-          <figure><div class="stage" data-k="tape2" data-big></div><figcaption>v2</figcaption></figure>
-        </div>
-        <div>
-          <h2>What changed from v1</h2>
-          <ol class="changes">
-            <li><b>The price line drives the chart.</b> <span class="mute">Each candle opens at the last close, so the new candle grows out of the line and the line rides its close. In v1 the candles sat at unrelated prices and the line was decoration.</span></li>
-            <li><b>The shift has a start and a stop.</b> <span class="mute">v1 used expo-out, which starts at full speed and reads as a jump at 24px. v2 uses a steep in-out, like a tape advancing one notch. Printing stays expo-out.</span></li>
-            <li><b>A real hold.</b> <span class="mute">The beat goes from 0.55s to 0.6s and the print now finishes at 0.48s, so every beat ends in stillness.</span></li>
-            <li><b>A clean exit.</b> <span class="mute">The oldest candle is gone before it reaches the window edge, so no sliver hangs there.</span></li>
-            <li><b>Built for small sizes.</b> <span class="mute">Wick 1.6 to 2, body 7 to 7.5, so the wick stays 1px wide at 24px.</span></li>
-            <li><b>Optically centred.</b> <span class="mute">Averaged over the loop, the chart’s centre sits on the box centre.</span></li>
-            <li><b>An intro.</b> <span class="mute">0.5s: the candles print in from the left and the price line draws across, so the loader never pops in.</span></li>
-          </ol>
-        </div>
-      </section>
-
-      <section class="concept" id="handoff">
-        <div class="vs">
-          <figure><div class="stage" data-k="tape2" data-big></div><figcaption>Web component</figcaption></figure>
-          <figure><div class="stage"><div class="lhost" id="lottie-host"></div></div><figcaption id="lottie-cap">Lottie file</figcaption></figure>
-          <figure><div class="stage" data-k="tape3" data-big></div><figcaption>Web component, zoom out</figcaption></figure>
-          <figure><div class="stage"><div class="lhost" id="lottie-host3"></div></div><figcaption id="lottie-cap3">Lottie file, zoom out</figcaption></figure>
-        </div>
-        <div>
-          <h2>Hand-off</h2>
-          <p class="mute">The players run the shipped files on the same clock. In a frame-by-frame test, each Lottie differed from its web version by at most 24 of 57,600 pixels, all on anti-aliased edges, zoom included.</p>
-          <div class="copy">
-            <button type="button" data-copy="dark">Copy Lottie, dark UI</button>
-            <button type="button" data-copy="light">Copy Lottie, light UI</button>
-            <button type="button" data-copy="dark3">Copy zoom-out Lottie, dark UI</button>
-            <button type="button" data-copy="light3">Copy zoom-out Lottie, light UI</button>
-            <button type="button" data-copy="js">Copy web component</button>
-          </div>
-          <ul class="spec">
-            <li><b>Lottie</b><span>iOS, Android, React Native, web. Play frames 0–30 once (marker <code>intro</code>), then loop 30–210 (marker <code>loop</code>). 13.5 KB, no skew, effects or expressions</span></li>
-            <li><b>Zoom-out Lottie</b><span>Same, but loop 30–276. 15 KB. Use at 48px and up</span></li>
-            <li><b>Web</b><span>One file, no dependencies: load <code>nine-loader.js</code>, then use <code>&lt;nine-loader&gt;</code>, or <code>&lt;nine-loader camera&gt;</code> for zoom out. Colour comes from CSS <code>color</code></span></li>
-            <li><b>When to show</b><span>Only when a wait passes 300ms. Fade it out in 150ms when the content is ready</span></li>
-            <li><b>Files</b><span><code>loader/live-tape/</code> on branch <code>claude/brave-ptolemy-pl6oyo</code>, with a step-by-step README</span></li>
-          </ul>
-        </div>
-      </section>
-    </div>
-
-    <div class="wrap round">
-      <h2>Other concepts</h2>
-      <p class="mute" style="max-width:66ch">Round two, unchanged. B is the companion for spots under 20px; C and D are parked.</p>
-      <div id="concepts"></div>
-    </div>
-    <div class="wrap round">
-      <h2>Round one, for reference</h2>
-      <p class="mute" style="max-width:66ch">The first attempt, kept so the change in direction is visible. It was rejected: stretched shapes, a continuous wave, no moment of stillness.</p>
-      <div id="round-one"></div>
-    </div>
-  </main>
-</div>
-
-<!-- ======================= SPLASH ======================= -->
-<div id="view-splash" data-view-panel="splash" hidden>
-  <div id="round-mark">
-  <div class="bar band" style="padding-block:0">
-    <div class="wrap">
-      <button type="button" id="mreplay">Replay</button>
-      <button type="button" id="mpause" aria-pressed="false">Pause</button>
-      <span class="gap" aria-hidden="true"></span>
-      <button type="button" data-mspeed="1" aria-pressed="true">1×</button>
-      <button type="button" data-mspeed="0.5" aria-pressed="false">0.5×</button>
-      <button type="button" data-mspeed="0.2" aria-pressed="false">0.2×</button>
-      <span class="gap" aria-hidden="true"></span>
-      <button type="button" id="msheet" aria-pressed="false" title="Changes concepts 1, 2 and 4">Dark sheet on 1, 2, 4</button>
-      <label class="scrub"><span class="mute">Scrub</span><input id="mscrub" type="range" min="0" max="2600" value="0" aria-label="Scrub all the splashes"><output id="msec" class="sec">0.00s</output></label>
-    </div>
-  </div>
-
-  <section class="band" id="run">
-    <div class="wrap hero">
-      <div><button type="button" class="phone" id="run-phone" aria-label="See Chart run large"></button></div>
-      <div>
-        <h1>Chart run</h1>
-        <p class="mute" style="max-width:60ch">It opens on a blank screen. A line of light draws the opening price, the first candle drops from it, and the camera rides the chart down and then up until the last three candles turn into the N. Built from your reference: candles that print one at a time, a camera that never stops, real depth and motion blur.</p>
-        <div class="meta"><span class="tag on">New</span><span class="tag">Login ready in 2.34s</span><span class="tag">3D camera</span><span class="tag">Red and green</span></div>
-        <ol class="steps">
-          <li><b>0 to 0.15s</b><span><strong>Blank.</strong> Only the app background, the same as the phone’s own launch screen.</span></li>
-          <li><b>0.15 to 0.4s</b><span><strong>Open.</strong> A point of light draws the opening price across the screen.</span></li>
-          <li><b>0.3 to 0.8s</b><span><strong>Fall.</strong> The first red candle drops from that line and the flat view swings into 3D.</span></li>
-          <li><b>0.8 to 1.0s</b><span><strong>Turn.</strong> The camera pushes in at the bottom. The first green candles print.</span></li>
-          <li><b>1.0 to 1.35s</b><span><strong>Run.</strong> Every candle is longer than the last. The camera tilts up and price outruns it.</span></li>
-          <li><b>1.35 to 2.1s</b><span><strong>The N.</strong> The last three candles print up, down, up. The red one leans over into the diagonal, then white wipes up through it.</span></li>
-          <li><b>1.9 to 2.4s</b><span><strong>Login.</strong> The N is already in its final place, so only the buttons move.</span></li>
-        </ol>
-        <p style="margin-top:20px"><button type="button" id="white" aria-pressed="false">Compare in white</button></p>
-      </div>
-    </div>
-  </section>
-
-  <main class="band" style="padding-top:0">
-    <div class="wrap">
-      <header style="border-top:1px solid var(--line);padding-top:36px">
-        <h2>Six more, just the N</h2>
-        <p class="mute" style="max-width:66ch">No wordmark and no logo movie. Each does one move with the mark and ends on your real Login screen in under 1.7 seconds. Tap a phone to see it large.</p>
-      </header>
-      <div class="six" id="six"></div>
-
-      <section class="round">
-        <h2>Of these six: 2, Market open</h2>
-        <div class="verdict" style="margin-top:20px">
-          <div><b>Why it wins</b><p class="mute">It comes straight from this logo’s geometry. The N’s diagonal leans 26°, and a phone’s corner to corner is 24°, so the stroke cuts the screen in half almost exactly. It opens the app the way a market opens, and it starts on the still N the phone already shows.</p></div>
-          <div><b>Runner-up: 4, Breakout</b><p class="mute">Fastest and calmest. The N never leaves the screen. Pick this one if people open Nine twenty times a day.</p></div>
-          <div><b>What is still missing</b><p class="mute">Signed-in people skip Login and land on Home, which is usually most opens. The final version has to land there. Concept 6 only makes sense on Login.</p></div>
-        </div>
-      </section>
-
-      <section class="round" id="brands">
-        <h2>What the big apps do</h2>
-        <p class="mute" style="max-width:66ch">Twitter and Tinder are app launches. Uber, Netflix and PayPal are brand motion worth learning from. The shared lesson: the logo is a doorway into the product, not a show before it. Descriptions come from the linked write-ups.</p>
-        <ul class="brands">
-          <li><b>Twitter</b><span>The bird is a mask. It scales up until you are looking through it at the app. <a href="https://reactnative.dev/blog/2018/01/18/implementing-twitters-app-loading-animation-in-react-native">Source</a></span><span>Used in 1, Window</span></li>
-          <li><b>Uber</b><span>The 2018 identity has a U-shaped frame that images and text expand out of. <a href="https://www.designweek.co.uk/issues/17-23-september-2018/uber-rebrand-looks-to-reflect-how-the-taxi-app-is-changing/">Source</a></span><span>The logo’s own geometry divides the screen: 2, Market open</span></li>
-          <li><b>Tinder</b><span>One red diagonal block sweeps across a white launch screen. <a href="https://60fps.design/shots/tinder-splash">Source</a></span><span>One bold shape, one direction: 2, Market open</span></li>
-          <li><b>Netflix</b><span>The camera flies into the N, which bursts into bands of colour. <a href="https://about.netflix.com/en/news/your-new-netflix-ident-animation-cue-netflix-sound">Source</a></span><span>Depth and a moving camera: 1 and 3</span></li>
-          <li><b>PayPal</b><span>Its motion is built from payment gestures: tap, flip, swipe. <a href="https://www.pentagram.com/work/paypal/story">Source</a></span><span>Move like the product. For Nine that is price: 4 and 6</span></li>
-          <li><b>Android</b><span>Shows a centred icon on every cold start and recommends keeping its animation under 1 second. <a href="https://developer.android.com/develop/ui/views/launch/splash-screen">Source</a></span><span>Why the still N in the centre is the best first frame</span></li>
-          <li><b>Apple</b><span>Says the launch screen is not a branding opportunity and should look like the first screen. <a href="https://developer.apple.com/design/human-interface-guidelines/launching">Source</a></span><span>Keep the launch screen still; animate in the app’s first view</span></li>
-          <li><b>A warning</b><span>Uber’s 2016 logo intro was criticised for making the app slower to open. <a href="https://medium.com/swlh/uber-haunted-by-the-ghost-of-flash-your-app-doesn-t-need-an-intro-40158a49ca26">Source</a></span><span>Never wait for the animation. If the app is ready, cut to it</span></li>
-        </ul>
-      </section>
-    </div>
-  </main>
-  <dialog class="full" id="full" aria-label="Large preview"></dialog>
-  </div>
-
-  <div id="round-word">
-  <section class="band" style="border-top:1px solid var(--line)">
-    <div class="wrap hero">
-      <div class="phone"><video id="hero" src="9-reveal-v5.mp4" poster="9-reveal-v5.jpg" muted loop playsinline preload="metadata"></video></div>
-      <div>
-        <h2>Round one: the full wordmark</h2>
-        <p class="mute" style="max-width:62ch">The earlier versions, kept for comparison. The last one plays here: the N forms alone in the centre, then glides left while “ine” unrolls from behind it.</p>
-        <div class="meta"><span class="tag">Last version · v5</span><span class="tag">2.0s</span><span class="tag">60fps</span><span class="tag">Remotion</span></div>
-        <ol class="steps">
-          <li><b>0–0.35s</b><span>Camera pushes in from a soft focus; construction guides spread out.</span></li>
-          <li><b>0.15–0.8s</b><span>The N ink-spreads in the centre: stems first, wicks last.</span></li>
-          <li><b>0.85–1.55s</b><span>The N glides left; “i”, “n”, “e” ink-spread out from behind it as the camera pulls back.</span></li>
-          <li><b>1.4–2.0s</b><span>Soft glow, then it holds on the Login position.</span></li>
-        </ol>
-      </div>
-    </div>
-  </section>
-
-  <div class="bar band" style="padding-block:0">
-    <div class="wrap">
-      <button id="replay" type="button">Replay all in sync</button>
-      <button id="slow" type="button" aria-pressed="false">Slow motion (0.25×)</button>
-      <button id="spause" type="button" aria-pressed="false">Pause</button>
-    </div>
-  </div>
-
-  <main class="band" style="padding-top:8px">
-    <div class="wrap" id="tracks"></div>
-  </main>
-  </div>
-</div>
-
-<footer class="band">
-  <div class="wrap">
-    <p>Source on branch <code>claude/brave-ptolemy-pl6oyo</code>: loaders in <code>loader/</code>, Chart run in <code>splash/gallery/chart-run.js</code>, mark-only splashes in <code>splash/gallery/mark-splash.js</code>, wordmark splashes in <code>splash-remotion/</code>. Splash option A was made with Figma Motion; its preview was rendered at 10fps, so it looks choppier than it plays in Figma.</p>
-  </div>
+</header>
+<main><div id="phone" role="img"></div></main>
+<footer>
+  <button type="button" id="play" aria-label="Pause"><svg viewBox="0 0 16 16" aria-hidden="true"><path d=""/></svg></button>
+  <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Position in the animation">
+  <output id="time">0.00s</output>
+  <button type="button" id="speed" aria-label="Speed, 1×">1×</button>
 </footer>
 
-<script>
-{
-  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  /* =================== LOADING: concepts as pure functions of time =================== */
-  const NS = "http://www.w3.org/2000/svg";
-  const TAN = Math.tan((9.9 * Math.PI) / 180);
-  const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
-  const c01 = x => Math.max(0, Math.min(1, x));
-  const lerp = (a, b, k) => a + (b - a) * k;
-  // cubic-bezier easing, solved by bisection (stable for steep curves)
-  const bez = (x1, y1, x2, y2) => {
-    const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx, cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
-    const sx = t => ((ax * t + bx) * t + cx) * t, sy = t => ((ay * t + by) * t + cy) * t;
-    return x => { if (x <= 0) return 0; if (x >= 1) return 1; let lo = 0, hi = 1, t = x; for (let i = 0; i < 22; i++) { t = (lo + hi) / 2; if (sx(t) < x) lo = t; else hi = t; } return sy(t); };
-  };
-  const EXPO = bez(0.16, 1, 0.3, 1);   // arrivals: fast, soft landing
-  const SHARP = bez(0.76, 0, 0.24, 1); // transitions: decisive in-out
-  const seg = (t, a, b, ease) => ease(c01((t - a) / (b - a)));
-  let uid = 0;
-  const slant = (x, y, base) => [x + (base - y) * TAN, y];
-  const pts = arr => arr.map(p => p[0].toFixed(3) + "," + p[1].toFixed(3)).join(" ");
-
-  // ---------- A. Live tape ----------
-  const PAT = [[-4, 4, 6.5, -6], [-3, 5, 7.5, -4.5], [3, -3, 5, -5.5], [-5, 3, 5, -7], [-2, 5, 8, -3.5]]; // open, close, high, low
-  const NOISE = [0, 3, -2, 2, -1], STEP = 4, BEAT = 0.55;
-  const tape = {
-    key: "tape1", name: "A · Live tape v1", dur: BEAT * 5, vb: "0 0 48 48",
-    tags: ["Recommended default", "Any screen, 20–64px"],
-    idea: "A tiny live chart. Every beat the chart snaps one candle to the left and the newest candle prints at the right edge, wick first, then the body from open to close. A hairline marks the last price. It never repeats a visible pattern and the trend only ever rises.",
-    brand: "It is literally the product: a market ticking forward. The candles are the logo’s candles.",
-    spec: [["Beat", "0.55s: 0.23s snap, 0.27s print, rest"], ["Loop", "2.75s, seamless (5 candles)"], ["Curves", "Expo-out for the snap and the print"], ["Small sizes", "Below 20px use B, the same print motion"]],
-    make(svg) {
-      const id = "tp" + (++uid);
-      const defs = el("defs", {}, svg);
-      const cp = el("clipPath", { id: id + "c" }, defs);
-      el("rect", { x: "3", y: "-10", width: "42", height: "70" }, cp); // hard window edge
-      const sk = el("g", { transform: "translate(0 24) skewX(-9.9) translate(0 -24)" }, svg);
-      const inner = el("g", { "clip-path": `url(#${id}c)` }, sk);
-      const price = el("rect", { x: "3", width: "42", height: "0.5", opacity: "0.3" }, inner);
-      const cs = [0, 1, 2, 3].map(() => { const g = el("g", {}, inner); return { g, w: el("rect", { width: "1.6" }, g), b: el("rect", { width: "7" }, g) }; });
-      return t => {
-        const beats = t / BEAT, k = Math.floor(beats), p = beats - k;
-        const e = seg(p, 0, 0.42, EXPO), q = seg(p, 0.40, 0.90, EXPO), qw = seg(p, 0.36, 0.80, EXPO);
-        const cam = (k + 1 + e) * STEP;
-        const Y = pr => 24 - (pr - cam) * 1.25;
-        const cdl = j => { const P = PAT[((j % 5) + 5) % 5], mid = j * STEP + NOISE[((j % 5) + 5) % 5]; return { o: mid + P[0], c: mid + P[1], h: mid + P[2], l: mid + P[3] }; };
-        cs.forEach((c, s) => {
-          const j = k + s, d = cdl(j), cx = 11 + (s - e) * 13;
-          c.g.setAttribute("opacity", s === 0 ? (1 - e).toFixed(3) : "1"); // the oldest candle fades as it leaves
-          const grow = s < 3 ? 1 : q, gw = s < 3 ? 1 : qw;
-          const yo = Y(d.o), yc = lerp(yo, Y(d.c), grow), yh = lerp(yo, Y(d.h), gw), yl = lerp(yo, Y(d.l), gw);
-          const vis = grow > 0 || gw > 0 ? "visible" : "hidden";
-          c.w.setAttribute("x", (cx - 0.8).toFixed(3)); c.w.setAttribute("y", Math.min(yh, yl).toFixed(3)); c.w.setAttribute("height", Math.max(0.001, Math.abs(yl - yh)).toFixed(3)); c.w.setAttribute("visibility", vis);
-          c.b.setAttribute("x", (cx - 3.5).toFixed(3)); c.b.setAttribute("y", Math.min(yo, yc).toFixed(3)); c.b.setAttribute("height", Math.max(0.001, Math.abs(yc - yo)).toFixed(3)); c.b.setAttribute("visibility", vis);
-        });
-        const last = cdl(k + 2).c, next = cdl(k + 3).c;
-        price.setAttribute("y", (Y(lerp(last, next, q)) - 0.25).toFixed(3));
-      };
-    }
-  };
-
-  // ---------- B. Print ----------
-  const print = {
-    key: "print", name: "B · Print", dur: 1.15, vb: "0 0 24 24",
-    tags: ["Buttons and inline", "16–24px"],
-    idea: "A single candle prints upward, holds for a beat, then a hard mask wipes it away from the bottom up, carrying the motion upward. Then a short rest. It is the tape’s print motion on its own, so the two feel like one family.",
-    brand: "One upward tick, on repeat. Reads at 16px where a whole chart would turn to mush.",
-    spec: [["Loop", "1.15s"], ["Print", "0–0.34s, expo-out; wick trails by 60ms"], ["Hold", "0.34–0.66s"], ["Wipe", "0.66–0.92s, sharp in-out, then rest"]],
-    make(svg) {
-      const id = "pr" + (++uid);
-      const defs = el("defs", {}, svg);
-      const cp = el("clipPath", { id: id + "c" }, defs);
-      const cr = el("rect", { x: "-10", y: "0", width: "44", height: "24" }, cp);
-      const sk = el("g", { transform: "translate(0 12) skewX(-9.9) translate(0 -12)" }, svg);
-      const inner = el("g", { "clip-path": `url(#${id}c)` }, sk);
-      const w = el("rect", { x: "11.25", width: "1.5" }, inner), b = el("rect", { x: "8.75", width: "6.5" }, inner);
-      return t => {
-        const g = seg(t, 0, 0.34, EXPO), gw = seg(t, 0.06, 0.40, EXPO), er = seg(t, 0.66, 0.92, SHARP);
-        const top = lerp(16, 8, g);
-        b.setAttribute("y", top.toFixed(3)); b.setAttribute("height", Math.max(0.001, 16 - top).toFixed(3));
-        const wt = lerp(14, 3.5, gw), wb = lerp(16, 20.5, gw);
-        w.setAttribute("y", wt.toFixed(3)); w.setAttribute("height", Math.max(0.001, wb - wt).toFixed(3));
-        const vis = g > 0 ? "visible" : "hidden"; b.setAttribute("visibility", vis); w.setAttribute("visibility", vis);
-        cr.setAttribute("height", lerp(21, 3, er).toFixed(3));
-      };
-    }
-  };
-
-  // ---------- Shared: the N (exact Figma geometry) ----------
-  const H = 65.33;
-  const N_LEFT = [[6.49, 28.25], [11.44, 28.25], [16.46, 0], [18.52, 0], [13.52, 28.25], [18.62, 28.25], [12.17, 65.33], [0, 65.33]];
-  const N_DIAG = [[18.52, 0], [27.75, 0], [57.24, 60], [56.35, 65.33], [46.71, 65.33], [17.45, 6.05]];
-  const N_RIGHT = [[62.69, 0], [74.86, 0], [68.12, 37.12], [63.13, 37.12], [58.36, 65.33], [56.35, 65.33], [61.06, 37.12], [56, 37.12]];
-  const NVB = "-10.5 -15.3 96 96";
-
-  // ---------- C. Write the N ----------
-  const write = {
-    key: "write", name: "C · Write the N", dur: 1.9, vb: NVB,
-    tags: ["Branded moments", "Full screen, 32px+"],
-    idea: "The N is drawn in one continuous stroke: up the left candle, down the diagonal, up the right candle. It holds, then erases along the same path, so the loop flows like a ribbon. Up, down, up: the letter and a price move at the same time.",
-    brand: "The logo itself, written the way a chart moves. Use it where the brand should be front and centre: app start, full-screen waits.",
-    spec: [["Loop", "1.9s"], ["Draw", "Left 0–0.28s, diagonal 0.22–0.50s, right 0.44–0.72s"], ["Hold", "0.72–1.08s"], ["Erase", "Same order, 1.08–1.74s, then rest"]],
-    make(svg) {
-      const id = "wr" + (++uid);
-      const defs = el("defs", {}, svg);
-      const mk = n => { const cp = el("clipPath", { id: id + n }, defs); return el("rect", { x: "-20", y: "0", width: "130", height: "0" }, cp); };
-      const cL = mk("l"), cD = mk("d"), cR = mk("r");
-      el("polygon", { points: pts(N_LEFT), "clip-path": `url(#${id}l)` }, svg);
-      el("polygon", { points: pts(N_DIAG), "clip-path": `url(#${id}d)` }, svg);
-      el("polygon", { points: pts(N_RIGHT), "clip-path": `url(#${id}r)` }, svg);
-      const PEN = SHARP, m = 1;
-      const set = (r, top, bot) => { r.setAttribute("y", top.toFixed(3)); r.setAttribute("height", Math.max(0, bot - top).toFixed(3)); };
-      return t => {
-        const aL = seg(t, 0, 0.28, PEN), aD = seg(t, 0.22, 0.50, PEN), aR = seg(t, 0.44, 0.72, PEN);
-        const bL = seg(t, 1.08, 1.34, PEN), bD = seg(t, 1.26, 1.54, PEN), bR = seg(t, 1.46, 1.74, PEN);
-        set(cL, lerp(H + m, -m, aL), lerp(H + m, -m, bL));       // up, erased upward
-        set(cD, lerp(-m, H + m, bD), lerp(-m, H + m, aD));       // down, erased downward
-        set(cR, lerp(H + m, -m, aR), lerp(H + m, -m, bR));       // up, erased upward
-      };
-    }
-  };
-
-  // ---------- D. Chart to N ----------
-  const up = arr => arr.map(([x, y]) => slant(x, y, H));
-  const C_LEFT = up([[0, 44], [5, 44], [5, 34], [7.1, 34], [7.1, 44], [12.17, 44], [12.17, 62], [0, 62]]);
-  const C_MID = up([[25.6, 26], [37.8, 26], [37.8, 44.5], [37.8, 46], [25.6, 46], [25.6, 27.5]]);
-  const C_RIGHT = up([[51.2, 8], [63.4, 8], [63.4, 28], [58.3, 28], [58.3, 38], [56.2, 38], [56.2, 28], [51.2, 28]]);
-  const morph = (a, b, k) => a.map((p, i) => [lerp(p[0], b[i][0], k), lerp(p[1], b[i][1], k)]);
-  const chartN = {
-    key: "morph", name: "D · Chart to N", dur: 2.0, vb: NVB,
-    tags: ["Most ownable", "32px+"],
-    idea: "Three rising candles hold for a beat, then snap into the N: the outer candles slide into its stems and the middle candle shears into the diagonal. The N holds, then snaps back into the chart. Each piece starts 40ms after the last, so the snap ripples left to right.",
-    brand: "The whole brand story in one loop: the market becomes Nine. Nobody else can use this loader.",
-    spec: [["Loop", "2.0s"], ["Chart hold", "0–0.30s and 1.76–2.0s"], ["Snap to N", "0.30–0.76s, sharp in-out, 40ms stagger"], ["N hold", "0.76–1.30s, then snap back"]],
-    make(svg) {
-      const pL = el("polygon", {}, svg), pD = el("polygon", {}, svg), pR = el("polygon", {}, svg);
-      const k = (t, o) => seg(t, 0.30 + o, 0.68 + o, SHARP) - seg(t, 1.30 + o, 1.68 + o, SHARP);
-      return t => {
-        pL.setAttribute("points", pts(morph(C_LEFT, N_LEFT, k(t, 0))));
-        pD.setAttribute("points", pts(morph(C_MID, N_DIAG, k(t, 0.04))));
-        pR.setAttribute("points", pts(morph(C_RIGHT, N_RIGHT, k(t, 0.08))));
-      };
-    }
-  };
-
-  // ---------- Round one: ticker row (rejected), the same CSS keyframes rebuilt on this clock ----------
-  const SINE = bez(0.45, 0, 0.55, 1);
-  const ticker = {
-    key: "ticker", name: "v1 · Ticker row", dur: 1.2, vb: "0 0 24 24", dim: true,
-    tags: ["Superseded"],
-    idea: "Three candles squash and stretch in a staggered wave, rising left to right.",
-    brand: "Why it failed: scaling the candles reads as wobble, the endless wave reads as a generic dots spinner, and nothing ever stops, so nothing feels sharp.",
-    spec: [["Loop", "1.2s"], ["Motion", "Scale 0.42 to 1 and bob, staggered by a sixth of the loop"], ["Curve", "Sine in-out, continuous"]],
-    make(svg) {
-      const sk = el("g", { transform: "translate(0 12) skewX(-9.9) translate(0 -12)" }, svg);
-      const C = [[4.3, 8, 13, 2.9, 10.5, 8, 0.5], [11.4, 5, 13.5, 10, 7.5, 8.5, 1 / 3], [18.5, 2.5, 13, 17.1, 4.5, 8.5, 1 / 6]];
-      const parts = C.map(([wx, wy, wh, bx, by, bh, off]) => {
-        const g = el("g", {}, sk);
-        return { w: el("rect", { x: wx, width: 1.2, rx: 0.6, opacity: 0.55 }, g), b: el("rect", { x: bx, width: 4, rx: 0.5 }, g), wy, wh, by, bh, off };
-      });
-      return t => parts.forEach(p => {
-        const ph = (((t / 1.2 + p.off) % 1) + 1) % 1;
-        const k = ph < 0.5 ? SINE(ph / 0.5) : 1 - SINE((ph - 0.5) / 0.5);
-        const s = lerp(0.42, 1, k), ty = lerp(1.6, -1, k), sw = lerp(0.7, 1, k);
-        const bh = p.bh * s, wh = p.wh * sw;
-        p.b.setAttribute("y", (p.by + p.bh / 2 - bh / 2 + ty).toFixed(3)); p.b.setAttribute("height", bh.toFixed(3));
-        p.w.setAttribute("y", (p.wy + p.wh / 2 - wh / 2).toFixed(3)); p.w.setAttribute("height", wh.toFixed(3));
-      });
-    }
-  };
-
-  const concepts = [print, write, chartN, ticker];
-  const card = c => `
-    <section class="concept${c.dim ? " dim" : ""}" id="${c.key}">
-      <div class="stage" data-k="${c.key}" data-big></div>
-      <div>
-        <h2>${esc(c.name)}</h2>
-        <div class="tags">${c.tags.map((t, i) => `<span class="tag${i === 0 && c.pick ? " on" : ""}">${esc(t)}</span>`).join("")}</div>
-        <p>${esc(c.idea)}</p>
-        <p class="mute" style="margin-top:10px">${esc(c.brand)}</p>
-        <ul class="spec">${c.spec.map(([a, b]) => `<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join("")}</ul>
-        <div class="sizes">
-          ${["", "light"].map(th => `<div class="sz ${th}">${[16, 24, 32, 48].map(s => `<figure><span data-k="${c.key}" style="width:${s}px;height:${s}px;display:block"></span><figcaption>${s}</figcaption></figure>`).join("")}</div>`).join("")}
-        </div>
-      </div>
-    </section>`;
-  document.getElementById("concepts").innerHTML = concepts.filter(c => !c.dim).map(card).join("");
-  document.getElementById("round-one").innerHTML = concepts.filter(c => c.dim).map(card).join("");
-
-  // Players. The production loader (tape2) and its Lottie are added by the module script below.
-  const players = [];
-  const attach = c => document.querySelectorAll(`#view-loader [data-k="${c.key}"]`).forEach(host => {
-    const svg = el("svg", { viewBox: c.vb, fill: "currentColor", role: "img", "aria-label": c.name + " loader" }, host);
-    if (!host.hasAttribute("data-big")) { svg.setAttribute("width", "100%"); svg.setAttribute("height", "100%"); }
-    players.push({ c, draw: c.make(svg) });
-  });
-  [tape, ...concepts].forEach(attach);
-  window.nineRegister = c => (c.make ? attach(c) : players.push(c));
-
-  // Clock in seconds. Below zero is the production loader's intro; the page opens with it.
-  const REF = 3.0, INTRO = 0.5, BEAT2 = 0.6, LOOP3 = 4.1;
-  const mod = (a, n) => ((a % n) + n) % n;
-  let speed = 1, lpaused = false, clock = -INTRO, last = performance.now(), loaderOn = true;
-  const scrub = document.getElementById("scrub"), pct = document.getElementById("pct"), lpause = document.getElementById("lpause"), head = document.getElementById("head"), head3 = document.getElementById("head3");
-  const setLPause = on => { lpaused = on; lpause.setAttribute("aria-pressed", String(on)); lpause.textContent = on ? "Play" : "Pause"; };
-  const timeFor = p => lpaused ? (scrub.value / 1000) * p.c.dur : (p.c.intro && clock < 0 ? clock : mod(clock, p.c.dur));
-  const render = () => {
-    players.forEach(p => p.draw(timeFor(p)));
-    const tt = lpaused ? (scrub.value / 1000) * REF : clock;
-    head.style.left = (tt < 0 ? 0 : (mod(tt, BEAT2) / BEAT2) * 100) + "%";
-    const t3 = lpaused ? (scrub.value / 1000) * LOOP3 : clock;
-    head3.style.left = (t3 < 0 ? 0 : (mod(t3, LOOP3) / LOOP3) * 100) + "%";
-  };
-  const frame = now => {
-    const dt = Math.min(0.1, (now - last) / 1000); last = now;
-    if (loaderOn) {
-      if (!lpaused) { clock += dt * speed; const ref = clock < 0 ? 0 : mod(clock, REF) / REF; scrub.value = Math.round(ref * 1000); pct.textContent = Math.round(ref * 100) + "%"; }
-      render();
-    }
-    requestAnimationFrame(frame);
-  };
-  if (reduce) { scrub.value = 700; pct.textContent = "70%"; setLPause(true); }
-  requestAnimationFrame(frame);
-  document.getElementById("intro").addEventListener("click", () => { clock = -INTRO; setLPause(false); });
-
-  document.querySelectorAll("[data-speed]").forEach(b => b.addEventListener("click", () => {
-    speed = +b.dataset.speed;
-    document.querySelectorAll("[data-speed]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
-  }));
-  lpause.addEventListener("click", () => setLPause(!lpaused));
-  scrub.addEventListener("input", () => { pct.textContent = Math.round(scrub.value / 10) + "%"; if (!lpaused) setLPause(true); });
-
-  /* =================== SPLASH: video gallery =================== */
-  const tracks = [
-    { name: "A · Blueprint build", note: "Figma Motion. The icon grid assembles, then the wordmark slides in.", items: [
-      { f: "1-blueprint.mp4", t: "Blueprint", d: "Diagonals burst, circles ripple, grid cells spring in, letters slide and unblur." }
-    ]},
-    { name: "B · Candles become the N", note: "Remotion. A red and a green candlestick form the N, then “ine” follows.", items: [
-      { f: "2-candles-v1.mp4", t: "v1", d: "Upright candles grow, lean into the italic and snap together. Bouncy.", dim: true },
-      { f: "3-candles-v2.mp4", t: "v2", d: "Candles stay italic, smooth easing, blueprint grid draws in behind." },
-      { f: "4-candles-v3.mp4", t: "v3", d: "Candles tick up and down like live prices; the diagonal drops in." }
-    ]},
-    { name: "C · Reference-style ink reveal", note: "Remotion, modelled on the reference video: camera moves and letters that spread like ink.", items: [
-      { f: "5-reveal-v1.mp4", t: "v1", d: "Guides flash, strokes extend and thicken. Did not match the reference.", dim: true },
-      { f: "6-reveal-v2.mp4", t: "v2", d: "Push-in, ink-spread letters, zoom-out onto the blueprint grid." },
-      { f: "7-reveal-v3.mp4", t: "v3", d: "Same as v2, grid removed from the ending." },
-      { f: "8-reveal-v4.mp4", t: "v4", d: "N forms alone in the centre, glides left; “ine” unrolls with a blur." },
-      { f: "9-reveal-v5.mp4", t: "v5", d: "Same as v4, with ink spread on “ine” too.", latest: true }
-    ]}
-  ];
-  document.getElementById("tracks").innerHTML = tracks.map(tr => `
-    <section class="track">
-      <header><h2>${esc(tr.name)}</h2><p class="mute">${esc(tr.note)}</p></header>
-      <div class="grid">
-        ${tr.items.map(it => `
-          <article class="card${it.dim ? " dim" : ""}">
-            <div class="phone"><video src="${esc(it.f)}" poster="${esc(it.f.replace(".mp4", ".jpg"))}" muted loop playsinline preload="metadata"${reduce ? " controls" : ""}></video></div>
-            <h3>${esc(it.t)}${it.latest ? ' <span class="tag on">Latest</span>' : ""}${it.dim ? ' <span class="tag">Superseded</span>' : ""}</h3>
-            <p>${esc(it.d)}</p>
-          </article>`).join("")}
-      </div>
-    </section>`).join("");
-
-  const vids = () => [...document.querySelectorAll("#view-splash video")];
-  if (reduce) document.getElementById("hero").controls = true;
-  const slow = document.getElementById("slow"), spause = document.getElementById("spause");
-  let spaused = reduce;
-  const play = v => { const p = v.play(); if (p) p.catch(() => { v.controls = true; }); };
-  const setSPause = on => { spaused = on; spause.setAttribute("aria-pressed", String(on)); spause.textContent = on ? "Play" : "Pause"; vids().forEach(v => on ? v.pause() : play(v)); };
-  if (reduce) { spause.setAttribute("aria-pressed", "true"); spause.textContent = "Play"; }
-  document.getElementById("replay").addEventListener("click", () => { vids().forEach(v => { v.currentTime = 0; }); setSPause(false); });
-  slow.addEventListener("click", () => {
-    const on = slow.getAttribute("aria-pressed") !== "true";
-    slow.setAttribute("aria-pressed", String(on));
-    vids().forEach(v => { v.playbackRate = on ? 0.25 : 1; });
-  });
-  spause.addEventListener("click", () => setSPause(!spaused));
-
-  /* =================== Views: #loader (default) and #splash =================== */
-  const panels = [...document.querySelectorAll("[data-view-panel]")];
-  const tabs = [...document.querySelectorAll(".tabs a")];
-  let current = null;
-  const route = () => {
-    const name = location.hash.slice(1) === "splash" ? "splash" : "loader";
-    if (name === current) return;
-    const first = current === null;
-    current = name;
-    panels.forEach(p => { p.hidden = p.dataset.viewPanel !== name; });
-    tabs.forEach(a => a.dataset.view === name ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
-    loaderOn = name === "loader";
-    window.nineSplashOn = name === "splash"; dispatchEvent(new Event("nine:view"));
-    if (name === "splash") { vids().forEach(v => { v.preload = "auto"; if (!spaused) play(v); }); }
-    else vids().forEach(v => v.pause());
-    if (!first) window.scrollTo(0, 0);
-  };
-  addEventListener("hashchange", route);
-  route();
-}
-</script>
-<script src="https://cdn.jsdelivr.net/npm/lottie-web@5.12.2/build/player/lottie_light.min.js" defer></script>
 <script type="module">
-  // The production loader, loaded from the same file that ships.
-  import { mount, SPEC, FPS, loopFrames } from "./live-tape/nine-loader.js";
-  const toFrame = t => (t < 0 ? (t + SPEC.intro / FPS) * FPS : SPEC.intro + t * FPS);
-  const intro = SPEC.intro / FPS;
-  for (const [key, camera] of [["tape2", false], ["tape3", true]]) {
-    window.nineRegister({ key, name: camera ? "A · Live tape, zoom out" : "A · Live tape v2", vb: "0 0 48 48", dur: loopFrames(camera) / FPS, intro,
-      make: svg => { const draw = mount(svg, { camera }); return t => draw(toFrame(t)); } });
+import { mount as mountRun, LIGHT } from "./chart-run.js";
+import { mount as mountMark } from "./mark-splash.js";
+import { mount as mountLoader, SPEC, FPS, loopFrames } from "./live-tape/nine-loader.js";
+
+const $ = id => document.getElementById(id), root = document.documentElement, phone = $("phone");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const svgIn = (box, cls) => { const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"); s.setAttribute("viewBox", box); s.setAttribute("aria-hidden", "true"); if (cls) s.setAttribute("class", cls); phone.append(s); return s; };
+
+/* Every animation becomes { dur, draw(t) } in seconds. wait: hold on the first frame. hold: rest on the last one. from: where a loop restarts. */
+const run = () => { const s = mountRun(phone, { login: false, colors: mode === "light" ? LIGHT : undefined }); return { dur: s.landed, hold: 1.2, draw: s.draw, recolour: () => s.setColors(mode === "light" ? LIGHT : null) }; };
+const mark = key => () => { const s = mountMark(svgIn("0 0 360 800"), key); return { dur: s.ready, wait: 0.4, hold: 1.2, draw: s.draw }; };
+const loader = camera => () => { const svg = svgIn("0 0 48 48", "loader"); svg.setAttribute("fill", "currentColor"); const draw = mountLoader(svg, { camera }), from = SPEC.intro / FPS; return { dur: from + loopFrames(camera) / FPS, from, draw: t => draw(t * FPS) }; };
+const video = file => () => {
+  const v = document.createElement("video"); Object.assign(v, { src: file + ".mp4", poster: file + ".jpg", muted: true, playsInline: true, preload: "auto" }); phone.append(v);
+  const it = { dur: 2, hold: 1.2, video: v, draw: t => { v.currentTime = Math.min(t, it.dur - 0.02); } };
+  v.addEventListener("loadedmetadata", () => { it.dur = v.duration; if (now === it) { if (paused) it.draw(t); else sync(); } }); return it;
+};
+const LIST = [
+  ["Splash", [["chart-run", "Chart run", run, true], ["market-open", "Market open", mark("open")], ["breakout", "Breakout", mark("break")], ["window", "Window", mark("window")], ["alignment", "Alignment", mark("align")], ["after-eight", "After eight", mark("count")], ["deal", "Deal", mark("deal")]]],
+  ["Loading", [["live-tape", "Live tape", loader(false), true], ["live-tape-zoom", "Live tape, zoom out", loader(true), true]]],
+  ["Earlier splash versions", [["blueprint", "Blueprint", video("1-blueprint")], ["candles-1", "Candles 1", video("2-candles-v1")], ["candles-2", "Candles 2", video("3-candles-v2")], ["candles-3", "Candles 3", video("4-candles-v3")], ["ink-1", "Ink reveal 1", video("5-reveal-v1")], ["ink-2", "Ink reveal 2", video("6-reveal-v2")], ["ink-3", "Ink reveal 3", video("7-reveal-v3")], ["ink-4", "Ink reveal 4", video("8-reveal-v4")], ["ink-5", "Ink reveal 5", video("9-reveal-v5")]]]
+];
+const ALL = LIST.flatMap(g => g[1]), OLD = { loader: "live-tape", tape: "live-tape", zoom: "live-tape-zoom" }; // links saved from the previous page still work
+$("pick").innerHTML = LIST.map(([g, items]) => `<optgroup label="${g}">${items.map(([k, n]) => `<option value="${k}">${n}</option>`).join("")}</optgroup>`).join("");
+
+const lightPref = matchMedia("(prefers-color-scheme: light)"), viewer = () => root.dataset.theme || (lightPref.matches ? "light" : "dark");
+let picked = false, chosen = viewer(), mode = chosen, now = null, name = "", both = false, t = 0, speed = 1, paused = reduce, last = 0;
+
+const ICON = { play: "M4 2l10 6-10 6z", pause: "M3 2h3.5v12H3zM9.5 2H13v12H9.5z" };
+const label = () => { const at = Math.max(0, Math.min(now.dur, t)); $("scrub").value = (at / now.dur) * 1000; $("scrub").setAttribute("aria-valuetext", at.toFixed(2) + " seconds"); $("time").textContent = at.toFixed(2) + "s"; };
+const paint = () => { if (!now.video || paused) now.draw(Math.max(0, Math.min(now.dur, t))); label(); };
+const sync = () => { const v = now.video; if (!v) return; v.playbackRate = speed; if (paused || t >= now.dur) v.pause(); else { if (Math.abs(v.currentTime - t) > 0.1) v.currentTime = Math.max(0, t); v.play()?.catch(() => {}); } };
+const start = () => -(now.wait || 0);
+const setPaused = on => { if (!on && t >= now.dur && !now.from) t = start(); paused = on; $("play").setAttribute("aria-label", on ? "Play" : "Pause"); $("play").querySelector("path").setAttribute("d", on ? ICON.play : ICON.pause); sync(); };
+const setMode = () => { mode = both ? chosen : "dark"; root.dataset.mode = mode; $("mode").hidden = !both; $("mode").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.set === mode))); };
+
+const show = key => {
+  const item = ALL.find(a => a[0] === (OLD[key] || key)) || ALL[0]; if (item[0] === name) return;
+  now?.video?.pause(); name = item[0]; both = !!item[3]; $("pick").value = name; setMode(); phone.replaceChildren(); phone.setAttribute("aria-label", item[1]);
+  now = item[2](); t = paused ? now.from || now.dur : start(); setPaused(paused); paint();
+};
+const tick = ms => {
+  const dt = Math.min(0.1, (ms - last) / 1000) * speed; last = ms;
+  if (!paused) {
+    const v = now.video;
+    if (v && t < now.dur) { t = v.ended ? now.dur : v.currentTime; } else t += dt;
+    if (now.from ? t >= now.dur : t >= now.dur + now.hold) { t = now.from ? now.from + (t - now.dur) : start(); if (v) { v.currentTime = 0; sync(); } }
+    paint();
   }
+  requestAnimationFrame(tick);
+};
 
-  // The shipped Lottie files, played by lottie-web on the page clock.
-  for (const [suffix, file, camera] of [["", "nine-loader.on-dark.json", false], ["3", "nine-loader-camera.on-dark.json", true]]) {
-    const cap = document.getElementById("lottie-cap" + suffix);
-    if (!window.lottie) { cap.textContent = "Lottie player could not load"; continue; }
-    const anim = lottie.loadAnimation({ container: document.getElementById("lottie-host" + suffix), renderer: "svg", loop: false, autoplay: false, path: "live-tape/" + file });
-    anim.addEventListener("DOMLoaded", () => window.nineRegister({ c: { dur: loopFrames(camera) / FPS, intro }, draw: t => anim.goToAndStop(toFrame(t), true) }));
-    anim.addEventListener("data_failed", () => { cap.textContent = "Lottie file could not load"; });
-  }
+$("pick").addEventListener("change", e => { show(e.target.value); try { location.replace("#" + name); } catch {} });
+$("mode").addEventListener("click", e => { const m = e.target.dataset.set; if (!m || m === mode) return; picked = true; chosen = m; setMode(); now.recolour?.(); });
+const follow = () => { if (!picked && now) { chosen = viewer(); setMode(); now.recolour?.(); } }; // until someone picks a mode, match the viewer
+const themed = new MutationObserver(follow); themed.observe(root, { attributes: true, attributeFilter: ["data-theme"] }); lightPref.addEventListener("change", follow);
+$("play").addEventListener("click", () => setPaused(!paused));
+phone.addEventListener("click", () => setPaused(!paused));
+$("scrub").addEventListener("input", e => { setPaused(true); t = (e.target.value / 1000) * now.dur; paint(); });
+$("speed").addEventListener("click", e => { speed = speed === 1 ? 0.5 : speed === 0.5 ? 0.25 : 1; e.currentTarget.textContent = speed + "×"; e.currentTarget.setAttribute("aria-label", `Speed, ${speed}×`); sync(); });
+addEventListener("keydown", e => { if (e.code === "Space" && !e.target.closest("button,select,input")) { e.preventDefault(); setPaused(!paused); } });
+addEventListener("hashchange", () => show(location.hash.slice(1)));
+const resized = new ResizeObserver(() => now && paused && paint()); resized.observe(phone);
 
-  // Copy buttons: fetch the shipped files up front, copy on click.
-  const files = { dark: "live-tape/nine-loader.on-dark.json", light: "live-tape/nine-loader.on-light.json",
-    dark3: "live-tape/nine-loader-camera.on-dark.json", light3: "live-tape/nine-loader-camera.on-light.json", js: "live-tape/nine-loader.js" };
-  const texts = {};
-  for (const [k, u] of Object.entries(files)) fetch(u).then(r => (r.ok ? r.text() : Promise.reject())).then(t => { texts[k] = t; }).catch(() => {});
-  document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", () => {
-    const label = (b.dataset.label ||= b.textContent);
-    const say = m => { b.textContent = m; setTimeout(() => { b.textContent = label; }, 1600); };
-    const t = texts[b.dataset.copy];
-    if (!t) return say("Not loaded yet");
-    navigator.clipboard.writeText(t).then(() => say("Copied"), () => say("Copy blocked"));
-  }));
-</script>
-<script type="module">
-  // Chart run and the six mark-only splashes, drawn live. One clock runs them all in sync.
-  import { mount } from "./mark-splash.js";
-  import { mount as mountRun, MONO } from "./chart-run.js";
-  const LIST = [
-    ["window", "Window", "The N is a hole in the sheet. The camera drops through its diagonal and lands on the next N, already on Login.", "The N, still", "Zooming through a logo is a known Twitter move. The least ownable of the six."],
-    ["open", "Market open", "The diagonal shoots corner to corner and the screen parts along it. Left candle goes down, right candle goes up.", "The N, still", "Needs contrast between the sheet and the app behind it."],
-    ["align", "Alignment", "Loose candles drift by like a rising chart. The camera shifts, they line up, and they were an N all along.", "Loose candles", "Doesn’t start on the N, so there is a visible cut from the phone’s own launch screen."],
-    ["break", "Breakout", "The app rises like a price. It is rejected at the N, pulls back, then breaks through.", "The N, still", "Traders get the story. Everyone else sees a clean wipe."],
-    ["count", "After eight", "1 to 8 tick past. The ninth tick is the N.", "The number 1", "A good joke twice, a slow one by the tenth open. Better for a campaign or a 9am moment."],
-    ["deal", "Deal", "The N drops its two candles. They land and open out into your sign-in buttons.", "The N, still", "Built for Login. Home would need its own version."]
-  ];
-  const $ = id => document.getElementById(id), NS = "http://www.w3.org/2000/svg";
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const END = 2.6, CYCLE = 4.3, HOLD = 0.4, players = []; // HOLD: the first frame waits, like the phone's launch screen
-  let t = reduce ? 0.62 : -HOLD, speed = 1, paused = reduce, last = 0;
-  const fade = () => (t > CYCLE - 0.25 ? Math.max(0, (CYCLE - t) / 0.25) : 1);
-  const paint = p => { p.draw(Math.max(0, t)); p.svg.style.opacity = fade(); };
-  let white = false, big = null;
-  const add = (host, key) => {
-    if (key === "run") { const r = mountRun(host, white ? { colors: MONO } : {}), p = { ...r, svg: r.el, visible: true }; players.push(p); return p; }
-    const svg = document.createElementNS(NS, "svg"); svg.setAttribute("aria-hidden", "true"); host.prepend(svg);
-    const p = { svg, visible: true, ...mount(svg, key) }; players.push(p); return p;
-  };
-  const place = (host, key, name) => {
-    const p = add(host, key);
-    new IntersectionObserver(e => { p.visible = e[e.length - 1].isIntersecting; if (p.visible) paint(p); }).observe(host);
-    host.addEventListener("click", () => open(key, name));
-    return p;
-  };
-  LIST.forEach(([key, name, idea, first, risk], i) => {
-    const a = document.createElement("article"); a.id = "splash-" + key;
-    a.innerHTML = `<button type="button" class="phone" aria-label="See ${name} large"></button><h3>${i + 1} · ${name}${key === "open" ? ' <span class="tag on">Recommended</span>' : ""}</h3><p>${idea}</p><dl><div><dt>Ready in</dt><dd></dd></div><div><dt>First frame</dt><dd>${first}</dd></div><div><dt>Watch out</dt><dd>${risk}</dd></div></dl>`;
-    $("six").append(a);
-    a.querySelector("dd").textContent = place(a.querySelector(".phone"), key, name).ready.toFixed(2) + "s";
-  });
-  const runPlayer = place($("run-phone"), "run", "Chart run");
-  $("white").addEventListener("click", e => { white = !white; e.currentTarget.setAttribute("aria-pressed", String(white)); runPlayer.setColors(white ? MONO : null); });
-
-  const show = () => { players.forEach(p => (big ? p === big : p.visible) && paint(p)); const at = Math.max(0, Math.min(END, t)); $("mscrub").value = at * 1000; $("msec").textContent = at.toFixed(2) + "s"; };
-  const setPaused = on => { paused = on; $("mpause").setAttribute("aria-pressed", String(on)); $("mpause").textContent = on ? "Play" : "Pause"; };
-  const restart = () => { t = -HOLD; setPaused(false); show(); };
-  const tick = now => {
-    const dt = Math.min(0.1, (now - last) / 1000); last = now;
-    if (window.nineSplashOn && !paused) { t += dt * speed; if (t >= CYCLE) t = -HOLD; show(); }
-    requestAnimationFrame(tick);
-  };
-  setPaused(paused); show(); requestAnimationFrame(tick);
-
-  $("mreplay").addEventListener("click", restart);
-  $("mpause").addEventListener("click", () => setPaused(!paused));
-  $("mscrub").addEventListener("input", e => { setPaused(true); t = e.target.value / 1000; players.forEach(p => p.visible && paint(p)); $("msec").textContent = t.toFixed(2) + "s"; });
-  document.querySelectorAll("[data-mspeed]").forEach(b => b.addEventListener("click", () => { speed = +b.dataset.mspeed; document.querySelectorAll("[data-mspeed]").forEach(x => x.setAttribute("aria-pressed", String(x === b))); }));
-  $("msheet").addEventListener("click", e => { const on = e.currentTarget.getAttribute("aria-pressed") !== "true"; e.currentTarget.setAttribute("aria-pressed", String(on)); $("round-mark").style.setProperty("--sheet", on ? "#23292F" : "#FFFFFF"); });
-
-  // large preview
-  const full = $("full");
-  const open = (key, name) => {
-    full.replaceChildren(); full.setAttribute("aria-label", name + ", large preview");
-    const again = document.createElement("button"); again.type = "button"; again.textContent = "Replay"; again.addEventListener("click", e => { e.stopPropagation(); restart(); });
-    full.append(again); big = add(full, key); full.showModal(); if (reduce) show(); else restart();
-  };
-  full.addEventListener("click", () => full.close());
-  full.addEventListener("close", () => { players.splice(players.indexOf(big), 1); big = null; full.replaceChildren(); });
+// the background prices are drawn once and reused, so give their typeface a moment to arrive
+await Promise.race([document.fonts.load("500 20px Geist"), new Promise(r => setTimeout(r, 900))]).catch(() => {});
+show(location.hash.slice(1)); requestAnimationFrame(ms => { last = ms; tick(ms); });
 </script>
 </body>
 </html>
