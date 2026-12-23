@@ -123,7 +123,7 @@ const scene = (g, t, colors, now = t) => { // now: the frame time, for edges tha
   });
 
   // live price line at the newest close
-  if (t < 1.2) { const y = priceAt(n), a = P(cam.x - 500, y, 0), b = P(cam.x + 420, y, 0), k = 1 - seg(t, 0.98, 1.16, SOFT); if (a && b) { g.strokeStyle = `rgba(255,255,255,${0.34 * k})`; g.lineWidth = 1; g.setLineDash([4, 5]); g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); g.setLineDash([]); } }
+  if (t < 1.2) { const y = priceAt(n), a = P(cam.x - 500, y, 0), b = P(cam.x + 420, y, 0), k = 1 - seg(t, 0.98, 1.16, SOFT); if (a && b) { g.strokeStyle = `rgba(255,255,255,${0.2 * k})`; g.lineWidth = 1; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); } }
 
   // the last three candles are the N: up, down, up
   mark(g, P, t, cam.depth, colors.up, colors.down);
@@ -187,9 +187,6 @@ export function mount(host, opts = {}) {
     const haze = 1 - seg(t, 1.02, 1.4, SOFT);
     if (haze > 0.01) { ctx.globalAlpha = 0.032 * haze; ctx.fillStyle = grain(ctx); ctx.fillRect(0, 0, px, ph); ctx.globalAlpha = 1; } // hides banding in the dark gradient
     ctx.setTransform(s, 0, 0, s, 0, 0);
-    // the live price, kept sharp on top of the blur
-    const tag = 1 - seg(t, 0.94, 1.04, SOFT);
-    if (tag > 0) { const n = lead(t + shutter / 2), v = priceAt(n), c = CANDLES[Math.min(CANDLES.length - 1, Math.floor(n))], q = projector(a)(c.x + (v - (c.o + c.c) / 2) * TAN + BODY * 0.5 + 9, v, 0); if (q) { ctx.font = "500 13px Geist, system-ui, sans-serif"; ctx.textBaseline = "middle"; ctx.fillStyle = `rgba(255,255,255,${0.92 * tag})`; ctx.fillText((948 + v * 0.12).toFixed(2), Math.min(q[0], W - 54), q[1]); } }
     if (actions.complete && actions.naturalWidth) ROWS.forEach(([y0, y1], i) => {
       const k = seg(t, 1.5 + i * 0.05, 1.92 + i * 0.05, EXPO), h = y1 - y0; if (k <= 0) return;
       const vis = h * k; ctx.drawImage(actions, 0, (y0 - 570) * 3, 1080, vis * 3, 0, y1 - vis, W, vis);
