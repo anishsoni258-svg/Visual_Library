@@ -1,5 +1,5 @@
 // Nine: loading animation ideas, first sketches. Each is a pure function of time in seconds and loops without a seam.
-// Colours come from CSS: currentColor for ink, --up and --down for the market colours, --up2 and --down2 for the shaded sides.
+// Colours come from CSS: currentColor for ink, --up and --down for the market colours.
 
 const NS = "http://www.w3.org/2000/svg", H = 65.33, C = [37.43, 32.665], TAN = Math.tan((9.9 * Math.PI) / 180);
 const BOX = "-10.5 -15.3 96 96"; // the logo, centred, with room around it
@@ -82,36 +82,9 @@ const fill = svg => {
   });
 };
 
-/* Endless run: the splash camera, still riding. One candle every 0.6s, forever. */
-const run = svg => {
-  const STEP = 52, W = 30, WK = 4.5, D = 460, MOVES = [96, 132, -44, 116], WICKS = [[12, 10], [14, 12], [14, 16], [12, 10]], n4 = MOVES.length, BEAT = 0.6;
-  const base = []; { let p = 0, x = 0; MOVES.forEach((m, i) => { if (i) x += STEP + ((m + MOVES[i - 1]) / 2) * TAN; base.push({ x, o: p, c: p + m }); p += m; }); }
-  const DX = base[3].x + STEP + ((MOVES[3] + MOVES[0]) / 2) * TAN, DY = MOVES.reduce((a, b) => a + b, 0);
-  const at = j => { const i = ((j % n4) + n4) % n4, q = Math.floor(j / n4), b = base[i]; return { x: b.x + q * DX, o: b.o + q * DY, c: b.c + q * DY, up: MOVES[i] > 0, w: WICKS[i] }; };
-  const grid = el("g", { stroke: INK, "stroke-opacity": 0.09 }, svg), lines = Array.from({ length: 15 }, () => el("line", {}, grid));
-  const cells = Array.from({ length: 10 }, () => ({ w: poly(svg, UP), s: el("path", {}, svg), f: poly(svg, UP) }));
-  const yaw = 0.62, pitch = 0.36, roll = -0.07, Z = 1.32, cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch), cr = Math.cos(roll), sr = Math.sin(roll);
-  return t => {
-    const n = t / BEAT + 0.35, cam = { x: ((n - 1.7) / n4) * DX, y: ((n - 0.9) / n4) * DY };
-    const P = (x, y, z = 0) => { const X = x - cam.x, Y = y - cam.y, X1 = X * cy + z * sy, Z1 = z * cy - X * sy, Y2 = Y * cp - Z1 * sp, d = Math.max(60, D + Y * sp + Z1 * cp), k = (D / d) * Z, a = X1 * k, b = -Y2 * k; return [180 + a * cr - b * sr, 400 + a * sr + b * cr]; };
-    const gap = DY / 3, g0 = Math.floor(cam.y / gap) - 7;
-    lines.forEach((l, i) => { const y = (g0 + i) * gap, a = P(cam.x - 420, y, 60), b = P(cam.x + 520, y, 60); l.setAttribute("x1", a[0].toFixed(2)); l.setAttribute("y1", a[1].toFixed(2)); l.setAttribute("x2", b[0].toFixed(2)); l.setAttribute("y2", b[1].toFixed(2)); });
-    const head = Math.floor(n);
-    cells.forEach((cell, i) => {
-      const j = head - cells.length + 1 + i, c = at(j), g = EXPO(c01((n - j) * 1.05)), close = lerp(c.o, c.c, g), lo = Math.min(c.o, close), hi = Math.max(c.o, close), mid = (c.o + c.c) / 2, hue = c.up ? "up" : "down";
-      const box = (y0, y1, w) => [[c.x + (y1 - mid) * TAN - w / 2, y1], [c.x + (y1 - mid) * TAN + w / 2, y1], [c.x + (y0 - mid) * TAN + w / 2, y0], [c.x + (y0 - mid) * TAN - w / 2, y0]];
-      const face = box(lo, hi, W * Math.min(1, g * 3)), F = face.map(p => P(p[0], p[1])), B = face.map(p => P(p[0], p[1], 13));
-      put(cell.w, box(lo - c.w[1] * g, hi + c.w[0] * g, WK * g).map(p => P(p[0], p[1]))); cell.w.setAttribute("fill", `var(--${hue}2)`);
-      put(cell.f, F); cell.f.setAttribute("fill", `var(--${hue})`); cell.s.setAttribute("fill", `var(--${hue}2)`);
-      cell.s.setAttribute("d", F.map((p, m) => { const q = (m + 1) % 4; return "M" + [p, F[q], B[q], B[m]].map(v => v[0].toFixed(2) + " " + v[1].toFixed(2)).join("L") + "Z"; }).join(""));
-    });
-  };
-};
-
 export const IDEAS = {
   nine: { make: nine, dur: NINE, still: 1.4, box: BOX },
   zoom: { make: zoom, dur: 1.95, still: 0, box: BOX },
   turn: { make: turn, dur: 2.6, still: 0, box: BOX },
-  fill: { make: fill, dur: 2.2, still: 1.4, box: BOX },
-  run: { make: run, dur: 2.4, still: 1.2, box: "0 0 360 800", full: true }
+  fill: { make: fill, dur: 2.2, still: 1.4, box: BOX }
 };

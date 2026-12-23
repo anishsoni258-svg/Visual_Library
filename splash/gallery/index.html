@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#131415;--panel:#1D1F21;--line:#2C2F32;--ink:#F4F5F5;--mute:#A0A5A8;--screen:#060809;--mark:#F2F5F7;--up:#12D66B;--up2:#0B5F32;--down:#FF3B30;--down2:#6F1D19}
-:root[data-mode=light]{color-scheme:light;--bg:#ECECEC;--panel:#FFFFFF;--line:#D3D3D3;--ink:#121212;--mute:#5C6164;--screen:#FFFFFF;--mark:#0B0E11;--up:#6BC742;--up2:#3E9F24;--down:#FF3E3E;--down2:#BF2424}
+:root{color-scheme:dark;--bg:#131415;--panel:#1D1F21;--line:#2C2F32;--ink:#F4F5F5;--mute:#A0A5A8;--screen:#060809;--mark:#F2F5F7;--up:#12D66B;--down:#FF3B30}
+:root[data-mode=light]{color-scheme:light;--bg:#ECECEC;--panel:#FFFFFF;--line:#D3D3D3;--ink:#121212;--mute:#5C6164;--screen:#FFFFFF;--mark:#0B0E11;--up:#6BC742;--down:#FF3E3E}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%;margin:0}
@@ -88,7 +88,7 @@ const svgIn = (box, cls) => { const s = document.createElementNS("http://www.w3.
 const run = () => { const s = mountRun(phone, { login: false, colors: mode === "light" ? LIGHT : undefined }); return { dur: s.landed, hold: 1.2, draw: s.draw, recolour: () => s.setColors(mode === "light" ? LIGHT : null) }; };
 const mark = key => () => { const s = mountMark(svgIn("0 0 360 800"), key); return { dur: s.ready, wait: 0.4, hold: 1.2, draw: s.draw }; };
 const loader = camera => () => { const svg = svgIn("0 0 48 48", "loader"); svg.setAttribute("fill", "currentColor"); const draw = mountLoader(svg, { camera }), from = SPEC.intro / FPS; return { dur: from + loopFrames(camera) / FPS, loop: true, from, still: from, draw: t => draw(t * FPS) }; };
-const idea = key => () => { const c = IDEAS[key]; return { dur: c.dur, loop: true, from: 0, still: c.still, draw: c.make(svgIn(c.box, c.full ? "" : "loader")) }; };
+const idea = key => () => { const c = IDEAS[key]; return { dur: c.dur, loop: true, from: 0, still: c.still, draw: c.make(svgIn(c.box, "loader")) }; };
 const video = file => () => {
   const v = document.createElement("video"); Object.assign(v, { src: file + ".mp4", poster: file + ".jpg", muted: true, playsInline: true, preload: "auto" }); phone.append(v);
   const it = { dur: 2, hold: 1.2, video: v, draw: t => { v.currentTime = Math.min(t, it.dur - 0.02); } };
@@ -97,7 +97,7 @@ const video = file => () => {
 const LIST = [
   ["Splash", [["chart-run", "Chart run", run, true], ["market-open", "Market open", mark("open")], ["breakout", "Breakout", mark("break")], ["window", "Window", mark("window")], ["alignment", "Alignment", mark("align")], ["after-eight", "After eight", mark("count")], ["deal", "Deal", mark("deal")]]],
   ["Earlier splash versions", [["blueprint", "Blueprint", video("1-blueprint")], ["candles-1", "Candles 1", video("2-candles-v1")], ["candles-2", "Candles 2", video("3-candles-v2")], ["candles-3", "Candles 3", video("4-candles-v3")], ["ink-1", "Ink reveal 1", video("5-reveal-v1")], ["ink-2", "Ink reveal 2", video("6-reveal-v2")], ["ink-3", "Ink reveal 3", video("7-reveal-v3")], ["ink-4", "Ink reveal 4", video("8-reveal-v4")], ["ink-5", "Ink reveal 5", video("9-reveal-v5")]]],
-  ["New loading ideas", [["zoom-in", "Zoom in", idea("zoom"), true], ["half-turn", "Half turn", idea("turn"), true], ["count-to-nine", "Count to nine", idea("nine"), true], ["endless-run", "Endless run", idea("run"), true], ["order-fill", "Order fill", idea("fill"), true]]],
+  ["New loading ideas", [["zoom-in", "Zoom in", idea("zoom"), true], ["half-turn", "Half turn", idea("turn"), true], ["count-to-nine", "Count to nine", idea("nine"), true], ["order-fill", "Order fill", idea("fill"), true]]],
   ["Loading", [["live-tape", "Live tape", loader(false), true], ["live-tape-zoom", "Live tape, zoom out", loader(true), true]]]
 ];
 const ALL = LIST.flatMap(g => g[1]), OLD = { loader: "live-tape", tape: "live-tape", zoom: "live-tape-zoom" }; // links saved from the previous page still work
