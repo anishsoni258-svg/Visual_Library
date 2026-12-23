@@ -3,8 +3,8 @@
 // Usage: const s = mount(hostElement); s.draw(0.8);
 
 const W = 360, H = 800, BG = [6, 8, 9], WHITE = [255, 255, 255];
-export const MONO = { up: [255, 255, 255], down: [104, 112, 120] };
-export const COLORS = { up: [18, 214, 107], down: [255, 59, 48] };
+export const MONO = { up: [255, 255, 255], down: [134, 137, 141], haze: 0.075 };      // default: rising white, falling grey
+export const MARKET = { up: [18, 214, 107], down: [255, 59, 48], haze: 0.17 };        // alternative: green and red
 const TAN = Math.tan((9.9 * Math.PI) / 180);          // the logo's italic angle; every candle keeps it
 
 /* ---------- easing ---------- */
@@ -99,13 +99,13 @@ const slab = (g, P, shape, color, depth) => { // a flat face with a darker side,
 };
 const bodyAt = (x, y0, y1, w, mid) => [[x + (y1 - mid) * TAN - w / 2, y1], [x + (y1 - mid) * TAN + w / 2, y1], [x + (y0 - mid) * TAN + w / 2, y0], [x + (y0 - mid) * TAN - w / 2, y0]];
 
-const scene = (g, t, colors) => {
+const scene = (g, t, colors, now = t) => { // now: the frame time, for edges that must stay sharp
   const cam = camera(t), P = projector(cam), n = lead(t), calm = 1 - seg(t, 1.02, 1.4, SOFT);
   g.fillStyle = rgb(BG); g.fillRect(-4, -4, W + 8, H + 8);
   // haze follows the mood: red on the way down, green on the way up, gone when the N lands
   if (calm > 0.01) {
     const mood = seg(t, 0.34, 0.74, SOFT), c = mix(colors.down, colors.up, mood), hx = lerp(330, 300, mood), hy = lerp(180, 620, mood);
-    const r = g.createRadialGradient(hx, hy, 0, hx, hy, 520); r.addColorStop(0, rgb(c, 0.17 * calm)); r.addColorStop(1, rgb(c, 0)); g.fillStyle = r; g.fillRect(0, 0, W, H);
+    const r = g.createRadialGradient(hx, hy, 0, hx, hy, 520); r.addColorStop(0, rgb(c, colors.haze * calm)); r.addColorStop(1, rgb(c, 0)); g.fillStyle = r; g.fillRect(0, 0, W, H);
     // price lines behind the chart give the camera something to move against
     g.lineWidth = 1; const y0 = Math.floor((cam.y - 700) / 90) * 90;
     for (let i = 0; i < 17; i++) { const y = y0 + i * 90, a = P(cam.x - 620, y, 60), b = P(cam.x + 420, y, 60); if (a && b) { g.strokeStyle = `rgba(255,255,255,${0.075 * calm})`; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); } }
@@ -128,7 +128,7 @@ const scene = (g, t, colors) => {
   // the last three candles are the N: up, down, up
   mark(g, P, t, cam.depth, colors.up, colors.down);
   // locked: a white line wipes up through it and the colour is gone
-  const wipe = seg(t, 1.46, 1.64, SHARP);
+  const wipe = seg(now, 1.46, 1.64, SHARP);
   if (wipe > 0) { const y = lerp(306 + 52, 306 - 52, wipe); g.save(); g.beginPath(); g.rect(0, y, W, H); g.clip(); mark(g, P, t, 0, WHITE, WHITE); g.restore(); }
   notes(true);
 };
@@ -162,7 +162,7 @@ export function mount(host, opts = {}) {
   const canvas = document.createElement("canvas"); canvas.setAttribute("aria-hidden", "true"); Object.assign(canvas.style, { display: "block", width: "100%", height: "100%" }); host.prepend(canvas);
   const ctx = canvas.getContext("2d", { alpha: false });
   const pool = [], sheet = () => { const c = pool.pop() || document.createElement("canvas"); if (c.width !== canvas.width) { c.width = canvas.width; c.height = canvas.height; } return c; };
-  let lastT = 0, colors = opts.colors || COLORS, limit = 16, prev = 0, slow = 0;
+  let lastT = 0, colors = opts.colors || MONO, limit = 16, prev = 0, slow = 0;
   const again = () => draw(lastT), actions = load("login-actions.webp", again), status = load("login-status.webp", again);
   const draw = t => {
     lastT = t;
@@ -179,13 +179,13 @@ export function mount(host, opts = {}) {
     else { // average in pairs, then pairs of pairs: stacking many faint layers would lose the dark tones
       const levels = [];
       for (let i = 0; i < count; i++) {
-        const c = sheet(), g = c.getContext("2d", { alpha: false }); g.setTransform(s, 0, 0, s, 0, 0); scene(g, t + (shutter * i) / count, colors); g.setTransform(1, 0, 0, 1, 0, 0);
+        const c = sheet(), g = c.getContext("2d", { alpha: false }); g.setTransform(s, 0, 0, s, 0, 0); scene(g, t + (shutter * i) / count, colors, t); g.setTransform(1, 0, 0, 1, 0, 0);
         let l = 0; while ((i >> l) & 1) { g.globalAlpha = 0.5; g.drawImage(levels[l], 0, 0); g.globalAlpha = 1; pool.push(levels[l]); l++; }
         levels[l] = c; if (i === count - 1) { ctx.drawImage(c, 0, 0); pool.push(c); }
       }
     }
     const haze = 1 - seg(t, 1.02, 1.4, SOFT);
-    if (haze > 0.01) { ctx.globalAlpha = 0.045 * haze; ctx.fillStyle = grain(ctx); ctx.fillRect(0, 0, px, ph); ctx.globalAlpha = 1; } // hides banding in the dark gradient
+    if (haze > 0.01) { ctx.globalAlpha = 0.032 * haze; ctx.fillStyle = grain(ctx); ctx.fillRect(0, 0, px, ph); ctx.globalAlpha = 1; } // hides banding in the dark gradient
     ctx.setTransform(s, 0, 0, s, 0, 0);
     // the live price, kept sharp on top of the blur
     const tag = 1 - seg(t, 0.94, 1.04, SOFT);
@@ -196,5 +196,5 @@ export function mount(host, opts = {}) {
     });
     if (status.complete && status.naturalWidth) ctx.drawImage(status, 0, 0, W, 40);
   };
-  return { el: canvas, draw, ready: RUN.ready, setColors(c) { colors = c || COLORS; draw(lastT); } };
+  return { el: canvas, draw, ready: RUN.ready, setColors(c) { colors = c || MONO; draw(lastT); } };
 }

@@ -310,16 +310,16 @@ dialog.full button{position:absolute;right:12px;bottom:12px;background:rgba(14,1
       <div>
         <h1>Chart run</h1>
         <p class="mute" style="max-width:60ch">The camera rides a live candlestick chart, down and then up, until the last three candles turn into the N. Built from your reference: candles that print one at a time, a camera that never stops, real depth and motion blur.</p>
-        <div class="meta"><span class="tag on">New</span><span class="tag">Login ready in 1.96s</span><span class="tag">3D camera</span></div>
+        <div class="meta"><span class="tag on">New</span><span class="tag">Login ready in 1.96s</span><span class="tag">3D camera</span><span class="tag">White candles</span></div>
         <ol class="steps">
-          <li><b>0 to 0.4s</b><span><strong>Fall.</strong> Red candles print and the camera follows just behind the newest one.</span></li>
-          <li><b>0.4 to 0.6s</b><span><strong>Turn.</strong> The camera pushes in at the bottom. First greens.</span></li>
+          <li><b>0 to 0.4s</b><span><strong>Fall.</strong> Grey candles print and the camera follows just behind the newest one.</span></li>
+          <li><b>0.4 to 0.6s</b><span><strong>Turn.</strong> The camera pushes in at the bottom. The first white candles print.</span></li>
           <li><b>0.6 to 1.0s</b><span><strong>Run.</strong> Every candle is longer than the last. The camera tilts up and price outruns it.</span></li>
           <li><b>1.0 to 1.4s</b><span><strong>Last three.</strong> Up, down, up. The camera pulls back and the rest of the chart is pulled away.</span></li>
-          <li><b>1.2 to 1.6s</b><span><strong>The N.</strong> The red candle leans over and becomes the diagonal. It locks in market colours, then white wipes up through it.</span></li>
+          <li><b>1.2 to 1.6s</b><span><strong>The N.</strong> The grey candle leans over and becomes the diagonal. The N locks, then white wipes up through it.</span></li>
           <li><b>1.5 to 2.0s</b><span><strong>Login.</strong> The N is already in its final place, so only the buttons move.</span></li>
         </ol>
-        <p style="margin-top:20px"><button type="button" id="mono" aria-pressed="false">White candles</button></p>
+        <p style="margin-top:20px"><button type="button" id="market" aria-pressed="false">Compare in red and green</button></p>
       </div>
     </div>
   </section>
@@ -735,7 +735,7 @@ dialog.full button{position:absolute;right:12px;bottom:12px;background:rgba(14,1
 <script type="module">
   // Chart run and the six mark-only splashes, drawn live. One clock runs them all in sync.
   import { mount } from "./mark-splash.js";
-  import { mount as mountRun, MONO } from "./chart-run.js";
+  import { mount as mountRun, MARKET } from "./chart-run.js";
   const LIST = [
     ["window", "Window", "The N is a hole in the sheet. The camera drops through its diagonal and lands on the next N, already on Login.", "The N, still", "Zooming through a logo is a known Twitter move. The least ownable of the six."],
     ["open", "Market open", "The diagonal shoots corner to corner and the screen parts along it. Left candle goes down, right candle goes up.", "The N, still", "Needs contrast between the sheet and the app behind it."],
@@ -750,9 +750,9 @@ dialog.full button{position:absolute;right:12px;bottom:12px;background:rgba(14,1
   let t = reduce ? 0.62 : 0, speed = 1, paused = reduce, last = 0;
   const fade = () => (t > CYCLE - 0.25 ? Math.max(0, (CYCLE - t) / 0.25) : 1);
   const paint = p => { p.draw(t); p.svg.style.opacity = fade(); };
-  let mono = false, big = null;
+  let market = false, big = null;
   const add = (host, key) => {
-    if (key === "run") { const r = mountRun(host, mono ? { colors: MONO } : {}), p = { ...r, svg: r.el, visible: true }; players.push(p); return p; }
+    if (key === "run") { const r = mountRun(host, market ? { colors: MARKET } : {}), p = { ...r, svg: r.el, visible: true }; players.push(p); return p; }
     const svg = document.createElementNS(NS, "svg"); svg.setAttribute("aria-hidden", "true"); host.prepend(svg);
     const p = { svg, visible: true, ...mount(svg, key) }; players.push(p); return p;
   };
@@ -769,7 +769,7 @@ dialog.full button{position:absolute;right:12px;bottom:12px;background:rgba(14,1
     a.querySelector("dd").textContent = place(a.querySelector(".phone"), key, name).ready.toFixed(2) + "s";
   });
   const runPlayer = place($("run-phone"), "run", "Chart run");
-  $("mono").addEventListener("click", e => { mono = !mono; e.currentTarget.setAttribute("aria-pressed", String(mono)); runPlayer.setColors(mono ? MONO : null); });
+  $("market").addEventListener("click", e => { market = !market; e.currentTarget.setAttribute("aria-pressed", String(market)); runPlayer.setColors(market ? MARKET : null); });
 
   const show = () => { players.forEach(p => (big ? p === big : p.visible) && paint(p)); $("mscrub").value = Math.min(END, t) * 1000; $("msec").textContent = Math.min(END, t).toFixed(2) + "s"; };
   const setPaused = on => { paused = on; $("mpause").setAttribute("aria-pressed", String(on)); $("mpause").textContent = on ? "Play" : "Pause"; };
