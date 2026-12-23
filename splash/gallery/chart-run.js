@@ -38,7 +38,9 @@ const N_DIAG = [[18.52, 0], [27.75, 0], [57.24, 60], [56.35, 65.33], [46.71, 65.
 const MID = [[0, -1], [0, 1], [60, 1], [65.33, 1], [65.33, -1], [6.05, -1]].map(([y, s]) => [NC[0] + (NC[1] - y) * TAN + s * 6.065, y]);
 
 /* ---------- timing ---------- */
-export const RUN = { line: 0.12, first: 0.24, end: 1.07, lock: 1.63, ready: 1.96 }; // blank until `line`
+// PACE stretches the whole story: 1 is the original cut, higher is slower. The Login buttons keep their own speed.
+const PACE = 1.25, BUTTONS = 1.5 * PACE;
+export const RUN = { line: 0.12, first: 0.24, end: 1.07, lock: 1.63 }; // story time, before PACE. Blank until `line`
 const printed = t => { const d = Math.max(0, t - RUN.first); return 8.8 * d + 3.91 * d * d; };   // candles printed so far; speeds up
 const lead = t => Math.min(CANDLES.length, printed(t));
 const grown = (i, n) => c01((n - i) * 1.2);
@@ -186,15 +188,15 @@ export function mount(host, opts = {}) {
   const pool = [], sheet = () => { const c = pool.pop() || document.createElement("canvas"); if (c.width !== canvas.width) { c.width = canvas.width; c.height = canvas.height; } return c; };
   let lastT = 0, colors = opts.colors || MARKET, limit = 16, prev = 0, slow = 0;
   const again = () => draw(lastT), actions = load("login-actions.webp", again), status = load("login-status.webp", again);
-  const draw = t => {
-    lastT = t;
+  const draw = time => {
+    lastT = time; const t = time / PACE;
     const px = opts.pixelWidth || Math.min(1080, Math.round((canvas.clientWidth || W) * Math.min(2, devicePixelRatio || 1)));
     const ph = Math.round((px * H) / W); if (canvas.width !== px) { canvas.width = px; canvas.height = ph; }
     const s = px / W;
     // if a device can't keep up, spend less on blur rather than dropping frames
     const now = performance.now(), gap = now - prev; prev = now; slow = gap > 24 && gap < 80 ? slow + 1 : 0; if (slow > 6) { limit = Math.max(4, limit - 3); slow = 0; }
     // motion blur: average several moments inside one shutter. Fast frames get more samples, still frames get one.
-    const shutter = 0.011, a = camera(t), b = camera(t + shutter), moved = t > 1.68 || t + shutter < RUN.line ? 0 : Math.hypot((b.x - a.x) * a.zoom, (b.y - a.y) * a.zoom) + Math.abs(b.zoom - a.zoom) * 300 + Math.abs(priceAt(lead(t + shutter)) - priceAt(lead(t))) * a.zoom + (t < 0.4 || (t > 1.05 && t < 1.52) ? 16 : 6);
+    const shutter = 0.011 / PACE, a = camera(t), b = camera(t + shutter), moved = t > 1.68 || t + shutter < RUN.line ? 0 : Math.hypot((b.x - a.x) * a.zoom, (b.y - a.y) * a.zoom) + Math.abs(b.zoom - a.zoom) * 300 + Math.abs(priceAt(lead(t + shutter)) - priceAt(lead(t))) * a.zoom + (t < 0.4 || (t > 1.05 && t < 1.52) ? 16 : 6);
     const want = Math.min(opts.samples || limit, moved / (opts.samples ? 0.7 : 1.8)), count = 2 ** Math.max(0, Math.round(Math.log2(want)));
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     if (count === 1) { ctx.setTransform(s, 0, 0, s, 0, 0); scene(ctx, t, colors); }
@@ -210,10 +212,10 @@ export function mount(host, opts = {}) {
     if (haze > 0.01) { ctx.globalAlpha = 0.032 * haze; ctx.fillStyle = grain(ctx); ctx.fillRect(0, 0, px, ph); ctx.globalAlpha = 1; } // hides banding in the dark gradient
     ctx.setTransform(s, 0, 0, s, 0, 0);
     if (actions.complete && actions.naturalWidth) ROWS.forEach(([y0, y1], i) => {
-      const k = seg(t, 1.5 + i * 0.05, 1.92 + i * 0.05, EXPO), h = y1 - y0; if (k <= 0) return;
+      const k = seg(time, BUTTONS + i * 0.05, BUTTONS + 0.42 + i * 0.05, EXPO), h = y1 - y0; if (k <= 0) return;
       const vis = h * k; ctx.drawImage(actions, 0, (y0 - 570) * 3, 1080, vis * 3, 0, y1 - vis, W, vis);
     });
     if (status.complete && status.naturalWidth) ctx.drawImage(status, 0, 0, W, 40);
   };
-  return { el: canvas, draw, ready: RUN.ready, setColors(c) { colors = c || MARKET; draw(lastT); } };
+  return { el: canvas, draw, ready: BUTTONS + 0.46, setColors(c) { colors = c || MARKET; draw(lastT); } };
 }
