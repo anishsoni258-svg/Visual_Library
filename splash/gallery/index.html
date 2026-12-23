@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nine motion: loader and splash</title>
-<meta name="claude:search" content="Motion review board for the Nine trading app, built from its italic candlestick logo. The Loading view leads with the production loader, a live chart tape that prints candles out of a price line, and its zoom-out variant with a camera that pulls back and punches in, each with a timeline, plus a before and after comparison and the Lottie files playing beside the web versions; the other concepts follow, all with speed, pause and a scrub slider. The Splash view leads with six splash screen concepts that use only the N mark (Window, Market open, Alignment, Breakout, After eight, Deal), each ending on the real Login screen, with speed, scrub and full-size preview, a recommendation and notes on what Uber, Twitter, Netflix, PayPal, Apple and Android do. Nine earlier wordmark versions follow as looping phone videos. Also known as spinner explorations, logo reveal options or an animation comparison sheet.">
+<meta name="claude:search" content="Motion review board for the Nine trading app, built from its italic candlestick logo. The Loading view leads with the production loader, a live chart tape that prints candles out of a price line, and its zoom-out variant with a camera that pulls back and punches in, each with a timeline, plus a before and after comparison and the Lottie files playing beside the web versions; the other concepts follow, all with speed, pause and a scrub slider. The Splash view leads with Chart run, a cinematic splash where a 3D camera rides a candlestick chart and the last three candles become the N. Then come six splash screen concepts that use only the N mark (Window, Market open, Alignment, Breakout, After eight, Deal), each ending on the real Login screen, with speed, scrub and full-size preview, a recommendation and notes on what Uber, Twitter, Netflix, PayPal, Apple and Android do. Nine earlier wordmark versions follow as looping phone videos. Also known as spinner explorations, logo reveal options or an animation comparison sheet.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
 <style>
@@ -91,9 +91,11 @@ code{font-size:.92em}
 .phone{position:relative;aspect-ratio:9/20;border-radius:28px;overflow:hidden;background:#000;border:1px solid var(--line);box-shadow:0 30px 80px -30px rgba(0,0,0,.9)}
 .phone video{display:block;width:100%;height:100%;object-fit:cover}
 .hero .phone{max-width:340px;width:100%;margin:0 auto}
+button.phone{display:block;padding:0;min-height:0;cursor:zoom-in}
+.steps strong{font-weight:500}
 .meta{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
 .steps{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
-.steps li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.steps li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line)}
 .steps b{font-weight:500;color:var(--mute);font-variant-numeric:tabular-nums}
 .track{margin-top:40px}
 .track header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:18px}
@@ -108,7 +110,7 @@ code{font-size:.92em}
 .six{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(36px,5vw,64px) clamp(20px,4vw,56px);padding-block:36px 8px}
 .six article{scroll-margin-top:90px}
 .six .phone{display:block;width:100%;max-width:280px;padding:0;margin:0 0 18px;min-height:0;cursor:zoom-in}
-.six .phone svg,.full svg{display:block;width:100%;height:100%}
+.six .phone svg,.full svg,.full canvas{display:block;width:100%;height:100%}
 .six h3{font-size:20px;font-weight:500;margin:0 0 6px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
 .six dl{margin:14px 0 0;font-size:15px}
 .six dl div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;padding:8px 0;border-top:1px solid var(--line)}
@@ -288,13 +290,6 @@ dialog.full button{position:absolute;right:12px;bottom:12px;background:rgba(14,1
 <!-- ======================= SPLASH ======================= -->
 <div id="view-splash" data-view-panel="splash" hidden>
   <div id="round-mark">
-  <header class="band">
-    <div class="wrap">
-      <h1>Six splashes, just the N</h1>
-      <p class="mute" style="max-width:66ch">No wordmark and no logo movie. Each concept does one move with the mark and ends on your real Login screen, ready to tap in under 1.7 seconds. Tap a phone to see it large.</p>
-    </div>
-  </header>
-
   <div class="bar band" style="padding-block:0">
     <div class="wrap">
       <button type="button" id="mreplay">Replay</button>
@@ -305,16 +300,40 @@ dialog.full button{position:absolute;right:12px;bottom:12px;background:rgba(14,1
       <button type="button" data-mspeed="0.2" aria-pressed="false">0.2×</button>
       <span class="gap" aria-hidden="true"></span>
       <button type="button" id="msheet" aria-pressed="false" title="Changes concepts 1, 2 and 4">Dark sheet on 1, 2, 4</button>
-      <label class="scrub"><span class="mute">Scrub</span><input id="mscrub" type="range" min="0" max="1700" value="0" aria-label="Scrub all six splashes"><output id="msec" class="sec">0.00s</output></label>
+      <label class="scrub"><span class="mute">Scrub</span><input id="mscrub" type="range" min="0" max="2200" value="0" aria-label="Scrub all the splashes"><output id="msec" class="sec">0.00s</output></label>
     </div>
   </div>
 
+  <section class="band" id="run">
+    <div class="wrap hero">
+      <div><button type="button" class="phone" id="run-phone" aria-label="See Chart run large"></button></div>
+      <div>
+        <h1>Chart run</h1>
+        <p class="mute" style="max-width:60ch">The camera rides a live candlestick chart, down and then up, until the last three candles turn into the N. Built from your reference: candles that print one at a time, a camera that never stops, real depth and motion blur.</p>
+        <div class="meta"><span class="tag on">New</span><span class="tag">Login ready in 1.96s</span><span class="tag">3D camera</span></div>
+        <ol class="steps">
+          <li><b>0 to 0.4s</b><span><strong>Fall.</strong> Red candles print and the camera follows just behind the newest one.</span></li>
+          <li><b>0.4 to 0.6s</b><span><strong>Turn.</strong> The camera pushes in at the bottom. First greens.</span></li>
+          <li><b>0.6 to 1.0s</b><span><strong>Run.</strong> Every candle is longer than the last. The camera tilts up and price outruns it.</span></li>
+          <li><b>1.0 to 1.4s</b><span><strong>Last three.</strong> Up, down, up. The camera pulls back and the rest of the chart is pulled away.</span></li>
+          <li><b>1.2 to 1.6s</b><span><strong>The N.</strong> The red candle leans over and becomes the diagonal. It locks in market colours, then white wipes up through it.</span></li>
+          <li><b>1.5 to 2.0s</b><span><strong>Login.</strong> The N is already in its final place, so only the buttons move.</span></li>
+        </ol>
+        <p style="margin-top:20px"><button type="button" id="mono" aria-pressed="false">White candles</button></p>
+      </div>
+    </div>
+  </section>
+
   <main class="band" style="padding-top:0">
     <div class="wrap">
+      <header style="border-top:1px solid var(--line);padding-top:36px">
+        <h2>Six more, just the N</h2>
+        <p class="mute" style="max-width:66ch">No wordmark and no logo movie. Each does one move with the mark and ends on your real Login screen in under 1.7 seconds. Tap a phone to see it large.</p>
+      </header>
       <div class="six" id="six"></div>
 
       <section class="round">
-        <h2>Recommended: 2, Market open</h2>
+        <h2>Of these six: 2, Market open</h2>
         <div class="verdict" style="margin-top:20px">
           <div><b>Why it wins</b><p class="mute">It comes straight from this logo’s geometry. The N’s diagonal leans 26°, and a phone’s corner to corner is 24°, so the stroke cuts the screen in half almost exactly. It opens the app the way a market opens, and it starts on the still N the phone already shows.</p></div>
           <div><b>Runner-up: 4, Breakout</b><p class="mute">Fastest and calmest. The N never leaves the screen. Pick this one if people open Nine twenty times a day.</p></div>
@@ -375,7 +394,7 @@ dialog.full button{position:absolute;right:12px;bottom:12px;background:rgba(14,1
 
 <footer class="band">
   <div class="wrap">
-    <p>Source on branch <code>claude/brave-ptolemy-pl6oyo</code>: loaders in <code>loader/</code>, mark-only splashes in <code>splash/gallery/mark-splash.js</code>, wordmark splashes in <code>splash-remotion/</code>. Splash option A was made with Figma Motion; its preview was rendered at 10fps, so it looks choppier than it plays in Figma.</p>
+    <p>Source on branch <code>claude/brave-ptolemy-pl6oyo</code>: loaders in <code>loader/</code>, Chart run in <code>splash/gallery/chart-run.js</code>, mark-only splashes in <code>splash/gallery/mark-splash.js</code>, wordmark splashes in <code>splash-remotion/</code>. Splash option A was made with Figma Motion; its preview was rendered at 10fps, so it looks choppier than it plays in Figma.</p>
   </div>
 </footer>
 
@@ -714,8 +733,9 @@ dialog.full button{position:absolute;right:12px;bottom:12px;background:rgba(14,1
   }));
 </script>
 <script type="module">
-  // Six mark-only splashes, drawn live from one file. One clock runs them all in sync.
-  import { mount, CYCLE } from "./mark-splash.js";
+  // Chart run and the six mark-only splashes, drawn live. One clock runs them all in sync.
+  import { mount } from "./mark-splash.js";
+  import { mount as mountRun, MONO } from "./chart-run.js";
   const LIST = [
     ["window", "Window", "The N is a hole in the sheet. The camera drops through its diagonal and lands on the next N, already on Login.", "The N, still", "Zooming through a logo is a known Twitter move. The least ownable of the six."],
     ["open", "Market open", "The diagonal shoots corner to corner and the screen parts along it. Left candle goes down, right candle goes up.", "The N, still", "Needs contrast between the sheet and the app behind it."],
@@ -726,25 +746,32 @@ dialog.full button{position:absolute;right:12px;bottom:12px;background:rgba(14,1
   ];
   const $ = id => document.getElementById(id), NS = "http://www.w3.org/2000/svg";
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const END = 1.7, players = [];
+  const END = 2.2, CYCLE = 3.9, players = [];
+  let t = reduce ? 0.62 : 0, speed = 1, paused = reduce, last = 0;
+  const fade = () => (t > CYCLE - 0.25 ? Math.max(0, (CYCLE - t) / 0.25) : 1);
+  const paint = p => { p.draw(t); p.svg.style.opacity = fade(); };
+  let mono = false, big = null;
   const add = (host, key) => {
+    if (key === "run") { const r = mountRun(host, mono ? { colors: MONO } : {}), p = { ...r, svg: r.el, visible: true }; players.push(p); return p; }
     const svg = document.createElementNS(NS, "svg"); svg.setAttribute("aria-hidden", "true"); host.prepend(svg);
     const p = { svg, visible: true, ...mount(svg, key) }; players.push(p); return p;
+  };
+  const place = (host, key, name) => {
+    const p = add(host, key);
+    new IntersectionObserver(e => { p.visible = e[e.length - 1].isIntersecting; if (p.visible) paint(p); }).observe(host);
+    host.addEventListener("click", () => open(key, name));
+    return p;
   };
   LIST.forEach(([key, name, idea, first, risk], i) => {
     const a = document.createElement("article"); a.id = "splash-" + key;
     a.innerHTML = `<button type="button" class="phone" aria-label="See ${name} large"></button><h3>${i + 1} · ${name}${key === "open" ? ' <span class="tag on">Recommended</span>' : ""}</h3><p>${idea}</p><dl><div><dt>Ready in</dt><dd></dd></div><div><dt>First frame</dt><dd>${first}</dd></div><div><dt>Watch out</dt><dd>${risk}</dd></div></dl>`;
     $("six").append(a);
-    const host = a.querySelector(".phone"), p = add(host, key);
-    a.querySelector("dd").textContent = p.ready.toFixed(2) + "s";
-    new IntersectionObserver(e => { p.visible = e[e.length - 1].isIntersecting; if (p.visible) paint(p); }).observe(host);
-    host.addEventListener("click", () => open(key, name));
+    a.querySelector("dd").textContent = place(a.querySelector(".phone"), key, name).ready.toFixed(2) + "s";
   });
+  const runPlayer = place($("run-phone"), "run", "Chart run");
+  $("mono").addEventListener("click", e => { mono = !mono; e.currentTarget.setAttribute("aria-pressed", String(mono)); runPlayer.setColors(mono ? MONO : null); });
 
-  let t = reduce ? 0.62 : 0, speed = 1, paused = reduce, last = 0;
-  const fade = () => (t > CYCLE - 0.25 ? Math.max(0, (CYCLE - t) / 0.25) : 1);
-  const paint = p => { p.draw(t); p.svg.style.opacity = fade(); };
-  const show = () => { players.forEach(p => p.visible && paint(p)); $("mscrub").value = Math.min(END, t) * 1000; $("msec").textContent = Math.min(END, t).toFixed(2) + "s"; };
+  const show = () => { players.forEach(p => (big ? p === big : p.visible) && paint(p)); $("mscrub").value = Math.min(END, t) * 1000; $("msec").textContent = Math.min(END, t).toFixed(2) + "s"; };
   const setPaused = on => { paused = on; $("mpause").setAttribute("aria-pressed", String(on)); $("mpause").textContent = on ? "Play" : "Pause"; };
   const restart = () => { t = 0; setPaused(false); show(); };
   const tick = now => {
@@ -761,14 +788,14 @@ dialog.full button{position:absolute;right:12px;bottom:12px;background:rgba(14,1
   $("msheet").addEventListener("click", e => { const on = e.currentTarget.getAttribute("aria-pressed") !== "true"; e.currentTarget.setAttribute("aria-pressed", String(on)); $("round-mark").style.setProperty("--sheet", on ? "#23292F" : "#FFFFFF"); });
 
   // large preview
-  const full = $("full"); let big = null;
+  const full = $("full");
   const open = (key, name) => {
     full.replaceChildren(); full.setAttribute("aria-label", name + ", large preview");
     const again = document.createElement("button"); again.type = "button"; again.textContent = "Replay"; again.addEventListener("click", e => { e.stopPropagation(); restart(); });
     full.append(again); big = add(full, key); full.showModal(); if (reduce) show(); else restart();
   };
   full.addEventListener("click", () => full.close());
-  full.addEventListener("close", () => { players.splice(players.indexOf(big), 1); full.replaceChildren(); });
+  full.addEventListener("close", () => { players.splice(players.indexOf(big), 1); big = null; full.replaceChildren(); });
 </script>
 </body>
 </html>
