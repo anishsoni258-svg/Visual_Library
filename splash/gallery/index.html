@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nine motion: loader and splash</title>
-<meta name="claude:search" content="Motion review board for the Nine trading app, built from its italic candlestick logo. The Loading view leads with the production loader, a live chart tape that prints candles out of a price line, and its zoom-out variant with a camera that pulls back and punches in, each with a timeline, plus a before and after comparison and the Lottie files playing beside the web versions; the other concepts follow, all with speed, pause and a scrub slider. The Splash view shows nine splash screen versions as looping phone videos, replayable in sync and in slow motion. Also known as spinner explorations, logo reveal options or an animation comparison sheet.">
+<meta name="claude:search" content="Motion review board for the Nine trading app, built from its italic candlestick logo. The Loading view leads with the production loader, a live chart tape that prints candles out of a price line, and its zoom-out variant with a camera that pulls back and punches in, each with a timeline, plus a before and after comparison and the Lottie files playing beside the web versions; the other concepts follow, all with speed, pause and a scrub slider. The Splash view leads with six splash screen concepts that use only the N mark (Window, Market open, Alignment, Breakout, After eight, Deal), each ending on the real Login screen, with speed, scrub and full-size preview, a recommendation and notes on what Uber, Twitter, Netflix, PayPal, Apple and Android do. Nine earlier wordmark versions follow as looping phone videos. Also known as spinner explorations, logo reveal options or an animation comparison sheet.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
 <style>
@@ -103,6 +103,30 @@ code{font-size:.92em}
 .card h3{font-size:16px;font-weight:500;margin:12px 0 2px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .card p{font-size:14px;color:var(--mute)}
 .card.dim .phone{opacity:.8}
+
+/* mark-only splash round */
+.six{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(36px,5vw,64px) clamp(20px,4vw,56px);padding-block:36px 8px}
+.six article{scroll-margin-top:90px}
+.six .phone{display:block;width:100%;max-width:280px;padding:0;margin:0 0 18px;min-height:0;cursor:zoom-in}
+.six .phone svg,.full svg{display:block;width:100%;height:100%}
+.six h3{font-size:20px;font-weight:500;margin:0 0 6px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.six dl{margin:14px 0 0;font-size:15px}
+.six dl div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;padding:8px 0;border-top:1px solid var(--line)}
+.six dt{color:var(--mute)}.six dd{margin:0}
+.gap{width:1px;align-self:stretch;background:var(--line)}
+.scrub output.sec{width:6ch}
+.verdict{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 40px}
+.verdict div{border-top:1px solid var(--line);padding-top:12px}
+.verdict b{display:block;font-weight:500;margin-bottom:4px}
+.brands{list-style:none;padding:0;margin:20px 0 0}
+.brands li{display:grid;grid-template-columns:110px minmax(0,1.3fr) minmax(0,1fr);gap:6px 24px;padding:14px 0;border-top:1px solid var(--line)}
+.brands b{font-weight:500}.brands a,.verdict a{color:inherit;text-underline-offset:3px}
+.brands li>span:last-child{color:var(--mute)}
+dialog.full{border:0;padding:0;margin:auto;background:transparent;max-width:none;max-height:none;height:min(100dvh,1000px);aspect-ratio:9/20;overflow:hidden;cursor:zoom-out}
+dialog.full::backdrop{background:rgba(0,0,0,.86)}
+dialog.full button{position:absolute;right:12px;bottom:12px;background:rgba(14,17,20,.9)}
+@media(max-width:900px){.six{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){#round-mark .bar .wrap{gap:8px}#round-mark .bar button{padding:0 11px}#round-mark .gap,#round-mark .scrub .mute{display:none}#round-mark .scrub{flex-basis:120px}.six{grid-template-columns:minmax(0,1fr)}.six .phone{margin-inline:auto}.brands li{grid-template-columns:minmax(0,1fr)}}
 
 @media(max-width:820px){.concept{grid-template-columns:minmax(0,1fr)}.stage{max-width:420px;width:100%}}
 @media(max-width:720px){.hero{grid-template-columns:minmax(0,1fr)}.hero .phone{max-width:260px}}
@@ -263,13 +287,68 @@ code{font-size:.92em}
 
 <!-- ======================= SPLASH ======================= -->
 <div id="view-splash" data-view-panel="splash" hidden>
-  <section class="band">
+  <div id="round-mark">
+  <header class="band">
+    <div class="wrap">
+      <h1>Six splashes, just the N</h1>
+      <p class="mute" style="max-width:66ch">No wordmark and no logo movie. Each concept does one move with the mark and ends on your real Login screen, ready to tap in under 1.7 seconds. Tap a phone to see it large.</p>
+    </div>
+  </header>
+
+  <div class="bar band" style="padding-block:0">
+    <div class="wrap">
+      <button type="button" id="mreplay">Replay</button>
+      <button type="button" id="mpause" aria-pressed="false">Pause</button>
+      <span class="gap" aria-hidden="true"></span>
+      <button type="button" data-mspeed="1" aria-pressed="true">1×</button>
+      <button type="button" data-mspeed="0.5" aria-pressed="false">0.5×</button>
+      <button type="button" data-mspeed="0.2" aria-pressed="false">0.2×</button>
+      <span class="gap" aria-hidden="true"></span>
+      <button type="button" id="msheet" aria-pressed="false" title="Changes concepts 1, 2 and 4">Dark sheet on 1, 2, 4</button>
+      <label class="scrub"><span class="mute">Scrub</span><input id="mscrub" type="range" min="0" max="1700" value="0" aria-label="Scrub all six splashes"><output id="msec" class="sec">0.00s</output></label>
+    </div>
+  </div>
+
+  <main class="band" style="padding-top:0">
+    <div class="wrap">
+      <div class="six" id="six"></div>
+
+      <section class="round">
+        <h2>Recommended: 2, Market open</h2>
+        <div class="verdict" style="margin-top:20px">
+          <div><b>Why it wins</b><p class="mute">It comes straight from this logo’s geometry. The N’s diagonal leans 26°, and a phone’s corner to corner is 24°, so the stroke cuts the screen in half almost exactly. It opens the app the way a market opens, and it starts on the still N the phone already shows.</p></div>
+          <div><b>Runner-up: 4, Breakout</b><p class="mute">Fastest and calmest. The N never leaves the screen. Pick this one if people open Nine twenty times a day.</p></div>
+          <div><b>What is still missing</b><p class="mute">Signed-in people skip Login and land on Home, which is usually most opens. The final version has to land there. Concept 6 only makes sense on Login.</p></div>
+        </div>
+      </section>
+
+      <section class="round" id="brands">
+        <h2>What the big apps do</h2>
+        <p class="mute" style="max-width:66ch">Twitter and Tinder are app launches. Uber, Netflix and PayPal are brand motion worth learning from. The shared lesson: the logo is a doorway into the product, not a show before it. Descriptions come from the linked write-ups.</p>
+        <ul class="brands">
+          <li><b>Twitter</b><span>The bird is a mask. It scales up until you are looking through it at the app. <a href="https://reactnative.dev/blog/2018/01/18/implementing-twitters-app-loading-animation-in-react-native">Source</a></span><span>Used in 1, Window</span></li>
+          <li><b>Uber</b><span>The 2018 identity has a U-shaped frame that images and text expand out of. <a href="https://www.designweek.co.uk/issues/17-23-september-2018/uber-rebrand-looks-to-reflect-how-the-taxi-app-is-changing/">Source</a></span><span>The logo’s own geometry divides the screen: 2, Market open</span></li>
+          <li><b>Tinder</b><span>One red diagonal block sweeps across a white launch screen. <a href="https://60fps.design/shots/tinder-splash">Source</a></span><span>One bold shape, one direction: 2, Market open</span></li>
+          <li><b>Netflix</b><span>The camera flies into the N, which bursts into bands of colour. <a href="https://about.netflix.com/en/news/your-new-netflix-ident-animation-cue-netflix-sound">Source</a></span><span>Depth and a moving camera: 1 and 3</span></li>
+          <li><b>PayPal</b><span>Its motion is built from payment gestures: tap, flip, swipe. <a href="https://www.pentagram.com/work/paypal/story">Source</a></span><span>Move like the product. For Nine that is price: 4 and 6</span></li>
+          <li><b>Android</b><span>Shows a centred icon on every cold start and recommends keeping its animation under 1 second. <a href="https://developer.android.com/develop/ui/views/launch/splash-screen">Source</a></span><span>Why the still N in the centre is the best first frame</span></li>
+          <li><b>Apple</b><span>Says the launch screen is not a branding opportunity and should look like the first screen. <a href="https://developer.apple.com/design/human-interface-guidelines/launching">Source</a></span><span>Keep the launch screen still; animate in the app’s first view</span></li>
+          <li><b>A warning</b><span>Uber’s 2016 logo intro was criticised for making the app slower to open. <a href="https://medium.com/swlh/uber-haunted-by-the-ghost-of-flash-your-app-doesn-t-need-an-intro-40158a49ca26">Source</a></span><span>Never wait for the animation. If the app is ready, cut to it</span></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+  <dialog class="full" id="full" aria-label="Large preview"></dialog>
+  </div>
+
+  <div id="round-word">
+  <section class="band" style="border-top:1px solid var(--line)">
     <div class="wrap hero">
       <div class="phone"><video id="hero" src="9-reveal-v5.mp4" poster="9-reveal-v5.jpg" muted loop playsinline preload="metadata"></video></div>
       <div>
-        <h1>Nine splash animations</h1>
-        <p class="mute" style="max-width:62ch">Every version made so far, in one place. The latest plays here: the N forms alone in the centre, then glides left while “ine” unrolls from behind it.</p>
-        <div class="meta"><span class="tag on">Latest · v5</span><span class="tag">2.0s</span><span class="tag">60fps</span><span class="tag">Remotion</span></div>
+        <h2>Round one: the full wordmark</h2>
+        <p class="mute" style="max-width:62ch">The earlier versions, kept for comparison. The last one plays here: the N forms alone in the centre, then glides left while “ine” unrolls from behind it.</p>
+        <div class="meta"><span class="tag">Last version · v5</span><span class="tag">2.0s</span><span class="tag">60fps</span><span class="tag">Remotion</span></div>
         <ol class="steps">
           <li><b>0–0.35s</b><span>Camera pushes in from a soft focus; construction guides spread out.</span></li>
           <li><b>0.15–0.8s</b><span>The N ink-spreads in the centre: stems first, wicks last.</span></li>
@@ -291,11 +370,12 @@ code{font-size:.92em}
   <main class="band" style="padding-top:8px">
     <div class="wrap" id="tracks"></div>
   </main>
+  </div>
 </div>
 
 <footer class="band">
   <div class="wrap">
-    <p>Source on branch <code>claude/brave-ptolemy-pl6oyo</code>: loaders in <code>loader/</code>, splash in <code>splash-remotion/</code>. Splash option A was made with Figma Motion; its preview was rendered at 10fps, so it looks choppier than it plays in Figma.</p>
+    <p>Source on branch <code>claude/brave-ptolemy-pl6oyo</code>: loaders in <code>loader/</code>, mark-only splashes in <code>splash/gallery/mark-splash.js</code>, wordmark splashes in <code>splash-remotion/</code>. Splash option A was made with Figma Motion; its preview was rendered at 10fps, so it looks choppier than it plays in Figma.</p>
   </div>
 </footer>
 
@@ -591,6 +671,7 @@ code{font-size:.92em}
     panels.forEach(p => { p.hidden = p.dataset.viewPanel !== name; });
     tabs.forEach(a => a.dataset.view === name ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
     loaderOn = name === "loader";
+    window.nineSplashOn = name === "splash"; dispatchEvent(new Event("nine:view"));
     if (name === "splash") { vids().forEach(v => { v.preload = "auto"; if (!spaused) play(v); }); }
     else vids().forEach(v => v.pause());
     if (!first) window.scrollTo(0, 0);
@@ -631,6 +712,63 @@ code{font-size:.92em}
     if (!t) return say("Not loaded yet");
     navigator.clipboard.writeText(t).then(() => say("Copied"), () => say("Copy blocked"));
   }));
+</script>
+<script type="module">
+  // Six mark-only splashes, drawn live from one file. One clock runs them all in sync.
+  import { mount, CYCLE } from "./mark-splash.js";
+  const LIST = [
+    ["window", "Window", "The N is a hole in the sheet. The camera drops through its diagonal and lands on the next N, already on Login.", "The N, still", "Zooming through a logo is a known Twitter move. The least ownable of the six."],
+    ["open", "Market open", "The diagonal shoots corner to corner and the screen parts along it. Left candle goes down, right candle goes up.", "The N, still", "Needs contrast between the sheet and the app behind it."],
+    ["align", "Alignment", "Loose candles drift by like a rising chart. The camera shifts, they line up, and they were an N all along.", "Loose candles", "Doesn’t start on the N, so there is a visible cut from the phone’s own launch screen."],
+    ["break", "Breakout", "The app rises like a price. It is rejected at the N, pulls back, then breaks through.", "The N, still", "Traders get the story. Everyone else sees a clean wipe."],
+    ["count", "After eight", "1 to 8 tick past. The ninth tick is the N.", "The number 1", "A good joke twice, a slow one by the tenth open. Better for a campaign or a 9am moment."],
+    ["deal", "Deal", "The N drops its two candles. They land and open out into your sign-in buttons.", "The N, still", "Built for Login. Home would need its own version."]
+  ];
+  const $ = id => document.getElementById(id), NS = "http://www.w3.org/2000/svg";
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const END = 1.7, players = [];
+  const add = (host, key) => {
+    const svg = document.createElementNS(NS, "svg"); svg.setAttribute("aria-hidden", "true"); host.prepend(svg);
+    const p = { svg, visible: true, ...mount(svg, key) }; players.push(p); return p;
+  };
+  LIST.forEach(([key, name, idea, first, risk], i) => {
+    const a = document.createElement("article"); a.id = "splash-" + key;
+    a.innerHTML = `<button type="button" class="phone" aria-label="See ${name} large"></button><h3>${i + 1} · ${name}${key === "open" ? ' <span class="tag on">Recommended</span>' : ""}</h3><p>${idea}</p><dl><div><dt>Ready in</dt><dd></dd></div><div><dt>First frame</dt><dd>${first}</dd></div><div><dt>Watch out</dt><dd>${risk}</dd></div></dl>`;
+    $("six").append(a);
+    const host = a.querySelector(".phone"), p = add(host, key);
+    a.querySelector("dd").textContent = p.ready.toFixed(2) + "s";
+    new IntersectionObserver(e => { p.visible = e[e.length - 1].isIntersecting; if (p.visible) paint(p); }).observe(host);
+    host.addEventListener("click", () => open(key, name));
+  });
+
+  let t = reduce ? 0.62 : 0, speed = 1, paused = reduce, last = 0;
+  const fade = () => (t > CYCLE - 0.25 ? Math.max(0, (CYCLE - t) / 0.25) : 1);
+  const paint = p => { p.draw(t); p.svg.style.opacity = fade(); };
+  const show = () => { players.forEach(p => p.visible && paint(p)); $("mscrub").value = Math.min(END, t) * 1000; $("msec").textContent = Math.min(END, t).toFixed(2) + "s"; };
+  const setPaused = on => { paused = on; $("mpause").setAttribute("aria-pressed", String(on)); $("mpause").textContent = on ? "Play" : "Pause"; };
+  const restart = () => { t = 0; setPaused(false); show(); };
+  const tick = now => {
+    const dt = Math.min(0.1, (now - last) / 1000); last = now;
+    if (window.nineSplashOn && !paused) { t += dt * speed; if (t >= CYCLE) t = 0; show(); }
+    requestAnimationFrame(tick);
+  };
+  setPaused(paused); show(); requestAnimationFrame(tick);
+
+  $("mreplay").addEventListener("click", restart);
+  $("mpause").addEventListener("click", () => setPaused(!paused));
+  $("mscrub").addEventListener("input", e => { setPaused(true); t = e.target.value / 1000; players.forEach(p => p.visible && paint(p)); $("msec").textContent = t.toFixed(2) + "s"; });
+  document.querySelectorAll("[data-mspeed]").forEach(b => b.addEventListener("click", () => { speed = +b.dataset.mspeed; document.querySelectorAll("[data-mspeed]").forEach(x => x.setAttribute("aria-pressed", String(x === b))); }));
+  $("msheet").addEventListener("click", e => { const on = e.currentTarget.getAttribute("aria-pressed") !== "true"; e.currentTarget.setAttribute("aria-pressed", String(on)); $("round-mark").style.setProperty("--sheet", on ? "#23292F" : "#FFFFFF"); });
+
+  // large preview
+  const full = $("full"); let big = null;
+  const open = (key, name) => {
+    full.replaceChildren(); full.setAttribute("aria-label", name + ", large preview");
+    const again = document.createElement("button"); again.type = "button"; again.textContent = "Replay"; again.addEventListener("click", e => { e.stopPropagation(); restart(); });
+    full.append(again); big = add(full, key); full.showModal(); if (reduce) show(); else restart();
+  };
+  full.addEventListener("click", () => full.close());
+  full.addEventListener("close", () => { players.splice(players.indexOf(big), 1); full.replaceChildren(); });
 </script>
 </body>
 </html>
