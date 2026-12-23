@@ -4,7 +4,7 @@
 
 const NS = "http://www.w3.org/2000/svg", TAN = Math.tan((9.9 * Math.PI) / 180), STEP = 23, DOT = 13, WICK = 2.5;
 // a real little chart: every candle opens where the last one closed. up and dn are the wicks
-const RODS = [{ hi: 5, lo: -26, up: 6.5, dn: 5.5 }, { hi: 5, lo: -15, up: 7, dn: 6.5 }, { hi: 29, lo: -15, up: 6, dn: 6.5 }], TICK = 4;
+const RODS = [{ hi: 5, lo: -26, up: 6.5, dn: 5.5 }, { hi: 5, lo: -15, up: 7, dn: 6.5 }, { hi: 29, lo: -15, up: 6, dn: 6.5 }];
 
 const c01 = x => Math.max(0, Math.min(1, x)), lerp = (a, b, k) => a + (b - a) * k, smooth = x => { x = c01(x); return x * x * (3 - 2 * x); };
 const bez = (x1, y1, x2, y2) => {
@@ -37,13 +37,13 @@ export function swing(svg) {
     const hops = [[2, 0, seg(u, 0.14, 0.74, HOP), 24], [0, 1, seg(u, 0, 0.44, HOP), 17], [1, 2, seg(u, 0.06, 0.52, HOP), -17]];
     const k1 = seg(t, 0.36, 1.16, IN), k2 = seg(t, 1.68, 2.4, OUT), k = k2 > 0 ? k2 : k1, turn = ((k1 + k2) * Math.PI) / 2, sin = Math.sin(turn), cos = Math.cos(turn), side = Math.abs(sin);
     const arc = Math.sin(Math.PI * k), yaw = (k2 > 0 ? -0.34 : 0.42) * arc ** 1.2, zoom = lerp(1.42, 1.08, smooth(side)) + (k2 > 0 ? 0.02 : 0.08) * arc, depth = (4 * sin * sin * cos * cos) / 110;
-    const wick = seg(t, 0.8, 1.12, EXPO) * (1 - seg(t, 1.62, 1.82, SHARP)), tick = TICK * seg(t, 1.32, 1.56, EXPO), light = smooth((side - 0.5) / 0.5);
+    const wick = seg(t, 0.8, 1.12, EXPO) * (1 - seg(t, 1.62, 1.82, SHARP)), light = smooth((side - 0.5) / 0.5);
     const cam = (x, y, a) => { // x across, y the way a dot hops, a along the candle
       a -= 2 * side; const up = y * Math.abs(cos) + a * sin, to = a * cos - y * sin * Math.sign(cos), g = zoom / (1 - (to * Math.cos(yaw) - x * Math.sin(yaw)) * depth);
       return [(x * Math.cos(yaw) + to * Math.sin(yaw)) * g, -up * g];
     };
     parts.forEach((P, i) => {
-      const [from, dest, h, high] = hops[i], r = RODS[early ? from : i], tall = early ? from === 2 : i === 2, A = slot(from), B = slot(dest), an = Math.PI * h, x = (A + B) / 2 + ((A - B) / 2) * Math.cos(an), y = high * Math.sin(an), hi = r.hi + (tall ? tick : 0);
+      const [from, dest, h, high] = hops[i], r = RODS[early ? from : i], A = slot(from), B = slot(dest), an = Math.PI * h, x = (A + B) / 2 + ((A - B) / 2) * Math.cos(an), y = high * Math.sin(an), hi = r.hi;
       const end = (a, rad) => RING.map(([p, q]) => cam(x + (rad * p + a * TAN * side), y + rad * q, a)), top = end(hi, DOT / 2), bot = end(r.lo, DOT / 2), up = cos >= 0;
       const a = cam(x + r.lo * TAN * side, y, r.lo), b = cam(x + hi * TAN * side, y, hi), [F, N] = up ? [a, b] : [b, a], long = Math.hypot(F[0] - N[0], F[1] - N[1]) > 0.5;
       P.cap.setAttribute("d", d(up ? top : bot)); P.side.setAttribute("d", side > 0.004 ? d(hull([...top, ...bot])) : "");

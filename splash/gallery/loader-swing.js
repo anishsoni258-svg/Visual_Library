@@ -5,7 +5,7 @@
 
 const NS = "http://www.w3.org/2000/svg", TAN = Math.tan((9.9 * Math.PI) / 180), STEP = 23, DOT = 13, WICK = 2.5;
 // a real little chart: every candle opens where the last one closed. up and dn are the wicks
-const RODS = [{ hi: 5, lo: -26, up: 6.5, dn: 5.5 }, { hi: 5, lo: -15, up: 7, dn: 6.5 }, { hi: 29, lo: -15, up: 6, dn: 6.5 }], TICK = 4;
+const RODS = [{ hi: 5, lo: -26, up: 6.5, dn: 5.5 }, { hi: 5, lo: -15, up: 7, dn: 6.5 }, { hi: 29, lo: -15, up: 6, dn: 6.5 }];
 
 const c01 = x => Math.max(0, Math.min(1, x)), lerp = (a, b, k) => a + (b - a) * k, smooth = x => { x = c01(x); return x * x * (3 - 2 * x); };
 const bez = (x1, y1, x2, y2) => {
@@ -39,13 +39,13 @@ export function swing(svg) {
     const u = t >= SWING.dur - LEAD ? t - SWING.dur + LEAD : t + LEAD, ring = smooth(u / 0.3) * (1 - smooth((u - 0.76) / 0.44)), an = -2 * Math.PI * spin(u / SPIN), ca = Math.cos(an), sa = Math.sin(an);
     const k1 = seg(t, 0.72, 1.5, IN), k2 = seg(t, 1.96, 2.66, OUT), k = k2 > 0 ? k2 : k1, turn = ((k1 + k2) * Math.PI) / 2, sin = Math.sin(turn), cos = Math.cos(turn), side = Math.abs(sin);
     const arc = Math.sin(Math.PI * k), yaw = (k2 > 0 ? -0.34 : 0.42) * arc ** 1.2, zoom = lerp(1.42, 1.08, smooth(side)) + (k2 > 0 ? 0.02 : 0.08) * arc, depth = (4 * sin * sin * cos * cos) / 110;
-    const wick = seg(t, 1.14, 1.46, EXPO) * (1 - seg(t, 1.9, 2.1, SHARP)), tick = TICK * seg(t, 1.6, 1.84, EXPO), light = smooth((side - 0.5) / 0.5);
+    const wick = seg(t, 1.14, 1.46, EXPO) * (1 - seg(t, 1.9, 2.1, SHARP)), light = smooth((side - 0.5) / 0.5);
     const cam = (x, y, a) => { // x across, y up while they are dots, a along the candle
       a -= 2 * side; const up = y * Math.abs(cos) + a * sin, to = a * cos - y * sin * Math.sign(cos), g = zoom / (1 - (to * Math.cos(yaw) - x * Math.sin(yaw)) * depth);
       return [(x * Math.cos(yaw) + to * Math.sin(yaw)) * g, -up * g];
     };
     parts.forEach((P, i) => {
-      const r = RODS[i], X = lerp(slot(i), RADIUS * Math.cos(AT[i]), ring), Y = lerp(0, RADIUS * Math.sin(AT[i]), ring), x = X * ca - Y * sa, y = X * sa + Y * ca, hi = r.hi + (i === 2 ? tick : 0);
+      const r = RODS[i], X = lerp(slot(i), RADIUS * Math.cos(AT[i]), ring), Y = lerp(0, RADIUS * Math.sin(AT[i]), ring), x = X * ca - Y * sa, y = X * sa + Y * ca, hi = r.hi;
       const end = (a, rad) => RING.map(([p, q]) => cam(x + (rad * p + a * TAN * side), y + rad * q, a)), top = end(hi, DOT / 2), bot = end(r.lo, DOT / 2), up = cos >= 0;
       const a = cam(x + r.lo * TAN * side, y, r.lo), b = cam(x + hi * TAN * side, y, hi), [F, N] = up ? [a, b] : [b, a], long = Math.hypot(F[0] - N[0], F[1] - N[1]) > 0.5;
       P.cap.setAttribute("d", d(up ? top : bot)); P.side.setAttribute("d", side > 0.004 ? d(hull([...top, ...bot])) : "");
