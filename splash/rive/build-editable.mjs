@@ -202,7 +202,7 @@ const pngs = await page.evaluate(async ({ list, s, font }) => {
 }, { list: used, s: SHARPNESS, font: fs.readFileSync(path.join(HERE, "fonts/Geist-Medium.ttf")).toString("base64") });
 await browser.close(); used.forEach((o, i) => fs.writeFileSync(path.join(OUT, "prices", `${o.text}.png`), Buffer.from(pngs[i], "base64")));
 fs.writeFileSync(path.join(OUT, "scene.rml"), `<Rive version="1" kind="fragment">\n${xml(board)}\n${used.map(o => xml(el("ImageAsset", { file: `prices/${o.text}.png`, name: `price ${o.text}`, id: assets.get(o) }))).join("\n")}\n</Rive>\n`);
-fs.writeFileSync(path.join(OUT, "rive.yaml"), `name: Nine Chart Run\nmain: Nine Chart Run\n`);
+if (!fs.existsSync(path.join(OUT, "rive.yaml"))) fs.writeFileSync(path.join(OUT, "rive.yaml"), `name: Nine Chart Run\nmain: Nine Chart Run\n`);
 const dump = process.argv.includes("--keys") ? [...keyed].map(([id, p]) => `${(names.get(id) || "Show Login").padEnd(20)} ${p.map(([n, k]) => `${n}:${k.map(q => q[0]).join(",")}`).join("  ")}`).join("\n") : "";
 console.log(`${keyed.size} animated objects, ${keyCount} keys, ${END} frames`); if (dump) console.log(dump);
 if (process.argv.includes("--check")) { // distance from the true projection, and hitches: where speed changes more sharply than in the original
