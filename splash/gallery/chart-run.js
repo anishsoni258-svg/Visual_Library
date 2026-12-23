@@ -3,8 +3,8 @@
 // Usage: const s = mount(hostElement); s.draw(0.8);
 
 const W = 360, H = 800, BG = [6, 8, 9], WHITE = [255, 255, 255];
-export const MONO = { up: [255, 255, 255], down: [134, 137, 141], haze: 0.075 };      // default: rising white, falling grey
-export const MARKET = { up: [18, 214, 107], down: [255, 59, 48], haze: 0.17 };        // alternative: green and red
+export const MONO = { up: [255, 255, 255], down: [134, 137, 141], haze: 0.075 };      // alternative: rising white, falling grey
+export const MARKET = { up: [18, 214, 107], down: [255, 59, 48], haze: 0.17 };        // default: green and red
 const TAN = Math.tan((9.9 * Math.PI) / 180);          // the logo's italic angle; every candle keeps it
 
 /* ---------- easing ---------- */
@@ -162,7 +162,7 @@ export function mount(host, opts = {}) {
   const canvas = document.createElement("canvas"); canvas.setAttribute("aria-hidden", "true"); Object.assign(canvas.style, { display: "block", width: "100%", height: "100%" }); host.prepend(canvas);
   const ctx = canvas.getContext("2d", { alpha: false });
   const pool = [], sheet = () => { const c = pool.pop() || document.createElement("canvas"); if (c.width !== canvas.width) { c.width = canvas.width; c.height = canvas.height; } return c; };
-  let lastT = 0, colors = opts.colors || MONO, limit = 16, prev = 0, slow = 0;
+  let lastT = 0, colors = opts.colors || MARKET, limit = 16, prev = 0, slow = 0;
   const again = () => draw(lastT), actions = load("login-actions.webp", again), status = load("login-status.webp", again);
   const draw = t => {
     lastT = t;
@@ -193,5 +193,5 @@ export function mount(host, opts = {}) {
     });
     if (status.complete && status.naturalWidth) ctx.drawImage(status, 0, 0, W, 40);
   };
-  return { el: canvas, draw, ready: RUN.ready, setColors(c) { colors = c || MONO; draw(lastT); } };
+  return { el: canvas, draw, ready: RUN.ready, setColors(c) { colors = c || MARKET; draw(lastT); } };
 }
