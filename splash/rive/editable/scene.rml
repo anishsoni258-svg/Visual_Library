@@ -24,8 +24,8 @@
                         </Fill>
                     </Shape>
                 </Node>
-                <Shape x="-420" y="0" rotation="0" opacity="0" name="Opening line" id="0:92">
-                    <Rectangle width="316" height="0.75" originX="0" name="Length" id="0:93"/>
+                <Shape y="0" rotation="0" opacity="0" name="Opening line" id="0:92">
+                    <Rectangle x="-420" width="316" height="0.75" originX="0" name="Length" id="0:93"/>
                     <Fill name="Fill" id="0:180">
                         <SolidColor colorValue="CCFFFFFF" name="Colour" id="0:181"/>
                     </Fill>

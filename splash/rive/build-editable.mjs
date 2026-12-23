@@ -145,7 +145,7 @@ const hair = (name, id, props, x0, x1, thick, alpha) => el("Shape", { ...props, 
 const openId = newId(), openLen = newId(), lightId = newId(), lineEnd = Math.round(F(0.6)), f0 = Math.round(F(0.36));
 key(openLen, "width", [[first, 316, E.glide], [f0, 550, E.soft], [lineEnd, 900, "hold"]]); key(openId, "opacity", [[0, 0, "hold"], [first, 1, "hold"], [Math.round(F(0.32)), 1, E.soft], [lineEnd, 0, "hold"]]);
 const openRot = fit(openId, { rotation: [frames.map(f => slope(f, 0)), col(() => 260)] }, first, lineEnd, 6);
-const opening = el("Shape", { x: CANDLES[0].x - 420, y: 0, ...openRot, opacity: 0, name: "Opening line", id: openId }, [el("Rectangle", { width: 316, height: 0.75, originX: 0, name: "Length", id: openLen }), fill(hex([255, 255, 255], 0.8))]);
+const opening = el("Shape", { x: CANDLES[0].x, y: 0, ...openRot, opacity: 0, name: "Opening line", id: openId }, [el("Rectangle", { x: -420, width: 316, height: 0.75, originX: 0, name: "Length", id: openLen }), fill(hex([255, 255, 255], 0.8))]);
 key(lightId, "x", [[first, CANDLES[0].x - 104, E.glide], [f0, CANDLES[0].x + 130, "hold"]]); key(lightId, "opacity", [[0, 0, "hold"], [first, 1, "hold"], [f0, 0, "hold"]]);
 const light = node("Light", { id: lightId, x: CANDLES[0].x - 104, y: 0, opacity: 0 }, [
   el("Shape", { name: "Core" }, [el("Ellipse", { width: 2.8, height: 2.8, name: "Size" }), fill("FFFFFFFF")]),
