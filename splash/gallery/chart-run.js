@@ -1,4 +1,5 @@
-// Nine: "Chart run" splash. The camera rides a live candlestick chart, then the last three candles become the N.
+// Nine: "Chart run" splash. A blank screen, a price line draws across, the first candle drops from it. The camera
+// rides the chart, then the last three candles become the N.
 // Canvas 2D with a real perspective camera and accumulated motion blur. draw(t) is a pure function of time in seconds.
 // Usage: const s = mount(hostElement); s.draw(0.8);
 
@@ -17,13 +18,13 @@ const bez = (x1, y1, x2, y2) => {
   return x => { if (x <= 0) return 0; if (x >= 1) return 1; let lo = 0, hi = 1, t = x; for (let i = 0; i < 20; i++) { t = (lo + hi) / 2; if (sx(t) < x) lo = t; else hi = t; } return sy(t); };
 };
 const EXPO = bez(0.16, 1, 0.3, 1), SHARP = bez(0.76, 0, 0.24, 1), SOFT = bez(0.45, 0, 0.55, 1), LAND = bez(0.5, 0, 0.1, 1);
-const AWAY = bez(0.6, 0, 1, 0.7);
+const AWAY = bez(0.6, 0, 1, 0.7), GLIDE = bez(0.3, 0.2, 0.6, 0.9);
 const seg = (t, a, b, ease) => ease(c01((t - a) / (b - a)));
 
 /* ---------- the chart: a fall, a turn, a run ---------- */
 const STEP = 52, BODY = 30, WICK = 4.5;
-const MOVES = [-84, -116, -72, -104, 22, -112, -36, 58, -20, 88, 66, 128, 196, 310];
-const WICKS = [[14, 8], [10, 6], [8, 10], [6, 12], [16, 34], [22, 8], [20, 10], [10, 14], [22, 16], [10, 12], [12, 18], [10, 8], [12, 8], [14, 10]]; // above, below
+const MOVES = [-96, -128, -108, -36, 58, -20, 96, 128, 196, 310];
+const WICKS = [[0, 8], [10, 6], [16, 12], [20, 10], [10, 14], [22, 16], [10, 12], [10, 8], [12, 8], [14, 10]]; // above, below
 // Spacing allows for the italic lean, so the gap between neighbours stays even however tall they get.
 const CANDLES = []; { let p = 0, x = 0; MOVES.forEach((m, i) => { if (i) x += STEP + ((m + MOVES[i - 1]) / 2) * TAN; CANDLES.push({ x, o: p, c: p + m, up: m > 0, wt: WICKS[i][0], wb: WICKS[i][1] }); p += m; }); }
 const LAST = CANDLES[CANDLES.length - 1];
@@ -37,26 +38,28 @@ const N_DIAG = [[18.52, 0], [27.75, 0], [57.24, 60], [56.35, 65.33], [46.71, 65.
 const MID = [[0, -1], [0, 1], [60, 1], [65.33, 1], [65.33, -1], [6.05, -1]].map(([y, s]) => [NC[0] + (NC[1] - y) * TAN + s * 6.065, y]);
 
 /* ---------- timing ---------- */
-export const RUN = { end: 1.0, lock: 1.56, ready: 1.96 };
-const lead = t => Math.min(CANDLES.length, 2.5 + 8.6 * t + 2.9 * t * t);   // how many candles have printed; speeds up
+export const RUN = { line: 0.12, first: 0.24, end: 1.07, lock: 1.63, ready: 1.96 }; // blank until `line`
+const printed = t => { const d = Math.max(0, t - RUN.first); return 8.8 * d + 3.91 * d * d; };   // candles printed so far; speeds up
+const lead = t => Math.min(CANDLES.length, printed(t));
 const grown = (i, n) => c01((n - i) * 1.2);
 const xAt = n => { const i = Math.max(0, Math.min(CANDLES.length - 2, Math.floor(n))); return lerp(CANDLES[i].x, CANDLES[i + 1].x, n - i); };
 const priceAt = n => { const i = Math.min(CANDLES.length - 1, Math.floor(n)), c = CANDLES[i]; return n >= CANDLES.length ? LAST.c : lerp(c.o, c.c, grown(i, n)); };
 
 // The camera is a damped follower, so it lags the price a little. Simulated once, then read back by time.
 const DT = 1 / 240, PRE = 0.5, TRACK = [];
-{ let y = priceAt(lead(0)) + 40, v = 0; const w = 15;
+{ let y = priceAt(0), v = 0; const w = 15;
   for (let t = -PRE; t <= 2.6; t += DT) { const target = priceAt(lead(Math.max(0, t))); v += (w * w * (target - y) - 2 * w * v) * DT; y += v * DT; TRACK.push(y); } }
 const followY = t => { const f = Math.max(0, Math.min(TRACK.length - 1.001, (t + PRE) / DT)), i = Math.floor(f); return lerp(TRACK[i], TRACK[i + 1], f - i); };
 
 const camera = t => {
-  const m = Math.min(t, 1.08), n = 2.5 + 8.6 * m + 2.9 * m * m;
-  const turn = seg(t, 0.16, 0.56, SOFT), rise = seg(t, 0.56, 0.98, SOFT), land = seg(t, 0.99, RUN.lock, LAND), flat = 1 - land;
+  const n = printed(Math.min(t, 1.15));
+  const wake = seg(t, 0.17, 0.62, SOFT); // from a flat line to a 3D chart
+  const turn = seg(t, 0.4, 0.76, SOFT), rise = seg(t, 0.7, 1.05, SOFT), land = seg(t, 1.06, RUN.lock, LAND), flat = (1 - land) * wake;
   const three = (a, b, c) => lerp(lerp(a, b, turn), c, rise); // falling, turning, running
   return {
-    x: lerp(xAt(n - 1) + three(-14, -8, -6), NCW[0], land), y: lerp(followY(t) + three(16, -6, 46), NCW[1], land),
+    x: lerp(lerp(CANDLES[0].x, xAt(n - 1) + three(-14, -8, -6), wake), NCW[0], land), y: lerp(followY(t) + three(16, -6, 46) * wake, NCW[1], land),
     yaw: three(0.78, 0.46, 0.62) * flat, pitch: three(-0.2, 0.04, 0.42) * flat, roll: three(0.08, 0, -0.07) * flat,
-    zoom: lerp(three(1.34, 1.86, 1.3), 1.5 / K, land), sy: lerp(three(400, 430, 360), 305, land), depth: 13 * flat
+    zoom: lerp(lerp(1.9, three(1.34, 1.86, 1.3), wake), 1.5 / K, land), sy: lerp(three(400, 430, 360), 305, land), depth: 13 * flat
   };
 };
 
@@ -73,11 +76,21 @@ const projector = cam => {
 
 /* ---------- floating prices at different depths ---------- */
 const rnd = (() => { let s = 9; return () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646; })();
-const NOTES = Array.from({ length: 46 }, (_, i) => {
-  const x = -260 + (i / 46) * 1250 + rnd() * 90, near = i % 6 === 0, z = near ? -190 - rnd() * 90 : 120 + rnd() * 620;
-  const at = priceAt(Math.max(0, Math.min(13.9, x / STEP)));
+const SPREAD = Array.from({ length: 46 }, (_, i) => {
+  const x = -260 + (i / 46) * (LAST.x + 500) + rnd() * 90, near = i % 6 === 0, z = near ? -190 - rnd() * 90 : 120 + rnd() * 620;
+  const at = priceAt(Math.max(0, Math.min(CANDLES.length - 0.1, x / STEP)));
   return { x, y: at + (rnd() - 0.45) * 760, z, near, size: near ? 26 : 15 + rnd() * 9, blur: near ? 7 : 0.6 + Math.min(4, z / 170), a: near ? 0.2 : 0.42 - z / 2400, text: (900 + rnd() * 98).toFixed(2) };
 });
+// where two prices would overlap as the camera rides past, keep the nearer, brighter one
+const NOTES = []; {
+  const VIEWS = Array.from({ length: 26 }, (_, i) => { const cam = camera(0.3 + i * 0.04); return [cam, projector(cam)]; });
+  const boxes = o => VIEWS.map(([cam, P]) => { const p = P(o.x, o.y, o.z); if (!p || p[0] < -60 || p[0] > W + 60 || p[1] < -40 || p[1] > H + 40) return null; const k = (D / p[2]) * cam.zoom; return [p[0], p[1], o.text.length * o.size * 0.28 * k, o.size * 0.45 * k]; });
+  const kept = [];
+  [...SPREAD].sort((a, b) => a.z - b.z).forEach(o => {
+    const mine = boxes(o), clash = !o.near && kept.some(k => k.some((b, i) => b && mine[i] && Math.abs(b[0] - mine[i][0]) < b[2] + mine[i][2] && Math.abs(b[1] - mine[i][1]) < b[3] + mine[i][3]));
+    if (!clash) { NOTES.push(o); if (!o.near) kept.push(mine); }
+  });
+}
 const sprites = new Map();
 const sprite = n => { // blurred text through a shadow, which every browser supports
   if (sprites.has(n)) return sprites.get(n);
@@ -99,12 +112,13 @@ const slab = (g, P, shape, color, depth) => { // a flat face with a darker side,
 };
 const bodyAt = (x, y0, y1, w, mid) => [[x + (y1 - mid) * TAN - w / 2, y1], [x + (y1 - mid) * TAN + w / 2, y1], [x + (y0 - mid) * TAN + w / 2, y0], [x + (y0 - mid) * TAN - w / 2, y0]];
 
+const air = t => seg(t, 0.2, 0.56, SOFT) * (1 - seg(t, 1.09, 1.47, SOFT)); // haze, grid and prices: none on the blank screen, none behind the N
 const scene = (g, t, colors, now = t) => { // now: the frame time, for edges that must stay sharp
-  const cam = camera(t), P = projector(cam), n = lead(t), calm = 1 - seg(t, 1.02, 1.4, SOFT);
+  const cam = camera(t), P = projector(cam), n = lead(t), calm = air(t);
   g.fillStyle = rgb(BG); g.fillRect(-4, -4, W + 8, H + 8);
   // haze follows the mood: red on the way down, green on the way up, gone when the N lands
   if (calm > 0.01) {
-    const mood = seg(t, 0.34, 0.74, SOFT), c = mix(colors.down, colors.up, mood), hx = lerp(330, 300, mood), hy = lerp(180, 620, mood);
+    const mood = seg(t, 0.56, 0.88, SOFT), c = mix(colors.down, colors.up, mood), hx = lerp(330, 300, mood), hy = lerp(180, 620, mood);
     const r = g.createRadialGradient(hx, hy, 0, hx, hy, 520); r.addColorStop(0, rgb(c, colors.haze * calm)); r.addColorStop(1, rgb(c, 0)); g.fillStyle = r; g.fillRect(0, 0, W, H);
     // price lines behind the chart give the camera something to move against
     g.lineWidth = 1; const y0 = Math.floor((cam.y - 700) / 90) * 90;
@@ -116,33 +130,41 @@ const scene = (g, t, colors, now = t) => { // now: the frame time, for edges tha
   // the run. When the N lands every candle is pulled up into its own close and disappears.
   CANDLES.forEach((c, i) => {
     const k = grown(i, n); if (k <= 0) return;
-    const gone = seg(t, 0.98 + i * 0.012, 1.13 + i * 0.012, AWAY); if (gone >= 1) return;
+    const gone = seg(t, 1.05 + i * 0.012, 1.2 + i * 0.012, AWAY); if (gone >= 1) return;
     const close = lerp(c.o, c.c, k), open = lerp(c.o, close, gone), lo = Math.min(open, close), hi = Math.max(open, close), mid = (c.o + c.c) / 2, w = k * (1 - gone), col = c.up ? colors.up : colors.down;
     slab(g, P, bodyAt(c.x, lo - c.wb * w, hi + c.wt * w, WICK, mid), mix(col, BG, 0.35), 0);
     slab(g, P, bodyAt(c.x, lo, gone > 0 ? hi : Math.max(hi, lo + 3), BODY, mid), col, cam.depth);
   });
 
-  // live price line at the newest close
-  if (t < 1.2) { const y = priceAt(n), a = P(cam.x - 500, y, 0), b = P(cam.x + 420, y, 0), k = 1 - seg(t, 0.98, 1.16, SOFT); if (a && b) { g.strokeStyle = `rgba(255,255,255,${0.2 * k})`; g.lineWidth = 1; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); } }
+  // the opening line. A point of light draws it across the blank screen; the first candle hangs from it.
+  if (t > RUN.line && t < 0.62) {
+    const sweep = seg(t, RUN.line, 0.36, GLIDE), a = P(cam.x - 420, 0, 0), tip = P(CANDLES[0].x + (sweep < 1 ? lerp(-104, 130, sweep) : 420), 0, 0);
+    if (a && tip) {
+      g.strokeStyle = rgb(WHITE, 0.8 * (1 - seg(t, 0.32, 0.6, SOFT))); g.lineWidth = 1.25; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(tip[0], tip[1]); g.stroke();
+      if (sweep < 1) { const r = g.createRadialGradient(tip[0], tip[1], 0, tip[0], tip[1], 30); r.addColorStop(0, rgb(WHITE, 0.55)); r.addColorStop(0.35, rgb(WHITE, 0.14)); r.addColorStop(1, rgb(WHITE, 0)); g.fillStyle = r; g.fillRect(tip[0] - 30, tip[1] - 30, 60, 60); g.fillStyle = "#fff"; g.beginPath(); g.arc(tip[0], tip[1], 2.6, 0, 7); g.fill(); }
+    }
+  }
+  // then a fainter line rides the newest close
+  if (t > 0.4 && t < 1.23) { const y = priceAt(n), a = P(cam.x - 500, y, 0), b = P(cam.x + 420, y, 0); if (a && b) { g.strokeStyle = rgb(WHITE, 0.2 * seg(t, 0.4, 0.62, SOFT) * (1 - seg(t, 1.05, 1.23, SOFT))); g.lineWidth = 1; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); } }
 
   // the last three candles are the N: up, down, up
   mark(g, P, t, cam.depth, colors.up, colors.down);
   // locked: a white line wipes up through it and the colour is gone
-  const wipe = seg(now, 1.46, 1.64, SHARP);
+  const wipe = seg(now, 1.52, 1.68, SHARP);
   if (wipe > 0) { const y = lerp(306 + 52, 306 - 52, wipe); g.save(); g.beginPath(); g.rect(0, y, W, H); g.clip(); mark(g, P, t, 0, WHITE, WHITE); g.restore(); }
   notes(true);
 };
 
 const mark = (g, P, t, depth, up, down) => {
-  const l = seg(t, 0.99, 1.15, EXPO), d = seg(t, 1.07, 1.26, EXPO), r = seg(t, 1.15, 1.36, EXPO), lean = seg(t, 1.2, 1.46, SHARP), N = a => a.map(nw);
+  const l = seg(t, 1.06, 1.22, EXPO), d = seg(t, 1.14, 1.33, EXPO), r = seg(t, 1.22, 1.43, EXPO), lean = seg(t, 1.27, 1.52, SHARP), N = a => a.map(nw);
   if (d > 0) slab(g, P, N(MID.map((m, i) => { const y = m[1] * d; const q = [NC[0] + (NC[1] - y) * TAN + (m[0] - (NC[0] + (NC[1] - m[1]) * TAN)), y]; return [lerp(q[0], N_DIAG[i][0], lean), lerp(q[1], N_DIAG[i][1], lean)]; })), down, depth);
   if (l > 0) {
-    const y = lerp(65.33, 28.25, l), e = (65.33 - y) / 37.08, wk = seg(t, 1.05, 1.26, EXPO), yw = lerp(28.6, 0, wk), f = (28.25 - yw) / 28.25;
+    const y = lerp(65.33, 28.25, l), e = (65.33 - y) / 37.08, wk = seg(t, 1.12, 1.33, EXPO), yw = lerp(28.6, 0, wk), f = (28.25 - yw) / 28.25;
     if (wk > 0) slab(g, P, N([[lerp(11.44, 16.46, f), yw], [lerp(13.52, 18.52, f), yw], [13.46, 28.6], [11.38, 28.6]]), up, 0);
     slab(g, P, N([[6.49 * e, y], [lerp(12.17, 18.62, e), y], [12.17, 65.33], [0, 65.33]]), up, depth);
   }
   if (r > 0) {
-    const y = lerp(37.12, 0, r), e = (37.12 - y) / 37.12, wk = seg(t, 1.19, 1.42, EXPO), yw = lerp(36.8, 65.33, wk), f = (yw - 37.12) / 28.21;
+    const y = lerp(37.12, 0, r), e = (37.12 - y) / 37.12, wk = seg(t, 1.26, 1.48, EXPO), yw = lerp(36.8, 65.33, wk), f = (yw - 37.12) / 28.21;
     if (wk > 0) slab(g, P, N([[61.11, 36.8], [63.18, 36.8], [lerp(63.13, 58.36, f), yw], [lerp(61.06, 56.35, f), yw]]), up, 0);
     slab(g, P, N([[lerp(56, 62.69, e), y], [lerp(68.12, 74.86, e), y], [68.12, 37.12], [56, 37.12]]), up, depth);
   }
@@ -172,7 +194,7 @@ export function mount(host, opts = {}) {
     // if a device can't keep up, spend less on blur rather than dropping frames
     const now = performance.now(), gap = now - prev; prev = now; slow = gap > 24 && gap < 80 ? slow + 1 : 0; if (slow > 6) { limit = Math.max(4, limit - 3); slow = 0; }
     // motion blur: average several moments inside one shutter. Fast frames get more samples, still frames get one.
-    const shutter = 0.011, a = camera(t), b = camera(t + shutter), moved = t > 1.6 ? 0 : Math.hypot((b.x - a.x) * a.zoom, (b.y - a.y) * a.zoom) + Math.abs(b.zoom - a.zoom) * 300 + Math.abs(priceAt(lead(t + shutter)) - priceAt(lead(t))) * a.zoom + (t > 0.98 && t < 1.42 ? 16 : 6);
+    const shutter = 0.011, a = camera(t), b = camera(t + shutter), moved = t > 1.68 || t + shutter < RUN.line ? 0 : Math.hypot((b.x - a.x) * a.zoom, (b.y - a.y) * a.zoom) + Math.abs(b.zoom - a.zoom) * 300 + Math.abs(priceAt(lead(t + shutter)) - priceAt(lead(t))) * a.zoom + (t < 0.4 || (t > 1.05 && t < 1.52) ? 16 : 6);
     const want = Math.min(opts.samples || limit, moved / (opts.samples ? 0.7 : 1.8)), count = 2 ** Math.max(0, Math.round(Math.log2(want)));
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     if (count === 1) { ctx.setTransform(s, 0, 0, s, 0, 0); scene(ctx, t, colors); }
@@ -184,7 +206,7 @@ export function mount(host, opts = {}) {
         levels[l] = c; if (i === count - 1) { ctx.drawImage(c, 0, 0); pool.push(c); }
       }
     }
-    const haze = 1 - seg(t, 1.02, 1.4, SOFT);
+    const haze = air(t);
     if (haze > 0.01) { ctx.globalAlpha = 0.032 * haze; ctx.fillStyle = grain(ctx); ctx.fillRect(0, 0, px, ph); ctx.globalAlpha = 1; } // hides banding in the dark gradient
     ctx.setTransform(s, 0, 0, s, 0, 0);
     if (actions.complete && actions.naturalWidth) ROWS.forEach(([y0, y1], i) => {
