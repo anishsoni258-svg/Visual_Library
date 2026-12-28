@@ -487,59 +487,33 @@
                     </Node>
                 </Node>
                 <Node x="304.92899" y="-173.2966" scaleX="0.53219998" scaleY="0.52749997" opacity="0" name="Prices middle" id="0:96">
-                    <Node name="Prices middle dark" id="0:2008">
-                        <Image assetId="0:97" x="481.80179" y="-297.66711" scaleX="0.96420002" scaleY="0.96420002" opacity="0.34470001" name="Price 927.49 dark" id="0:98"/>
-                        <Image assetId="0:99" x="399.59161" y="-866.36603" scaleX="0.80299997" scaleY="0.80299997" opacity="0.34029999" name="Price 951.68 dark" id="0:100"/>
-                        <Image assetId="0:101" x="176.09911" y="214.46339" scaleX="0.8513" scaleY="0.8513" opacity="0.32890001" name="Price 960.16 dark" id="0:102"/>
-                        <Image assetId="0:103" x="375.5264" y="-342.39279" scaleX="0.83179998" scaleY="0.83179998" opacity="0.32449999" name="Price 978.19 dark" id="0:104"/>
-                        <Image assetId="0:105" x="484.6962" y="-965.5719" scaleX="0.76770002" scaleY="0.76770002" opacity="0.3233" name="Price 945.06 dark" id="0:106"/>
-                        <Image assetId="0:107" x="100.6169" y="22.537701" scaleX="0.70349997" scaleY="0.70349997" opacity="0.3193" name="Price 961.35 dark" id="0:108"/>
-                        <Image assetId="0:109" x="4.7918" y="174.9948" scaleX="0.63169998" scaleY="0.63169998" opacity="0.2956" name="Price 949.39 dark" id="0:110"/>
-                        <Image assetId="0:111" x="228.86971" y="32.279099" scaleX="0.74599999" scaleY="0.74599999" opacity="0.29319999" name="Price 958.63 dark" id="0:112"/>
-                        <Image assetId="0:113" x="786.38458" y="-306.8259" scaleX="0.78619999" scaleY="0.78619999" opacity="0.26089999" name="Price 986.66 dark" id="0:114"/>
-                        <Image assetId="0:115" x="417.16501" y="499.6637" scaleX="0.77100003" scaleY="0.77100003" opacity="0.2561" name="Price 984.07 dark" id="0:116"/>
-                        <Image assetId="0:117" x="-73.216103" y="-75.403603" scaleX="0.50929999" scaleY="0.50929999" opacity="0.2534" name="Price 930.49 dark" id="0:118"/>
-                    </Node>
-                    <Node opacity="0" name="Prices middle light" id="0:2009">
-                        <Image assetId="0:2010" x="481.80179" y="-297.66711" scaleX="0.96420002" scaleY="0.96420002" opacity="0.34470001" name="Price 927.49 light" id="0:2011"/>
-                        <Image assetId="0:2012" x="399.59161" y="-866.36603" scaleX="0.80299997" scaleY="0.80299997" opacity="0.34029999" name="Price 951.68 light" id="0:2013"/>
-                        <Image assetId="0:2014" x="176.09911" y="214.46339" scaleX="0.8513" scaleY="0.8513" opacity="0.32890001" name="Price 960.16 light" id="0:2015"/>
-                        <Image assetId="0:2016" x="375.5264" y="-342.39279" scaleX="0.83179998" scaleY="0.83179998" opacity="0.32449999" name="Price 978.19 light" id="0:2017"/>
-                        <Image assetId="0:2018" x="484.6962" y="-965.5719" scaleX="0.76770002" scaleY="0.76770002" opacity="0.3233" name="Price 945.06 light" id="0:2019"/>
-                        <Image assetId="0:2020" x="100.6169" y="22.537701" scaleX="0.70349997" scaleY="0.70349997" opacity="0.3193" name="Price 961.35 light" id="0:2021"/>
-                        <Image assetId="0:2022" x="4.7918" y="174.9948" scaleX="0.63169998" scaleY="0.63169998" opacity="0.2956" name="Price 949.39 light" id="0:2023"/>
-                        <Image assetId="0:2024" x="228.86971" y="32.279099" scaleX="0.74599999" scaleY="0.74599999" opacity="0.29319999" name="Price 958.63 light" id="0:2025"/>
-                        <Image assetId="0:2026" x="786.38458" y="-306.8259" scaleX="0.78619999" scaleY="0.78619999" opacity="0.26089999" name="Price 986.66 light" id="0:2027"/>
-                        <Image assetId="0:2028" x="417.16501" y="499.6637" scaleX="0.77100003" scaleY="0.77100003" opacity="0.2561" name="Price 984.07 light" id="0:2029"/>
-                        <Image assetId="0:2030" x="-73.216103" y="-75.403603" scaleX="0.50929999" scaleY="0.50929999" opacity="0.2534" name="Price 930.49 light" id="0:2031"/>
+                    <Node name="Prices middle theme" id="0:2008">
+                        <Image assetId="0:97" x="481.80179" y="-297.66711" scaleX="0.96420002" scaleY="0.96420002" opacity="0.34064001" name="Price 927.49" id="0:98"/>
+                        <Image assetId="0:99" x="399.59161" y="-866.36603" scaleX="0.80299997" scaleY="0.80299997" opacity="0.33629999" name="Price 951.68" id="0:100"/>
+                        <Image assetId="0:101" x="176.09911" y="214.46339" scaleX="0.8513" scaleY="0.8513" opacity="0.33406001" name="Price 960.16" id="0:102"/>
+                        <Image assetId="0:103" x="375.5264" y="-342.39279" scaleX="0.83179998" scaleY="0.83179998" opacity="0.29841" name="Price 978.19" id="0:104"/>
+                        <Image assetId="0:105" x="484.6962" y="-965.5719" scaleX="0.76770002" scaleY="0.76770002" opacity="0.34834" name="Price 945.06" id="0:106"/>
+                        <Image assetId="0:107" x="100.6169" y="22.537701" scaleX="0.70349997" scaleY="0.70349997" opacity="0.30897" name="Price 961.35" id="0:108"/>
+                        <Image assetId="0:109" x="4.7918" y="174.9948" scaleX="0.63169998" scaleY="0.63169998" opacity="0.29821" name="Price 949.39" id="0:110"/>
+                        <Image assetId="0:111" x="228.86971" y="32.279099" scaleX="0.74599999" scaleY="0.74599999" opacity="0.25353" name="Price 958.63" id="0:112"/>
+                        <Image assetId="0:113" x="786.38458" y="-306.8259" scaleX="0.78619999" scaleY="0.78619999" opacity="0.2077" name="Price 986.66" id="0:114"/>
+                        <Image assetId="0:115" x="417.16501" y="499.6637" scaleX="0.77100003" scaleY="0.77100003" opacity="0.23375" name="Price 984.07" id="0:116"/>
+                        <Image assetId="0:117" x="-73.216103" y="-75.403603" scaleX="0.50929999" scaleY="0.50929999" opacity="0.22086" name="Price 930.49" id="0:118"/>
                     </Node>
                 </Node>
                 <Node x="387.06171" y="-244.0721" scaleX="0.44839999" scaleY="0.44440001" opacity="0" name="Prices far" id="0:119">
-                    <Node name="Prices far dark" id="0:2032">
-                        <Image assetId="0:120" x="349.7276" y="232.097" scaleX="0.8976" scaleY="0.8976" opacity="0.2414" name="Price 959.80 dark" id="0:121"/>
-                        <Image assetId="0:122" x="683.2113" y="-832.89423" scaleX="0.73269999" scaleY="0.73269999" opacity="0.2233" name="Price 920.24 dark" id="0:123"/>
-                        <Image assetId="0:124" x="241.5542" y="353.34" scaleX="0.82690001" scaleY="0.82690001" opacity="0.2218" name="Price 981.90 dark" id="0:125"/>
-                        <Image assetId="0:126" x="-65.684601" y="-385.49481" scaleX="0.62529999" scaleY="0.62529999" opacity="0.2086" name="Price 979.15 dark" id="0:127"/>
-                        <Image assetId="0:128" x="468.90451" y="-261.63989" scaleX="0.7385" scaleY="0.7385" opacity="0.19859999" name="Price 958.28 dark" id="0:129"/>
-                        <Image assetId="0:130" x="-68.223602" y="-273.6702" scaleX="0.59200001" scaleY="0.59200001" opacity="0.17820001" name="Price 972.91 dark" id="0:131"/>
-                        <Image assetId="0:132" x="577.31079" y="-337.23419" scaleX="0.69809997" scaleY="0.69809997" opacity="0.1768" name="Price 939.55 dark" id="0:133"/>
-                        <Image assetId="0:134" x="502.3952" y="-794.15002" scaleX="0.59359998" scaleY="0.59359998" opacity="0.14659999" name="Price 917.67 dark" id="0:135"/>
-                        <Image assetId="0:136" x="452.40161" y="78.696098" scaleX="0.69319999" scaleY="0.69319999" opacity="0.14560001" name="Price 946.29 dark" id="0:137"/>
-                        <Image assetId="0:138" x="44.334301" y="-296.10449" scaleX="0.55849999" scaleY="0.55849999" opacity="0.1303" name="Price 913.72 dark" id="0:139"/>
-                        <Image assetId="0:140" x="669.3205" y="-669.76868" scaleX="0.59820002" scaleY="0.59820002" opacity="0.1295" name="Price 987.13 dark" id="0:141"/>
-                    </Node>
-                    <Node opacity="0" name="Prices far light" id="0:2033">
-                        <Image assetId="0:2034" x="349.7276" y="232.097" scaleX="0.8976" scaleY="0.8976" opacity="0.2414" name="Price 959.80 light" id="0:2035"/>
-                        <Image assetId="0:2036" x="683.2113" y="-832.89423" scaleX="0.73269999" scaleY="0.73269999" opacity="0.2233" name="Price 920.24 light" id="0:2037"/>
-                        <Image assetId="0:2038" x="241.5542" y="353.34" scaleX="0.82690001" scaleY="0.82690001" opacity="0.2218" name="Price 981.90 light" id="0:2039"/>
-                        <Image assetId="0:2040" x="-65.684601" y="-385.49481" scaleX="0.62529999" scaleY="0.62529999" opacity="0.2086" name="Price 979.15 light" id="0:2041"/>
-                        <Image assetId="0:2042" x="468.90451" y="-261.63989" scaleX="0.7385" scaleY="0.7385" opacity="0.19859999" name="Price 958.28 light" id="0:2043"/>
-                        <Image assetId="0:2044" x="-68.223602" y="-273.6702" scaleX="0.59200001" scaleY="0.59200001" opacity="0.17820001" name="Price 972.91 light" id="0:2045"/>
-                        <Image assetId="0:2046" x="577.31079" y="-337.23419" scaleX="0.69809997" scaleY="0.69809997" opacity="0.1768" name="Price 939.55 light" id="0:2047"/>
-                        <Image assetId="0:2048" x="502.3952" y="-794.15002" scaleX="0.59359998" scaleY="0.59359998" opacity="0.14659999" name="Price 917.67 light" id="0:2049"/>
-                        <Image assetId="0:2050" x="452.40161" y="78.696098" scaleX="0.69319999" scaleY="0.69319999" opacity="0.14560001" name="Price 946.29 light" id="0:2051"/>
-                        <Image assetId="0:2052" x="44.334301" y="-296.10449" scaleX="0.55849999" scaleY="0.55849999" opacity="0.1303" name="Price 913.72 light" id="0:2053"/>
-                        <Image assetId="0:2054" x="669.3205" y="-669.76868" scaleX="0.59820002" scaleY="0.59820002" opacity="0.1295" name="Price 987.13 light" id="0:2055"/>
+                    <Node name="Prices far theme" id="0:2032">
+                        <Image assetId="0:120" x="349.7276" y="232.097" scaleX="0.8976" scaleY="0.8976" opacity="0.18555" name="Price 959.80" id="0:121"/>
+                        <Image assetId="0:122" x="683.2113" y="-832.89423" scaleX="0.73269999" scaleY="0.73269999" opacity="0.16396999" name="Price 920.24" id="0:123"/>
+                        <Image assetId="0:124" x="241.5542" y="353.34" scaleX="0.82690001" scaleY="0.82690001" opacity="0.17505001" name="Price 981.90" id="0:125"/>
+                        <Image assetId="0:126" x="-65.684601" y="-385.49481" scaleX="0.62529999" scaleY="0.62529999" opacity="0.15318" name="Price 979.15" id="0:127"/>
+                        <Image assetId="0:128" x="468.90451" y="-261.63989" scaleX="0.7385" scaleY="0.7385" opacity="0.15401" name="Price 958.28" id="0:129"/>
+                        <Image assetId="0:130" x="-68.223602" y="-273.6702" scaleX="0.59200001" scaleY="0.59200001" opacity="0.13451999" name="Price 972.91" id="0:131"/>
+                        <Image assetId="0:132" x="577.31079" y="-337.23419" scaleX="0.69809997" scaleY="0.69809997" opacity="0.12255" name="Price 939.55" id="0:133"/>
+                        <Image assetId="0:134" x="502.3952" y="-794.15002" scaleX="0.59359998" scaleY="0.59359998" opacity="0.077469997" name="Price 917.67" id="0:135"/>
+                        <Image assetId="0:136" x="452.40161" y="78.696098" scaleX="0.69319999" scaleY="0.69319999" opacity="0.083930001" name="Price 946.29" id="0:137"/>
+                        <Image assetId="0:138" x="44.334301" y="-296.10449" scaleX="0.55849999" scaleY="0.55849999" opacity="0.07243" name="Price 913.72" id="0:139"/>
+                        <Image assetId="0:140" x="669.3205" y="-669.76868" scaleX="0.59820002" scaleY="0.59820002" opacity="0.077320002" name="Price 987.13" id="0:141"/>
                     </Node>
                 </Node>
                 <Node x="673.79608" y="-478.97141" rotation="-0.00050000002" name="Grid tilt" id="0:143">
@@ -1023,22 +997,12 @@
             </KeyedObject>
             <KeyedObject objectId="0:2008" id="0:2266">
                 <KeyedProperty property="opacity" id="0:2267">
-                    <KeyFrameDouble frame="120" id="0:2268"/>
-                </KeyedProperty>
-            </KeyedObject>
-            <KeyedObject objectId="0:2009" id="0:2269">
-                <KeyedProperty property="opacity" id="0:2270">
-                    <KeyFrameDouble value="1" frame="120" id="0:2271"/>
+                    <KeyFrameDouble value="1" frame="120" id="0:2268"/>
                 </KeyedProperty>
             </KeyedObject>
             <KeyedObject objectId="0:2032" id="0:2272">
                 <KeyedProperty property="opacity" id="0:2273">
-                    <KeyFrameDouble frame="120" id="0:2274"/>
-                </KeyedProperty>
-            </KeyedObject>
-            <KeyedObject objectId="0:2033" id="0:2275">
-                <KeyedProperty property="opacity" id="0:2276">
-                    <KeyFrameDouble value="1" frame="120" id="0:2277"/>
+                    <KeyFrameDouble value="1" frame="120" id="0:2274"/>
                 </KeyedProperty>
             </KeyedObject>
             <KeyedObject objectId="0:92" id="0:2278">
@@ -2700,22 +2664,12 @@
             </KeyedObject>
             <KeyedObject objectId="0:2008" id="0:2494">
                 <KeyedProperty property="opacity" id="0:2495">
-                    <KeyFrameDouble value="1" frame="120" id="0:2496"/>
-                </KeyedProperty>
-            </KeyedObject>
-            <KeyedObject objectId="0:2009" id="0:2497">
-                <KeyedProperty property="opacity" id="0:2498">
-                    <KeyFrameDouble frame="120" id="0:2499"/>
+                    <KeyFrameDouble value="0.84302002" frame="120" id="0:2496"/>
                 </KeyedProperty>
             </KeyedObject>
             <KeyedObject objectId="0:2032" id="0:2500">
                 <KeyedProperty property="opacity" id="0:2501">
-                    <KeyFrameDouble value="1" frame="120" id="0:2502"/>
-                </KeyedProperty>
-            </KeyedObject>
-            <KeyedObject objectId="0:2033" id="0:2503">
-                <KeyedProperty property="opacity" id="0:2504">
-                    <KeyFrameDouble frame="120" id="0:2505"/>
+                    <KeyFrameDouble value="0.84302002" frame="120" id="0:2502"/>
                 </KeyedProperty>
             </KeyedObject>
             <KeyedObject objectId="0:92" id="0:2506">
@@ -4086,50 +4040,28 @@
         </StateMachine>
     </Artboard>
     <Folder name="prices" id="0:1368">
-        <ImageAsset file="prices/price_927.49_dark.png" height="48" width="103" assetId="7958285" name="price_927.49_dark" id="0:97"/>
-        <ImageAsset file="prices/price_951.68_dark.png" height="53" width="114" assetId="7958286" name="price_951.68_dark" id="0:99"/>
-        <ImageAsset file="prices/price_960.16_dark.png" height="55" width="117" assetId="7958287" name="price_960.16_dark" id="0:101"/>
-        <ImageAsset file="prices/price_978.19_dark.png" height="52" width="108" assetId="7958288" name="price_978.19_dark" id="0:103"/>
-        <ImageAsset file="prices/price_945.06_dark.png" height="65" width="144" assetId="7958289" name="price_945.06_dark" id="0:105"/>
-        <ImageAsset file="prices/price_961.35_dark.png" height="63" width="136" assetId="7958290" name="price_961.35_dark" id="0:107"/>
-        <ImageAsset file="prices/price_949.39_dark.png" height="69" width="148" assetId="7958291" name="price_949.39_dark" id="0:109"/>
-        <ImageAsset file="prices/price_958.63_dark.png" height="63" width="130" assetId="7958292" name="price_958.63_dark" id="0:111"/>
-        <ImageAsset file="prices/price_986.66_dark.png" height="64" width="126" assetId="7958293" name="price_986.66_dark" id="0:113"/>
-        <ImageAsset file="prices/price_984.07_dark.png" height="70" width="142" assetId="7958294" name="price_984.07_dark" id="0:115"/>
-        <ImageAsset file="prices/price_930.49_dark.png" height="68" width="135" assetId="7958295" name="price_930.49_dark" id="0:117"/>
-        <ImageAsset file="prices/price_959.80_dark.png" height="65" width="127" assetId="7958296" name="price_959.80_dark" id="0:120"/>
-        <ImageAsset file="prices/price_920.24_dark.png" height="71" width="137" assetId="7958297" name="price_920.24_dark" id="0:122"/>
-        <ImageAsset file="prices/price_981.90_dark.png" height="77" width="152" assetId="7958298" name="price_981.90_dark" id="0:124"/>
-        <ImageAsset file="prices/price_979.15_dark.png" height="77" width="151" assetId="7958299" name="price_979.15_dark" id="0:126"/>
-        <ImageAsset file="prices/price_958.28_dark.png" height="82" width="161" assetId="7958300" name="price_958.28_dark" id="0:128"/>
-        <ImageAsset file="prices/price_972.91_dark.png" height="85" width="165" assetId="7958301" name="price_972.91_dark" id="0:130"/>
-        <ImageAsset file="prices/price_939.55_dark.png" height="79" width="148" assetId="7958302" name="price_939.55_dark" id="0:132"/>
-        <ImageAsset file="prices/price_917.67_dark.png" height="74" width="130" assetId="7958303" name="price_917.67_dark" id="0:134"/>
-        <ImageAsset file="prices/price_946.29_dark.png" height="75" width="131" assetId="7958304" name="price_946.29_dark" id="0:136"/>
-        <ImageAsset file="prices/price_913.72_dark.png" height="79" width="141" assetId="7958305" name="price_913.72_dark" id="0:138"/>
-        <ImageAsset file="prices/price_987.13_dark.png" height="77" width="135" assetId="7958306" name="price_987.13_dark" id="0:140"/>
-        <ImageAsset file="prices/price_927.49_light.png" height="48" width="103" assetId="7958307" name="price_927.49_light" id="0:2010"/>
-        <ImageAsset file="prices/price_951.68_light.png" height="53" width="114" assetId="7958308" name="price_951.68_light" id="0:2012"/>
-        <ImageAsset file="prices/price_960.16_light.png" height="55" width="117" assetId="7958309" name="price_960.16_light" id="0:2014"/>
-        <ImageAsset file="prices/price_978.19_light.png" height="52" width="108" assetId="7958310" name="price_978.19_light" id="0:2016"/>
-        <ImageAsset file="prices/price_945.06_light.png" height="65" width="144" assetId="7958311" name="price_945.06_light" id="0:2018"/>
-        <ImageAsset file="prices/price_961.35_light.png" height="63" width="136" assetId="7958312" name="price_961.35_light" id="0:2020"/>
-        <ImageAsset file="prices/price_949.39_light.png" height="69" width="148" assetId="7958313" name="price_949.39_light" id="0:2022"/>
-        <ImageAsset file="prices/price_958.63_light.png" height="63" width="130" assetId="7958314" name="price_958.63_light" id="0:2024"/>
-        <ImageAsset file="prices/price_986.66_light.png" height="64" width="126" assetId="7958315" name="price_986.66_light" id="0:2026"/>
-        <ImageAsset file="prices/price_984.07_light.png" height="70" width="142" assetId="7958316" name="price_984.07_light" id="0:2028"/>
-        <ImageAsset file="prices/price_930.49_light.png" height="68" width="135" assetId="7958317" name="price_930.49_light" id="0:2030"/>
-        <ImageAsset file="prices/price_959.80_light.png" height="65" width="127" assetId="7958318" name="price_959.80_light" id="0:2034"/>
-        <ImageAsset file="prices/price_920.24_light.png" height="71" width="137" assetId="7958319" name="price_920.24_light" id="0:2036"/>
-        <ImageAsset file="prices/price_981.90_light.png" height="77" width="152" assetId="7958320" name="price_981.90_light" id="0:2038"/>
-        <ImageAsset file="prices/price_979.15_light.png" height="77" width="151" assetId="7958321" name="price_979.15_light" id="0:2040"/>
-        <ImageAsset file="prices/price_958.28_light.png" height="82" width="161" assetId="7958322" name="price_958.28_light" id="0:2042"/>
-        <ImageAsset file="prices/price_972.91_light.png" height="85" width="165" assetId="7958323" name="price_972.91_light" id="0:2044"/>
-        <ImageAsset file="prices/price_939.55_light.png" height="79" width="148" assetId="7958324" name="price_939.55_light" id="0:2046"/>
-        <ImageAsset file="prices/price_917.67_light.png" height="74" width="130" assetId="7958325" name="price_917.67_light" id="0:2048"/>
-        <ImageAsset file="prices/price_946.29_light.png" height="75" width="131" assetId="7958326" name="price_946.29_light" id="0:2050"/>
-        <ImageAsset file="prices/price_913.72_light.png" height="79" width="141" assetId="7958327" name="price_913.72_light" id="0:2052"/>
-        <ImageAsset file="prices/price_987.13_light.png" height="77" width="135" assetId="7958328" name="price_987.13_light" id="0:2054"/>
+        <ImageAsset file="prices/price_927.49.png" height="48" width="103" assetId="7959177" name="price_927.49" id="0:97"/>
+        <ImageAsset file="prices/price_951.68.png" height="53" width="114" assetId="7959178" name="price_951.68" id="0:99"/>
+        <ImageAsset file="prices/price_960.16.png" height="55" width="117" assetId="7959179" name="price_960.16" id="0:101"/>
+        <ImageAsset file="prices/price_978.19.png" height="52" width="108" assetId="7959180" name="price_978.19" id="0:103"/>
+        <ImageAsset file="prices/price_945.06.png" height="65" width="144" assetId="7959181" name="price_945.06" id="0:105"/>
+        <ImageAsset file="prices/price_961.35.png" height="63" width="136" assetId="7959182" name="price_961.35" id="0:107"/>
+        <ImageAsset file="prices/price_949.39.png" height="69" width="148" assetId="7959183" name="price_949.39" id="0:109"/>
+        <ImageAsset file="prices/price_958.63.png" height="63" width="130" assetId="7959184" name="price_958.63" id="0:111"/>
+        <ImageAsset file="prices/price_986.66.png" height="64" width="126" assetId="7959185" name="price_986.66" id="0:113"/>
+        <ImageAsset file="prices/price_984.07.png" height="70" width="142" assetId="7959186" name="price_984.07" id="0:115"/>
+        <ImageAsset file="prices/price_930.49.png" height="68" width="135" assetId="7959187" name="price_930.49" id="0:117"/>
+        <ImageAsset file="prices/price_959.80.png" height="65" width="127" assetId="7959188" name="price_959.80" id="0:120"/>
+        <ImageAsset file="prices/price_920.24.png" height="71" width="137" assetId="7959189" name="price_920.24" id="0:122"/>
+        <ImageAsset file="prices/price_981.90.png" height="77" width="152" assetId="7959190" name="price_981.90" id="0:124"/>
+        <ImageAsset file="prices/price_979.15.png" height="77" width="151" assetId="7959191" name="price_979.15" id="0:126"/>
+        <ImageAsset file="prices/price_958.28.png" height="82" width="161" assetId="7959192" name="price_958.28" id="0:128"/>
+        <ImageAsset file="prices/price_972.91.png" height="85" width="165" assetId="7959193" name="price_972.91" id="0:130"/>
+        <ImageAsset file="prices/price_939.55.png" height="79" width="148" assetId="7959194" name="price_939.55" id="0:132"/>
+        <ImageAsset file="prices/price_917.67.png" height="74" width="130" assetId="7959195" name="price_917.67" id="0:134"/>
+        <ImageAsset file="prices/price_946.29.png" height="75" width="131" assetId="7959196" name="price_946.29" id="0:136"/>
+        <ImageAsset file="prices/price_913.72.png" height="79" width="141" assetId="7959197" name="price_913.72" id="0:138"/>
+        <ImageAsset file="prices/price_987.13.png" height="77" width="135" assetId="7959198" name="price_987.13" id="0:140"/>
     </Folder>
     <ViewModel defaultInstanceId="0:2003" name="RiveXVmThemeSwitcher" id="0:2001">
         <ViewModelPropertyBoolean name="riveXBooleanOnDark" id="0:2002"/>
