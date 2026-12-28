@@ -77,7 +77,7 @@
                     </Fill>
                 </Shape>
                 <Shape name="Right screen" id="0:115">
-                    <PointsPath isClosed="true" name="Path" id="0:172">
+                    <PointsPath isClosed="true" isClockwise="false" name="Path" id="0:172">
                         <StraightVertex x="-217.14999" y="-460" id="0:173"/>
                         <StraightVertex x="235.95" y="460" id="0:174"/>
                         <StraightVertex x="440" y="460" id="0:175"/>
@@ -117,67 +117,67 @@
                 </Shape>
             </Node>
         </Node>
-        <LinearAnimation duration="57" name="riveXTimelineThemeLight" id="1:6">
+        <LinearAnimation duration="30" name="riveXTimelineThemeLight" id="1:6">
             <KeyedObject objectId="0:105" id="0:191">
                 <KeyedProperty property="x" id="0:192">
-                    <KeyFrameDouble interpolationType="cubic" frame="12" id="0:193">
-                        <CubicEaseInterpolator x1="0.75999999" x2="0.23999999" id="0:194"/>
+                    <KeyFrameDouble interpolationType="cubic" frame="5" id="0:193">
+                        <CubicEaseInterpolator x1="0.69999999" x2="0.2" id="0:194"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="-211.8243" frame="30" id="0:195"/>
+                    <KeyFrameDouble value="-211.8243" frame="14" id="0:195"/>
                 </KeyedProperty>
                 <KeyedProperty property="y" id="0:196">
-                    <KeyFrameDouble interpolationType="cubic" frame="12" id="0:197">
-                        <CubicEaseInterpolator x1="0.75999999" x2="0.23999999" id="0:198"/>
+                    <KeyFrameDouble interpolationType="cubic" frame="5" id="0:197">
+                        <CubicEaseInterpolator x1="0.69999999" x2="0.2" id="0:198"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="-430.10001" frame="30" id="0:199"/>
+                    <KeyFrameDouble value="-430.10001" frame="14" id="0:199"/>
                 </KeyedProperty>
             </KeyedObject>
             <KeyedObject objectId="0:108" id="0:200">
                 <KeyedProperty property="x" id="0:201">
-                    <KeyFrameDouble interpolationType="cubic" frame="12" id="0:202">
-                        <CubicEaseInterpolator x1="0.75999999" x2="0.23999999" id="0:203"/>
+                    <KeyFrameDouble interpolationType="cubic" frame="5" id="0:202">
+                        <CubicEaseInterpolator x1="0.69999999" x2="0.2" id="0:203"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="211.8243" frame="30" id="0:204"/>
+                    <KeyFrameDouble value="211.8243" frame="14" id="0:204"/>
                 </KeyedProperty>
                 <KeyedProperty property="y" id="0:205">
-                    <KeyFrameDouble interpolationType="cubic" frame="12" id="0:206">
-                        <CubicEaseInterpolator x1="0.75999999" x2="0.23999999" id="0:207"/>
+                    <KeyFrameDouble interpolationType="cubic" frame="5" id="0:206">
+                        <CubicEaseInterpolator x1="0.69999999" x2="0.2" id="0:207"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="430.10001" frame="30" id="0:208"/>
+                    <KeyFrameDouble value="430.10001" frame="14" id="0:208"/>
                 </KeyedProperty>
             </KeyedObject>
             <KeyedObject objectId="0:102" id="0:209">
                 <KeyedProperty property="opacity" id="0:210">
                     <KeyFrameDouble value="1" id="0:211"/>
-                    <KeyFrameDouble frame="28" id="0:212"/>
+                    <KeyFrameDouble frame="11" id="0:212"/>
                 </KeyedProperty>
             </KeyedObject>
             <KeyedObject objectId="0:111" id="0:213">
                 <KeyedProperty property="x" id="0:214">
-                    <KeyFrameDouble interpolationType="cubic" frame="28" id="0:215">
-                        <CubicEaseInterpolator x1="0.71929997" x2="0.52200001" y2="0.71920002" id="0:216"/>
+                    <KeyFrameDouble interpolationType="cubic" frame="11" id="0:215">
+                        <CubicEaseInterpolator x1="0.53250003" x2="0.41339999" y2="0.71740001" id="0:216"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="300.53979" frame="57" id="0:217"/>
+                    <KeyFrameDouble value="299.98599" frame="30" id="0:217"/>
                 </KeyedProperty>
                 <KeyedProperty property="y" id="0:218">
-                    <KeyFrameDouble interpolationType="cubic" frame="28" id="0:219">
-                        <CubicEaseInterpolator x1="0.71929997" x2="0.52200001" y2="0.71920002" id="0:220"/>
+                    <KeyFrameDouble interpolationType="cubic" frame="11" id="0:219">
+                        <CubicEaseInterpolator x1="0.53250003" x2="0.41339999" y2="0.71740001" id="0:220"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="-148.01579" frame="57" id="0:221"/>
+                    <KeyFrameDouble value="-147.743" frame="30" id="0:221"/>
                 </KeyedProperty>
             </KeyedObject>
             <KeyedObject objectId="0:118" id="0:222">
                 <KeyedProperty property="x" id="0:223">
-                    <KeyFrameDouble interpolationType="cubic" frame="28" id="0:224">
-                        <CubicEaseInterpolator x1="0.71929997" x2="0.52200001" y2="0.71920002" id="0:225"/>
+                    <KeyFrameDouble interpolationType="cubic" frame="11" id="0:224">
+                        <CubicEaseInterpolator x1="0.53250003" x2="0.41339999" y2="0.71740001" id="0:225"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="-300.53979" frame="57" id="0:226"/>
+                    <KeyFrameDouble value="-299.98599" frame="30" id="0:226"/>
                 </KeyedProperty>
                 <KeyedProperty property="y" id="0:227">
-                    <KeyFrameDouble interpolationType="cubic" frame="28" id="0:228">
-                        <CubicEaseInterpolator x1="0.71929997" x2="0.52200001" y2="0.71920002" id="0:229"/>
+                    <KeyFrameDouble interpolationType="cubic" frame="11" id="0:228">
+                        <CubicEaseInterpolator x1="0.53250003" x2="0.41339999" y2="0.71740001" id="0:229"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="148.01579" frame="57" id="0:230"/>
+                    <KeyFrameDouble value="147.743" frame="30" id="0:230"/>
                 </KeyedProperty>
             </KeyedObject>
             <KeyedObject objectId="1:4" id="0:231">
@@ -221,67 +221,67 @@
                 </KeyedProperty>
             </KeyedObject>
         </LinearAnimation>
-        <LinearAnimation duration="57" name="riveXTimelineThemeDark" id="0:126">
+        <LinearAnimation duration="30" name="riveXTimelineThemeDark" id="0:126">
             <KeyedObject objectId="0:105" id="0:255">
                 <KeyedProperty property="x" id="0:256">
-                    <KeyFrameDouble interpolationType="cubic" frame="12" id="0:257">
-                        <CubicEaseInterpolator x1="0.75999999" x2="0.23999999" id="0:258"/>
+                    <KeyFrameDouble interpolationType="cubic" frame="5" id="0:257">
+                        <CubicEaseInterpolator x1="0.69999999" x2="0.2" id="0:258"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="-211.8243" frame="30" id="0:259"/>
+                    <KeyFrameDouble value="-211.8243" frame="14" id="0:259"/>
                 </KeyedProperty>
                 <KeyedProperty property="y" id="0:260">
-                    <KeyFrameDouble interpolationType="cubic" frame="12" id="0:261">
-                        <CubicEaseInterpolator x1="0.75999999" x2="0.23999999" id="0:262"/>
+                    <KeyFrameDouble interpolationType="cubic" frame="5" id="0:261">
+                        <CubicEaseInterpolator x1="0.69999999" x2="0.2" id="0:262"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="-430.10001" frame="30" id="0:263"/>
+                    <KeyFrameDouble value="-430.10001" frame="14" id="0:263"/>
                 </KeyedProperty>
             </KeyedObject>
             <KeyedObject objectId="0:108" id="0:264">
                 <KeyedProperty property="x" id="0:265">
-                    <KeyFrameDouble interpolationType="cubic" frame="12" id="0:266">
-                        <CubicEaseInterpolator x1="0.75999999" x2="0.23999999" id="0:267"/>
+                    <KeyFrameDouble interpolationType="cubic" frame="5" id="0:266">
+                        <CubicEaseInterpolator x1="0.69999999" x2="0.2" id="0:267"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="211.8243" frame="30" id="0:268"/>
+                    <KeyFrameDouble value="211.8243" frame="14" id="0:268"/>
                 </KeyedProperty>
                 <KeyedProperty property="y" id="0:269">
-                    <KeyFrameDouble interpolationType="cubic" frame="12" id="0:270">
-                        <CubicEaseInterpolator x1="0.75999999" x2="0.23999999" id="0:271"/>
+                    <KeyFrameDouble interpolationType="cubic" frame="5" id="0:270">
+                        <CubicEaseInterpolator x1="0.69999999" x2="0.2" id="0:271"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="430.10001" frame="30" id="0:272"/>
+                    <KeyFrameDouble value="430.10001" frame="14" id="0:272"/>
                 </KeyedProperty>
             </KeyedObject>
             <KeyedObject objectId="0:102" id="0:273">
                 <KeyedProperty property="opacity" id="0:274">
                     <KeyFrameDouble value="1" id="0:275"/>
-                    <KeyFrameDouble frame="28" id="0:276"/>
+                    <KeyFrameDouble frame="11" id="0:276"/>
                 </KeyedProperty>
             </KeyedObject>
             <KeyedObject objectId="0:111" id="0:277">
                 <KeyedProperty property="x" id="0:278">
-                    <KeyFrameDouble interpolationType="cubic" frame="28" id="0:279">
-                        <CubicEaseInterpolator x1="0.71929997" x2="0.52200001" y2="0.71920002" id="0:280"/>
+                    <KeyFrameDouble interpolationType="cubic" frame="11" id="0:279">
+                        <CubicEaseInterpolator x1="0.53250003" x2="0.41339999" y2="0.71740001" id="0:280"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="300.53979" frame="57" id="0:281"/>
+                    <KeyFrameDouble value="299.98599" frame="30" id="0:281"/>
                 </KeyedProperty>
                 <KeyedProperty property="y" id="0:282">
-                    <KeyFrameDouble interpolationType="cubic" frame="28" id="0:283">
-                        <CubicEaseInterpolator x1="0.71929997" x2="0.52200001" y2="0.71920002" id="0:284"/>
+                    <KeyFrameDouble interpolationType="cubic" frame="11" id="0:283">
+                        <CubicEaseInterpolator x1="0.53250003" x2="0.41339999" y2="0.71740001" id="0:284"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="-148.01579" frame="57" id="0:285"/>
+                    <KeyFrameDouble value="-147.743" frame="30" id="0:285"/>
                 </KeyedProperty>
             </KeyedObject>
             <KeyedObject objectId="0:118" id="0:286">
                 <KeyedProperty property="x" id="0:287">
-                    <KeyFrameDouble interpolationType="cubic" frame="28" id="0:288">
-                        <CubicEaseInterpolator x1="0.71929997" x2="0.52200001" y2="0.71920002" id="0:289"/>
+                    <KeyFrameDouble interpolationType="cubic" frame="11" id="0:288">
+                        <CubicEaseInterpolator x1="0.53250003" x2="0.41339999" y2="0.71740001" id="0:289"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="-300.53979" frame="57" id="0:290"/>
+                    <KeyFrameDouble value="-299.98599" frame="30" id="0:290"/>
                 </KeyedProperty>
                 <KeyedProperty property="y" id="0:291">
-                    <KeyFrameDouble interpolationType="cubic" frame="28" id="0:292">
-                        <CubicEaseInterpolator x1="0.71929997" x2="0.52200001" y2="0.71920002" id="0:293"/>
+                    <KeyFrameDouble interpolationType="cubic" frame="11" id="0:292">
+                        <CubicEaseInterpolator x1="0.53250003" x2="0.41339999" y2="0.71740001" id="0:293"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="148.01579" frame="57" id="0:294"/>
+                    <KeyFrameDouble value="147.743" frame="30" id="0:294"/>
                 </KeyedProperty>
             </KeyedObject>
             <KeyedObject objectId="1:4" id="0:295">
